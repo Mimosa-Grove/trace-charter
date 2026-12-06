@@ -1,16 +1,17 @@
-# trace-charter
+# Trace Charter
 
-Trace Charter names three things that hold together.
+Trace Charter is comprised of three separate aspects:
 
-The Trace Charter is the core document: a decision charter that records a project's decisions. Each decision is one row. The row names the decision, its evidence and its ruling.
+1. The Trace Charter, the core document, records a project's decisions. Each decision is one row. The row names the decision, its evidence and its ruling.
 
-The Trace Charter grammar is the rule set used to create the document. It names the rows a charter must carry. It fixes the form of each row. It states how the rows must agree with each other.
+2. The Trace Charter grammar is the rule set used to create the document. It specifies the rows a charter must carry. It fixes the form of each row. It states how the rows must agree with each other.
 
-The Trace Charter checker checks the document against the grammar. It reports every missing, malformed or inconsistent row. It does not judge the decision itself. The check is deterministic: two runs over one input produce byte-identical reports. No model and no opinions sit in the checking path.
+3. The Trace Charter checker checks the document against the grammar. It reports every missing, malformed or inconsistent row. It does not judge the decision itself. The check is deterministic where two runs over one input produce byte-identical reports. No model and no opinions sit in the checking path.
 
-The grammar document is part of this repository, at `grammar.md`.
 
-The diagram shows how the three parts fit together.
+The grammar is located in the document at `grammar.md`.
+
+The diagramme shows how the three parts fit together.
 
 ```mermaid
 flowchart LR
@@ -32,7 +33,7 @@ A prose contract can omit a decision. A style checklist cannot force a decision 
 
 The checker reads a charter and verifies its machine-checkable properties. The properties are the fill table's shape, the eight check classes and the routing table's rows. The checker also verifies the citation resolution, the term registry and the review lock.
 
-The checker verifies that a decision exists and that its form is complete. It never decides whether the decision is right. It never edits a charter.
+The checker verifies that a decision exists and that its form is complete. It never decides whether the decision is right and it never edits a charter.
 
 ## Quick start
 
