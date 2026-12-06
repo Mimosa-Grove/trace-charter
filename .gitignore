@@ -1,0 +1,4 @@
+gate-state/
+_build/
+_apalache-out/
+*.swp

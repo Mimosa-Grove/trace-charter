@@ -1,0 +1,36 @@
+# captured from dev/trace-charter e474be2 got/parse SC0 clause cells
+clause	status	1	5
+cfault	status	status	58	status outside the closed set: BOGUS
+cwitness	status	GOT-S05	66	attestation duty
+cwitness	status	GOT-S07	68	attestation duty
+cwitness	status	GOT-S14	75	attestation duty
+cwitness	status	GOT-S19	80	attestation duty
+cwitness	status	GOT-S21	82	attestation duty
+clause	na	2	5
+cfault	na	na	58	N/A reason prefix missing
+cfault	na	na	58	N/A reason too thin to name an absence
+cwitness	na	GOT-S05	66	attestation duty
+cwitness	na	GOT-S07	68	attestation duty
+cwitness	na	GOT-S14	75	attestation duty
+cwitness	na	GOT-S19	80	attestation duty
+cwitness	na	GOT-S21	82	attestation duty
+clause	open	2	5
+cfault	open	open	58	OPEN row has no readings line
+cfault	open	open	58	OPEN row has no routing line
+cwitness	open	GOT-S05	66	attestation duty
+cwitness	open	GOT-S07	68	attestation duty
+cwitness	open	GOT-S14	75	attestation duty
+cwitness	open	GOT-S19	80	attestation duty
+cwitness	open	GOT-S21	82	attestation duty
+clause	prompt	0	10
+cwitness	prompt	GOT-S01	58	attestation duty
+cwitness	prompt	GOT-S01	58	four-prompt answer absent: rationale: 
+cwitness	prompt	GOT-S01	58	four-prompt answer absent: priority: 
+cwitness	prompt	GOT-S01	58	four-prompt answer absent: owner: 
+cwitness	prompt	GOT-S01	58	four-prompt answer absent: risk: 
+cwitness	prompt	GOT-S05	66	attestation duty
+cwitness	prompt	GOT-S07	68	attestation duty
+cwitness	prompt	GOT-S14	75	attestation duty
+cwitness	prompt	GOT-S19	80	attestation duty
+cwitness	prompt	GOT-S21	82	attestation duty
+CLAUSES CAPTURE END-MARKER

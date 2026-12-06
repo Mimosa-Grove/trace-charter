@@ -1,0 +1,19 @@
+# captured from the reference tree citation instrument and got/classes C4
+instrument	1	1
+doc	charter	vendor/charter.md
+c4	charter	0
+doc	base	conformant-dc1.md
+c4	base	2
+finding	base	c4	reference	section 15	unresolved-citation	134	an unresolved citation: section 15
+finding	base	c4	reference	section 15	unresolved-citation	166	an unresolved citation: section 15
+doc	reference	mutants/reference.md
+c4	reference	3
+finding	reference	c4	reference	section 12	unresolved-citation	47	an unresolved citation: section 12
+finding	reference	c4	reference	section 15	unresolved-citation	135	an unresolved citation: section 15
+finding	reference	c4	reference	section 15	unresolved-citation	167	an unresolved citation: section 15
+doc	probe	oracle/cases/citation-probe.md
+c4	probe	3
+finding	probe	c4	reference	section 15	unresolved-citation	134	an unresolved citation: section 15
+finding	probe	c4	reference	section 15	unresolved-citation	166	an unresolved citation: section 15
+finding	probe	c4	reference	no-such-dir/got5-missing.md	dangling-artefact	175	a dangling artefact: no-such-dir/got5-missing.md
+issue	probe	175	path-missing	got5-missing.md

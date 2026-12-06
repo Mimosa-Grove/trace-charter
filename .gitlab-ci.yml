@@ -1,0 +1,89 @@
+# .gitlab-ci.yml - the repository gate.
+# Two jobs install the pinned OCaml and Quint toolchain. The suite job runs
+# the OCaml test runner. The spec job runs quint-audit and a bounded
+# quint verify over the specification set. The opam root is cached between
+# runs. Every job asserts the tool versions it uses and ends with an
+# END-MARKER line.
+stages:
+  - gate
+
+variables:
+  OCAML_VERSION: "5.3.0"
+  DUNE_VERSION: "3.24.2"
+  QUINT_VERSION: "0.34.0"
+  QUINT_AUDIT_SHA: "4228a28486b08b1eea16e6b2d19007387bd577d5"
+  OPAMROOT: "$CI_PROJECT_DIR/.ci-deps/opam"
+
+cache:
+  key: opam-$OCAML_VERSION-$DUNE_VERSION
+  paths:
+    - .ci-deps/opam
+
+.base:
+  image: node:20-bookworm
+  timeout: 60m
+  before_script:
+    # The runner clones as root, and the job user can differ from the clone
+    # owner. opam shells out to git while it resolves dependencies.
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends ca-certificates curl git
+      build-essential diffutils gpg grep opam m4 pkg-config rsync unzip bubblewrap
+    - npm install -g "@informalsystems/quint@${QUINT_VERSION}"
+    - test "$(quint --version)" = "$QUINT_VERSION"
+    - |
+      if [ ! -d "$OPAMROOT/$OCAML_VERSION" ]; then
+        opam init --disable-sandboxing --bare --no-setup --yes
+        opam switch create "$OCAML_VERSION" --yes
+      fi
+    - eval "$(opam env --switch="$OCAML_VERSION" --set-switch)"
+    - opam install --yes "dune.$DUNE_VERSION"
+    - test "$(dune --version)" = "$DUNE_VERSION"
+    - test "$(ocamlopt -version)" = "$OCAML_VERSION"
+
+suite-gate:
+  stage: gate
+  extends: .base
+  script:
+    - eval "$(opam env --switch="$OCAML_VERSION" --set-switch)"
+    - opam install --yes . --deps-only --with-test
+    - test -n "$(opam list --installed --short alcotest)"
+    - ./run_tests.sh
+    - echo "END-MARKER-CI-SUITE pass"
+
+# quint-audit 0.2.0 is not in the opam repository, so the job pins the
+# release commit from its own repository and installs from source.
+spec-gate:
+  stage: gate
+  extends: .base
+  before_script:
+    - !reference [.base, before_script]
+    # Apalache 0.62.4 is compiled for Java 21 and Debian bookworm ships 17, so
+    # the JDK comes from the Adoptium repository.
+    - curl -fsSL 'https://packages.adoptium.net/artifactory/api/gpg/key/public' | gpg --dearmor -o /etc/apt/trusted.gpg.d/adoptium.gpg
+    - echo "deb https://packages.adoptium.net/artifactory/deb bookworm main" > /etc/apt/sources.list.d/adoptium.list
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends temurin-21-jre
+    - java -version 2>&1 | grep -q 'version "21\.'
+    - eval "$(opam env --switch="$OCAML_VERSION" --set-switch)"
+    - opam pin add --yes --no-action quint-audit
+      "https://gitlab.com/mimosa-grove/quint-audit.git#$QUINT_AUDIT_SHA"
+    - opam install --yes quint-audit
+    - test "$(quint-audit --version)" = "0.2.0"
+  script:
+    - eval "$(opam env --switch="$OCAML_VERSION" --set-switch)"
+    - quint-audit lint docs/specs/fill_completeness.qnt
+    - quint-audit lint docs/specs/refusal_taxonomy.qnt
+    - quint-audit lint docs/specs/review_lock.qnt
+    - quint verify docs/specs/fill_completeness.qnt --backend=tlc --max-steps=3
+      --invariants i_sc0_exact i_clean_iff_conformant i_readings_agree
+      i_pair_order i_registry i_pool
+    - quint verify docs/specs/refusal_taxonomy.qnt --backend=tlc --max-steps=3
+      --invariants i_closure i_class_kind i_class_property i_slot_shapes i_rank
+      i_stage_order i_exit i_one_refusal i_refused_alone i_completed
+    - quint verify docs/specs/review_lock.qnt --backend=tlc --max-steps=3
+      --invariants i_at_most_one i_status_derived i_no_reviewed_without_token
+      i_token_laws i_no_reviewed_stale i_revision_raw i_hash_rules
+      i_no_frozen_write i_check_refuses i_frozen_refuses i_record_returns
+      i_review_writes
+    - echo "END-MARKER-CI-SPEC pass"

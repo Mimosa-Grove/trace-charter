@@ -1,0 +1,55 @@
+# captured from the reference tree got/sc1 over the listed documents
+doc	base	conformant-dc1.md
+report	base	0	27	DC-1
+doc	consistency	mutants/consistency.md
+report	consistency	1	27	DC-1
+finding	consistency	consistency	GOT-S04	rank-duplicate	102	the ranking is stated twice
+doc	rank-duplicate	oracle/cases/rank-duplicate.md
+report	rank-duplicate	1	27	DC-1
+finding	rank-duplicate	consistency	GOT-S04	rank-duplicate	102	the ranking is stated twice
+doc	rank-once	oracle/cases/rank-once.md
+report	rank-once	0	27	DC-1
+doc	rank-conflict	oracle/cases/rank-conflict.md
+report	rank-conflict	1	27	DC-1
+finding	rank-conflict	consistency	GOT-S04	rank-conflict	102	a kind ranked twice
+doc	stage-agree	oracle/cases/stage-agree.md
+report	stage-agree	0	27	DC-1
+doc	stage-conflict	oracle/cases/stage-conflict.md
+report	stage-conflict	1	27	DC-1
+finding	stage-conflict	consistency	GOT-S04	rank-conflict	102	a kind ranked twice
+doc	count-binding	oracle/cases/count-binding.md
+report	count-binding	0	27	DC-1
+doc	count-duplicate	oracle/cases/count-duplicate.md
+report	count-duplicate	1	27	DC-1
+finding	count-duplicate	consistency	GOT-S11	count-duplicate	181	two artefacts for one count: checks
+doc	count-no-artefact	oracle/cases/count-no-artefact.md
+report	count-no-artefact	1	27	DC-1
+finding	count-no-artefact	consistency	GOT-S11	count-binding	180	count with no artefact: checks
+doc	s05-bad	oracle/cases/s05-bad.md
+report	s05-bad	1	27	DC-1
+finding	s05-bad	consistency	GOT-S05	s05-disposition	66	an S05 disposition outside the S01 forms: skip
+doc	routing-attribute	oracle/cases/routing-attribute.md
+report	routing-attribute	1	27	DC-1
+finding	routing-attribute	consistency	GOT-S24	routing-attribute	105	a routing row with a missing attribute: lowering artefact
+doc	routing-token	oracle/cases/routing-token.md
+report	routing-token	1	27	DC-1
+finding	routing-token	consistency	GOT-S24	routing-agreement	83	an S24 fill that contradicts the routing table: quint predicate
+doc	routing-section	oracle/cases/routing-section.md
+report	routing-section	1	27	DC-1
+finding	routing-section	consistency	GOT-S24	routing-section	83	the S24 fill names section 6 and the routing table sits in section 5
+doc	routing-aggregate	oracle/cases/routing-aggregate.md
+report	routing-aggregate	1	27	DC-1
+finding	routing-aggregate	consistency	GOT-S24	routing-aggregate	112	the routing table's count disagrees: checked-now=4
+doc	readings-agree	oracle/cases/readings-agree.md
+report	readings-agree	0	27	DC-1
+doc	readings-disagree	oracle/cases/readings-disagree.md
+report	readings-disagree	1	27	DC-1
+finding	readings-disagree	consistency	GOT-S13	readings-disagree	96	an affected slot's readings line disagrees with its carrier's: GOT-S13
+doc	pair-order	oracle/cases/pair-order.md
+report	pair-order	1	27	DC-1
+finding	pair-order	consistency	GOT-S13	pair-order	30	the OPEN line pairs do not follow the table order
+doc	dual	oracle/cases/dual.md
+report	dual	1	27	DC-1
+finding	dual	consistency	GOT-S24	dual-implementation	175	two implementing artefacts and no shared generated table
+doc	dual-shared	oracle/cases/dual-shared.md
+report	dual-shared	0	27	DC-1

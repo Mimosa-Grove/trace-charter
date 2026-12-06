@@ -1,0 +1,505 @@
+# captured from dev/trace-charter e474be2 got/parse and got/input over fixtures
+corpus	conformant DC-1	conformant-dc1.md	DC-1	0	none	0	6	0	
+witness	conformant-dc1.md	attest	GOT-S01	58	attestation duty	fixtures/conformant-dc1.md
+witness	conformant-dc1.md	attest	GOT-S05	66	attestation duty	fixtures/conformant-dc1.md
+witness	conformant-dc1.md	attest	GOT-S07	68	attestation duty	fixtures/conformant-dc1.md
+witness	conformant-dc1.md	attest	GOT-S14	75	attestation duty	fixtures/conformant-dc1.md
+witness	conformant-dc1.md	attest	GOT-S19	80	attestation duty	fixtures/conformant-dc1.md
+witness	conformant-dc1.md	attest	GOT-S21	82	attestation duty	fixtures/conformant-dc1.md
+corpus	adopted DC-1	itf-janet-requirements.md	DC-1	0	none	58	114	0	
+fault	itf-janet-requirements.md	slot	token	GOT-S01	338	token not in the closed set: node disposition=dispositions accept	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S01	338	token not in the closed set: skip=no skip	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S01	338	origin token absent: section 7.6	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S02a	339	origin token absent: N1, N2	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S02b	340	origin token absent: N1, N2	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S02c	341	origin token absent: N1, N2	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S02d	342	origin token absent: N1, N2	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	order	GOT-S02e	343	entry beyond the axis set: the constructors and the writer refuse	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	order	GOT-S02e	343	entry beyond the axis set: there is no separate typecheck	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S02e	343	origin token absent: section 7.2 and section 8, AC6	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S03	344	token not in the closed set: kind=kinds entry	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S03	344	token not in the closed set: kind=construct and gate	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S03	344	token not in the closed set: detail cell=detail cell named	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S03	344	token not in the closed set: unreachable code=unreachable code removed	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S03	344	origin token absent: section 7.6	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S04	345	token not in the closed set: order=`json-syntax` precedes `invalid-utf8` in the total order	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S04	345	origin token absent: section 7.6	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S05	346	token not in the closed set: disposition=admit	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S05	346	token not in the closed set: overstatement argument=overstatement argument required	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S05	346	origin token absent: section 7.4	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S06	347	token not in the closed set: each step=each step a syntactic fact	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S06	347	token not in the closed set: terminal fallback=terminal fallback refusal	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S06	347	origin token absent: section 7.1	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S07	348	token not in the closed set: artefact pair=artefact pair both named	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S07	348	origin token absent: section 8, AC1 and AC2	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S08	349	origin token absent: the decision register	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S09	350	token not in the closed set: fallback=fallback obligation	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S09	350	origin token absent: section 8, AC1	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S10	351	token not in the closed set: covers=covers both	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S10	351	token not in the closed set: regeneration=regeneration semantic	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S10	351	origin token absent: section 8	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S11	352	token not in the closed set: home=home table	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S11	352	origin token absent: section 8	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S12	353	token not in the closed set: missing pin=missing pin refused	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S12	353	token not in the closed set: regeneration=regeneration full	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S12	353	origin token absent: section 8	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S13	354	token not in the closed set: pins=the declared dependency on janet-json 0.2.0	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S13	354	token not in the closed set: pins=pinned at that release	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S13	354	origin token absent: section 7.9	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S14	355	origin token absent: section 11	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S15	356	origin token absent: section 8, AC4	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S16	357	token not in the closed set: synonyms=synonyms flagged	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S16	357	origin token absent: section 6.3	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S17	358	origin token absent: the decision register is data	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S18	359	origin token absent: section 6.4	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S19	360	token not in the closed set: domain sentence=domain sentence present	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S19	360	origin token absent: section 8	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S20	361	token not in the closed set: refs=section and id	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S20	361	origin token absent: this charter	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S21	362	token not in the closed set: scope=deferred with the owner	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S21	362	token not in the closed set: routing=the owner is named	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S21	362	origin token absent: N8 to N11	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S24	363	token not in the closed set: backend per clause=backend per clause	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S24	363	token not in the closed set: coverage class=coverage class stated	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S24	363	token not in the closed set: lowering artefact=lowering artefact N/A with reason	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S24	363	origin token absent: section 10	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	token	GOT-S25	364	token not in the closed set: observable surface=observable surface ITF shapes named	fixtures/itf-janet-requirements.md
+fault	itf-janet-requirements.md	slot	origin	GOT-S25	364	origin token absent: section 10	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S01	338	attestation duty	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S01	338	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S01	338	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S01	338	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S01	338	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02a	339	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02a	339	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02a	339	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02a	339	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02b	340	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02b	340	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02b	340	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02b	340	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02c	341	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02c	341	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02c	341	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02c	341	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02d	342	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02d	342	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02d	342	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02d	342	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02e	343	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02e	343	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02e	343	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S02e	343	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S03	344	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S03	344	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S03	344	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S03	344	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S04	345	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S04	345	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S04	345	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S04	345	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S05	346	attestation duty	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S05	346	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S05	346	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S05	346	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S05	346	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S06	347	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S06	347	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S06	347	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S06	347	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S07	348	attestation duty	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S07	348	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S07	348	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S07	348	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S07	348	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S08	349	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S08	349	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S08	349	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S08	349	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S09	350	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S09	350	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S09	350	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S09	350	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S10	351	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S10	351	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S10	351	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S10	351	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S11	352	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S11	352	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S11	352	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S11	352	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S12	353	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S12	353	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S12	353	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S12	353	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S13	354	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S13	354	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S13	354	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S13	354	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S14	355	attestation duty	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S14	355	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S14	355	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S14	355	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S14	355	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S15	356	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S15	356	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S15	356	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S15	356	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S16	357	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S16	357	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S16	357	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S16	357	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S17	358	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S17	358	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S17	358	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S17	358	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S18	359	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S18	359	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S18	359	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S18	359	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S19	360	attestation duty	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S19	360	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S19	360	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S19	360	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S19	360	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S20	361	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S20	361	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S20	361	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S20	361	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S21	362	attestation duty	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S21	362	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S21	362	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S21	362	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S21	362	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S24	363	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S24	363	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S24	363	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S24	363	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S25	364	four-prompt answer absent: rationale: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S25	364	four-prompt answer absent: priority: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S25	364	four-prompt answer absent: owner: 	fixtures/itf-janet-requirements.md
+witness	itf-janet-requirements.md	attest	GOT-S25	364	four-prompt answer absent: risk: 	fixtures/itf-janet-requirements.md
+corpus	adopted DC-2	qocq-slot-table.md	DC-2	0	none	86	107	0	
+fault	qocq-slot-table.md	slot	origin	GOT-S01	16	origin token absent: charter section 5 opening	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S02a	17	token not in the closed set: assignment count=one per variable in every action body	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	order	GOT-S02a	17	entry beyond the axis set: a second update is `R-CONSTRUCT` rank 14.	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S02a	17	origin token absent: charter section 5.1 duplicate-assignment paragraph	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	order	GOT-S02b	18	entry beyond the axis set: a body that assigns none or some is `R-CONSTRUCT`.	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S02b	18	origin token absent: charter section 5.1 partial-assignment paragraph	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S02c	19	token not in the closed set: body form=init body conjunctive	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	order	GOT-S02c	19	entry beyond the axis set: non-init action body conjunctive	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	order	GOT-S02c	19	entry beyond the axis set: step declaration disjunctive over named actions	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	order	GOT-S02c	19	entry beyond the axis set: a nested disjunction inside a body is `R-CONSTRUCT`.	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S02c	19	origin token absent: charter section 5.1	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S02d	20	token not in the closed set: read=init no state read	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S02d	20	token not in the closed set: read=non-init state read allowed	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S02d	20	origin token absent: charter section 5.1 init paragraphs (QNT101)	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S02e	21	token not in the closed set: typecheck boundary=classification refuses the five shapes	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	order	GOT-S02e	21	entry beyond the axis set: producer typecheck facts (QNT101, QNT200, QNT202) are recorded as parse-carried, not the deciding boundary.	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S02e	21	origin token absent: charter section 5.1 parameterised, duplicate and init paragraphs	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S03	22	token not in the closed set: unreachable code=marked (a fixture subject is named for every zero-count code).	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S03	22	origin token absent: charter section 5.5 tables	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S04	23	token not in the closed set: selector=one deterministic rule (collect then minimum rank)	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S04	23	token not in the closed set: rank statement=once (section 5.5 table).	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S04	23	origin token absent: charter section 5.5	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S05	24	token not in the closed set: disposition=gate-refuse	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S05	24	token not in the closed set: overstatement argument=required sentence present for every construct row.	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S05	24	origin token absent: charter section 5.6	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S06	25	token not in the closed set: order=ordered attempts (declaration kind	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S06	25	token not in the closed set: order=init check	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S06	25	token not in the closed set: order=shape A	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S06	25	token not in the closed set: order=shape B)	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S06	25	token not in the closed set: terminal fallback=obligation.	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S06	25	origin token absent: charter section 6.1	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S07	26	token not in the closed set: claim=existential with reachability for observations	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	label	GOT-S07	26	label does not resolve: artifact pair	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S07	26	origin token absent: charter section 6.1 observation pair	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S08	27	token not in the closed set: location=separate file (`SPEC.obligations.v`)	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S08	27	token not in the closed set: naming=explicit token (`Abort` plus the report obligations field).	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S08	27	origin token absent: charter section 6.2	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S09	28	token not in the closed set: fallback=continue route (shape A	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S09	28	token not in the closed set: fallback=shape B	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S09	28	token not in the closed set: fallback=obligation).	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S09	28	origin token absent: charter section 6.1 step 2	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S10	29	token not in the closed set: covers=inputs and outputs (spec	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S10	29	token not in the closed set: covers=companion	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S10	29	token not in the closed set: covers=`.v`	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S10	29	token not in the closed set: covers=obligations	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S10	29	token not in the closed set: covers=pin	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S10	29	token not in the closed set: covers=report)	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S10	29	token not in the closed set: regeneration=byte-exact.	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S10	29	origin token absent: charter section 7.1	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S11	30	token not in the closed set: binding=one artifact per count	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S11	30	token not in the closed set: home=caption (section 9.3 caption) and report field (`obligations`).	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S11	30	origin token absent: charter section 9.3 caption	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S12	31	token not in the closed set: missing pin=refusal (`PIN-MISSING`)	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S12	31	token not in the closed set: regeneration=full (byte-exact).	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S12	31	origin token absent: charter section 7.1	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S13	32	token not in the closed set: pins=tool (meta and resolved prover)	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S13	32	token not in the closed set: pins=producer (emitter version)	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S13	32	token not in the closed set: pins=library (decoder commit)	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S13	32	token not in the closed set: location=prose.	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S13	32	origin token absent: charter section 4.1	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S14	33	token not in the closed set: oracle=external (charter text and corpus bytes)	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S14	33	token not in the closed set: unit=bytes for digests and declarations for counts	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S14	33	token not in the closed set: independence=separate implementation (`scripts/census.janet` re-derives from bytes).	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S14	33	origin token absent: charter section 9.3	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S15	34	token not in the closed set: subject=fixture and spec model	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S15	34	token not in the closed set: disposition=reachable.	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S15	34	origin token absent: charter AC-7	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S16	35	token not in the closed set: definition=first use (section 12 rule 1)	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S16	35	token not in the closed set: synonyms=flagged (one term	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S16	35	token not in the closed set: synonyms=one meaning).	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S16	35	origin token absent: charter section 12 rules 1 and 10	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S17	36	token not in the closed set: rulings=data (D register and section 11)	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S17	36	token not in the closed set: sweep=mechanical where instrumented (census table and caption) and manual over prose.	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S17	36	origin token absent: charter section 10	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S18	37	token not in the closed set: status=settled (OQ-1 and OQ-2).	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S18	37	origin token absent: charter section 11	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S19	38	token not in the closed set: domain sentence=present (per-shape table and the per-emitter determinism sentence).	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S19	38	origin token absent: charter section 6.1 first paragraph	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S20	39	token not in the closed set: refs=id and artifact	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S20	39	token not in the closed set: staleness=tree-pinned.	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S20	39	origin token absent: charter section 12 rule 7	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S21	40	token not in the closed set: scope=non-goal and deferred with owner	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	token	GOT-S21	40	token not in the closed set: routing=named owner.	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	origin	GOT-S21	40	origin token absent: charter section 3	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	missing	GOT-S24	14	mandatory slot has no row: GOT-S24	fixtures/qocq-slot-table.md
+fault	qocq-slot-table.md	slot	missing	GOT-S25	14	mandatory slot has no row: GOT-S25	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S01	16	attestation duty	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S01	16	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S01	16	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S01	16	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S01	16	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02a	17	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02a	17	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02a	17	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02a	17	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02b	18	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02b	18	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02b	18	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02b	18	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02c	19	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02c	19	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02c	19	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02c	19	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02d	20	attestation duty	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02d	20	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02d	20	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02d	20	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02d	20	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02e	21	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02e	21	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02e	21	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S02e	21	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S03	22	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S03	22	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S03	22	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S03	22	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S04	23	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S04	23	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S04	23	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S04	23	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S05	24	attestation duty	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S05	24	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S05	24	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S05	24	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S05	24	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S06	25	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S06	25	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S06	25	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S06	25	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S07	26	attestation duty	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S07	26	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S07	26	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S07	26	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S07	26	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S08	27	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S08	27	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S08	27	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S08	27	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S09	28	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S09	28	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S09	28	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S09	28	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S10	29	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S10	29	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S10	29	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S10	29	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S11	30	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S11	30	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S11	30	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S11	30	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S12	31	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S12	31	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S12	31	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S12	31	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S13	32	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S13	32	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S13	32	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S13	32	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S14	33	attestation duty	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S14	33	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S14	33	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S14	33	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S14	33	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S15	34	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S15	34	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S15	34	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S15	34	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S16	35	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S16	35	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S16	35	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S16	35	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S17	36	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S17	36	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S17	36	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S17	36	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S18	37	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S18	37	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S18	37	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S18	37	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S19	38	attestation duty	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S19	38	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S19	38	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S19	38	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S19	38	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S20	39	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S20	39	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S20	39	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S20	39	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S21	40	attestation duty	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S21	40	four-prompt answer absent: rationale: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S21	40	four-prompt answer absent: priority: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S21	40	four-prompt answer absent: owner: 	fixtures/qocq-slot-table.md
+witness	qocq-slot-table.md	attest	GOT-S21	40	four-prompt answer absent: risk: 	fixtures/qocq-slot-table.md
+corpus	pre-grammar itf-ocaml	itf-ocaml-requirements.md	none	1	entry	0	0	2	no fill table
+corpus	pre-grammar quint-check-trace	quint-check-trace-requirements.md	none	1	entry	0	0	2	no fill table
+corpus	mutant slot	mutants/slot.md	DC-1	0	none	1	6	0	
+fault	mutants/slot.md	slot	value	GOT-S05	66	empty value outside an OPEN row	fixtures/mutants/slot.md
+witness	mutants/slot.md	attest	GOT-S01	58	attestation duty	fixtures/mutants/slot.md
+witness	mutants/slot.md	attest	GOT-S05	66	attestation duty	fixtures/mutants/slot.md
+witness	mutants/slot.md	attest	GOT-S07	68	attestation duty	fixtures/mutants/slot.md
+witness	mutants/slot.md	attest	GOT-S14	75	attestation duty	fixtures/mutants/slot.md
+witness	mutants/slot.md	attest	GOT-S19	80	attestation duty	fixtures/mutants/slot.md
+witness	mutants/slot.md	attest	GOT-S21	82	attestation duty	fixtures/mutants/slot.md
+corpus	mutant consistency	mutants/consistency.md	DC-1	0	none	0	6	0	
+witness	mutants/consistency.md	attest	GOT-S01	58	attestation duty	fixtures/mutants/consistency.md
+witness	mutants/consistency.md	attest	GOT-S05	66	attestation duty	fixtures/mutants/consistency.md
+witness	mutants/consistency.md	attest	GOT-S07	68	attestation duty	fixtures/mutants/consistency.md
+witness	mutants/consistency.md	attest	GOT-S14	75	attestation duty	fixtures/mutants/consistency.md
+witness	mutants/consistency.md	attest	GOT-S19	80	attestation duty	fixtures/mutants/consistency.md
+witness	mutants/consistency.md	attest	GOT-S21	82	attestation duty	fixtures/mutants/consistency.md
+corpus	mutant term	mutants/term.md	DC-1	0	none	0	6	0	
+witness	mutants/term.md	attest	GOT-S01	59	attestation duty	fixtures/mutants/term.md
+witness	mutants/term.md	attest	GOT-S05	67	attestation duty	fixtures/mutants/term.md
+witness	mutants/term.md	attest	GOT-S07	69	attestation duty	fixtures/mutants/term.md
+witness	mutants/term.md	attest	GOT-S14	76	attestation duty	fixtures/mutants/term.md
+witness	mutants/term.md	attest	GOT-S19	81	attestation duty	fixtures/mutants/term.md
+witness	mutants/term.md	attest	GOT-S21	83	attestation duty	fixtures/mutants/term.md
+corpus	mutant ruling	mutants/ruling.md	DC-1	0	none	0	6	0	
+witness	mutants/ruling.md	attest	GOT-S01	59	attestation duty	fixtures/mutants/ruling.md
+witness	mutants/ruling.md	attest	GOT-S05	67	attestation duty	fixtures/mutants/ruling.md
+witness	mutants/ruling.md	attest	GOT-S07	69	attestation duty	fixtures/mutants/ruling.md
+witness	mutants/ruling.md	attest	GOT-S14	76	attestation duty	fixtures/mutants/ruling.md
+witness	mutants/ruling.md	attest	GOT-S19	81	attestation duty	fixtures/mutants/ruling.md
+witness	mutants/ruling.md	attest	GOT-S21	83	attestation duty	fixtures/mutants/ruling.md
+corpus	mutant claim	mutants/claim.md	DC-1	0	none	0	6	0	
+witness	mutants/claim.md	attest	GOT-S01	59	attestation duty	fixtures/mutants/claim.md
+witness	mutants/claim.md	attest	GOT-S05	67	attestation duty	fixtures/mutants/claim.md
+witness	mutants/claim.md	attest	GOT-S07	69	attestation duty	fixtures/mutants/claim.md
+witness	mutants/claim.md	attest	GOT-S14	76	attestation duty	fixtures/mutants/claim.md
+witness	mutants/claim.md	attest	GOT-S19	81	attestation duty	fixtures/mutants/claim.md
+witness	mutants/claim.md	attest	GOT-S21	83	attestation duty	fixtures/mutants/claim.md
+corpus	mutant criterion	mutants/criterion.md	DC-1	0	none	0	6	0	
+witness	mutants/criterion.md	attest	GOT-S01	59	attestation duty	fixtures/mutants/criterion.md
+witness	mutants/criterion.md	attest	GOT-S05	67	attestation duty	fixtures/mutants/criterion.md
+witness	mutants/criterion.md	attest	GOT-S07	69	attestation duty	fixtures/mutants/criterion.md
+witness	mutants/criterion.md	attest	GOT-S14	76	attestation duty	fixtures/mutants/criterion.md
+witness	mutants/criterion.md	attest	GOT-S19	81	attestation duty	fixtures/mutants/criterion.md
+witness	mutants/criterion.md	attest	GOT-S21	83	attestation duty	fixtures/mutants/criterion.md
+corpus	mutant reference	mutants/reference.md	DC-1	0	none	0	6	0	
+witness	mutants/reference.md	attest	GOT-S01	59	attestation duty	fixtures/mutants/reference.md
+witness	mutants/reference.md	attest	GOT-S05	67	attestation duty	fixtures/mutants/reference.md
+witness	mutants/reference.md	attest	GOT-S07	69	attestation duty	fixtures/mutants/reference.md
+witness	mutants/reference.md	attest	GOT-S14	76	attestation duty	fixtures/mutants/reference.md
+witness	mutants/reference.md	attest	GOT-S19	81	attestation duty	fixtures/mutants/reference.md
+witness	mutants/reference.md	attest	GOT-S21	83	attestation duty	fixtures/mutants/reference.md
+corpus	mutant pair	mutants/pair.md	DC-1	0	none	0	6	0	
+witness	mutants/pair.md	attest	GOT-S01	58	attestation duty	fixtures/mutants/pair.md
+witness	mutants/pair.md	attest	GOT-S05	66	attestation duty	fixtures/mutants/pair.md
+witness	mutants/pair.md	attest	GOT-S07	68	attestation duty	fixtures/mutants/pair.md
+witness	mutants/pair.md	attest	GOT-S14	75	attestation duty	fixtures/mutants/pair.md
+witness	mutants/pair.md	attest	GOT-S19	80	attestation duty	fixtures/mutants/pair.md
+witness	mutants/pair.md	attest	GOT-S21	82	attestation duty	fixtures/mutants/pair.md
+corpus	mutant construct	mutants/construct.md	DC-1	0	none	1	5	0	
+fault	mutants/construct.md	slot	missing	GOT-S01	56	mandatory slot has no row: GOT-S01	fixtures/mutants/construct.md
+witness	mutants/construct.md	attest	GOT-S05	66	attestation duty	fixtures/mutants/construct.md
+witness	mutants/construct.md	attest	GOT-S07	68	attestation duty	fixtures/mutants/construct.md
+witness	mutants/construct.md	attest	GOT-S14	75	attestation duty	fixtures/mutants/construct.md
+witness	mutants/construct.md	attest	GOT-S19	80	attestation duty	fixtures/mutants/construct.md
+witness	mutants/construct.md	attest	GOT-S21	82	attestation duty	fixtures/mutants/construct.md
+corpus	mutant omitted-section	mutants/omitted-section.md	DC-1	0	none	0	6	0	
+witness	mutants/omitted-section.md	attest	GOT-S01	58	attestation duty	fixtures/mutants/omitted-section.md
+witness	mutants/omitted-section.md	attest	GOT-S05	66	attestation duty	fixtures/mutants/omitted-section.md
+witness	mutants/omitted-section.md	attest	GOT-S07	68	attestation duty	fixtures/mutants/omitted-section.md
+witness	mutants/omitted-section.md	attest	GOT-S14	75	attestation duty	fixtures/mutants/omitted-section.md
+witness	mutants/omitted-section.md	attest	GOT-S19	80	attestation duty	fixtures/mutants/omitted-section.md
+witness	mutants/omitted-section.md	attest	GOT-S21	82	attestation duty	fixtures/mutants/omitted-section.md
+corpus	mutant duplicate-row	mutants/duplicate-row.md	DC-1	0	none	1	7	0	
+fault	mutants/duplicate-row.md	slot	duplicate	GOT-S05	67	slot carries more than one row: GOT-S05	fixtures/mutants/duplicate-row.md
+witness	mutants/duplicate-row.md	attest	GOT-S01	58	attestation duty	fixtures/mutants/duplicate-row.md
+witness	mutants/duplicate-row.md	attest	GOT-S05	66	attestation duty	fixtures/mutants/duplicate-row.md
+witness	mutants/duplicate-row.md	attest	GOT-S05	67	attestation duty	fixtures/mutants/duplicate-row.md
+witness	mutants/duplicate-row.md	attest	GOT-S07	69	attestation duty	fixtures/mutants/duplicate-row.md
+witness	mutants/duplicate-row.md	attest	GOT-S14	76	attestation duty	fixtures/mutants/duplicate-row.md
+witness	mutants/duplicate-row.md	attest	GOT-S19	81	attestation duty	fixtures/mutants/duplicate-row.md
+witness	mutants/duplicate-row.md	attest	GOT-S21	83	attestation duty	fixtures/mutants/duplicate-row.md
+corpus	mutant non-registry-row	mutants/non-registry-row.md	DC-1	0	none	1	6	0	
+fault	mutants/non-registry-row.md	slot	non-registry	GOT-Z99	67	fill row slot is outside the registry: GOT-Z99	fixtures/mutants/non-registry-row.md
+witness	mutants/non-registry-row.md	attest	GOT-S01	58	attestation duty	fixtures/mutants/non-registry-row.md
+witness	mutants/non-registry-row.md	attest	GOT-S05	66	attestation duty	fixtures/mutants/non-registry-row.md
+witness	mutants/non-registry-row.md	attest	GOT-S07	69	attestation duty	fixtures/mutants/non-registry-row.md
+witness	mutants/non-registry-row.md	attest	GOT-S14	76	attestation duty	fixtures/mutants/non-registry-row.md
+witness	mutants/non-registry-row.md	attest	GOT-S19	81	attestation duty	fixtures/mutants/non-registry-row.md
+witness	mutants/non-registry-row.md	attest	GOT-S21	83	attestation duty	fixtures/mutants/non-registry-row.md
+corpus	mutant omitted-section-1	mutants/omitted-section-1.md	DC-1	0	none	0	6	0	
+witness	mutants/omitted-section-1.md	attest	GOT-S01	52	attestation duty	fixtures/mutants/omitted-section-1.md
+witness	mutants/omitted-section-1.md	attest	GOT-S05	60	attestation duty	fixtures/mutants/omitted-section-1.md
+witness	mutants/omitted-section-1.md	attest	GOT-S07	62	attestation duty	fixtures/mutants/omitted-section-1.md
+witness	mutants/omitted-section-1.md	attest	GOT-S14	69	attestation duty	fixtures/mutants/omitted-section-1.md
+witness	mutants/omitted-section-1.md	attest	GOT-S19	74	attestation duty	fixtures/mutants/omitted-section-1.md
+witness	mutants/omitted-section-1.md	attest	GOT-S21	76	attestation duty	fixtures/mutants/omitted-section-1.md
+corpus	mutant omitted-section-6	mutants/omitted-section-6.md	DC-1	0	none	0	6	0	
+witness	mutants/omitted-section-6.md	attest	GOT-S01	58	attestation duty	fixtures/mutants/omitted-section-6.md
+witness	mutants/omitted-section-6.md	attest	GOT-S05	66	attestation duty	fixtures/mutants/omitted-section-6.md
+witness	mutants/omitted-section-6.md	attest	GOT-S07	68	attestation duty	fixtures/mutants/omitted-section-6.md
+witness	mutants/omitted-section-6.md	attest	GOT-S14	75	attestation duty	fixtures/mutants/omitted-section-6.md
+witness	mutants/omitted-section-6.md	attest	GOT-S19	80	attestation duty	fixtures/mutants/omitted-section-6.md
+witness	mutants/omitted-section-6.md	attest	GOT-S21	82	attestation duty	fixtures/mutants/omitted-section-6.md
+corpus	mutant omitted-section-7	mutants/omitted-section-7.md	DC-1	0	none	0	6	0	
+witness	mutants/omitted-section-7.md	attest	GOT-S01	58	attestation duty	fixtures/mutants/omitted-section-7.md
+witness	mutants/omitted-section-7.md	attest	GOT-S05	66	attestation duty	fixtures/mutants/omitted-section-7.md
+witness	mutants/omitted-section-7.md	attest	GOT-S07	68	attestation duty	fixtures/mutants/omitted-section-7.md
+witness	mutants/omitted-section-7.md	attest	GOT-S14	75	attestation duty	fixtures/mutants/omitted-section-7.md
+witness	mutants/omitted-section-7.md	attest	GOT-S19	80	attestation duty	fixtures/mutants/omitted-section-7.md
+witness	mutants/omitted-section-7.md	attest	GOT-S21	82	attestation duty	fixtures/mutants/omitted-section-7.md
+corpus	mutant review-lock	mutants/review-lock.md	DC-1	0	none	0	6	0	
+witness	mutants/review-lock.md	attest	GOT-S01	58	attestation duty	fixtures/mutants/review-lock.md
+witness	mutants/review-lock.md	attest	GOT-S05	66	attestation duty	fixtures/mutants/review-lock.md
+witness	mutants/review-lock.md	attest	GOT-S07	68	attestation duty	fixtures/mutants/review-lock.md
+witness	mutants/review-lock.md	attest	GOT-S14	75	attestation duty	fixtures/mutants/review-lock.md
+witness	mutants/review-lock.md	attest	GOT-S19	80	attestation duty	fixtures/mutants/review-lock.md
+witness	mutants/review-lock.md	attest	GOT-S21	82	attestation duty	fixtures/mutants/review-lock.md
+corpus	mutant entry	mutants/entry.md	DC-1	1	entry	0	0	2	no fill table
+construct	construct	construct	58	a fill row that does not parse
+construct	omitted-section	construct	83	an omitted section: section 5
+construct	omitted-section-1	construct	11	an omitted section: section 1
+construct	omitted-section-6	construct	118	an omitted section: section 6
+construct	omitted-section-7	construct	123	an omitted section: section 7
+construct	conformant	none	-1	
+digest-record-row	GOT-S17	1
+digest-record-fill	GOT-S17	10e21fef5a7ecbc95c51e075f422ca5971f42a4e174ae1b3c165796ce9cc320e	10e21fef5a7ecbc95c51e075f422ca5971f42a4e174ae1b3c165796ce9cc320e
+digest-blob-base	df234703c08244332fdba956b02eb1c50e45ce0d
+digest-blob-probe	24ae15ce9741d53115a9fc71c2b761790ca47995
+PARSE CAPTURE END-MARKER

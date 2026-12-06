@@ -1,0 +1,858 @@
+# captured from the Trace Charter grammar and fixtures/vendor/charter.md
+slots	GOT-S01
+slots	GOT-S02a
+slots	GOT-S02b
+slots	GOT-S02c
+slots	GOT-S02d
+slots	GOT-S02e
+slots	GOT-S03
+slots	GOT-S04
+slots	GOT-S05
+slots	GOT-S06
+slots	GOT-S07
+slots	GOT-S08
+slots	GOT-S09
+slots	GOT-S10
+slots	GOT-S11
+slots	GOT-S12
+slots	GOT-S13
+slots	GOT-S14
+slots	GOT-S15
+slots	GOT-S16
+slots	GOT-S17
+slots	GOT-S18
+slots	GOT-S19
+slots	GOT-S20
+slots	GOT-S21
+slots	GOT-S24
+slots	GOT-S25
+slots	GOT-S22
+slots	GOT-S23
+decision	GOT-S01	Acceptance totality
+decision	GOT-S02a	Assignment count
+decision	GOT-S02b	Coverage
+decision	GOT-S02c	Body form
+decision	GOT-S02d	Read and uniqueness boundary
+decision	GOT-S02e	Typecheck boundary
+decision	GOT-S03	Refusal inventory
+decision	GOT-S04	Precedence and tie-break
+decision	GOT-S05	Absence and omission
+decision	GOT-S06	Output-form selection procedure
+decision	GOT-S07	Observation semantics
+decision	GOT-S08	Unproved-claim routing
+decision	GOT-S09	Refutation condition
+decision	GOT-S10	Artefact set
+decision	GOT-S11	Count binding
+decision	GOT-S12	Pin and drift
+decision	GOT-S13	Version identity
+decision	GOT-S14	Oracle and unit
+decision	GOT-S15	Reachable subject
+decision	GOT-S16	Term registry
+decision	GOT-S17	Ruling propagation
+decision	GOT-S18	Open-question form
+decision	GOT-S19	Claim domain
+decision	GOT-S20	Cross-reference integrity
+decision	GOT-S21	Scope and deferral
+decision	GOT-S24	Lowering and routing
+decision	GOT-S25	Trace equivalence
+decision	GOT-S22	Change classification
+decision	GOT-S23	Spec-gate decision
+check	GOT-S01	SC0
+check	GOT-S01	C5
+check	GOT-S01	AT
+check	GOT-S02a	SC0
+check	GOT-S02a	SC1
+check	GOT-S02b	SC0
+check	GOT-S02b	SC1
+check	GOT-S02c	SC0
+check	GOT-S02c	SC1
+check	GOT-S02d	SC0
+check	GOT-S02d	SC1
+check	GOT-S02d	AT
+check	GOT-S02e	SC0
+check	GOT-S02e	SC1
+check	GOT-S03	C1
+check	GOT-S03	C3
+check	GOT-S03	C4
+check	GOT-S03	SC0
+check	GOT-S04	C5
+check	GOT-S04	SC1
+check	GOT-S05	SC0
+check	GOT-S05	SC1
+check	GOT-S05	AT
+check	GOT-S06	SC0
+check	GOT-S06	SC1
+check	GOT-S07	SC0
+check	GOT-S07	C5
+check	GOT-S07	AT
+check	GOT-S08	C3
+check	GOT-S08	SC0
+check	GOT-S09	SC0
+check	GOT-S09	C5
+check	GOT-S10	C3
+check	GOT-S10	C4
+check	GOT-S11	C3
+check	GOT-S11	C5
+check	GOT-S12	C3
+check	GOT-S12	C4
+check	GOT-S12	SC1
+check	GOT-S13	C1
+check	GOT-S13	C3
+check	GOT-S14	SC0
+check	GOT-S14	C3
+check	GOT-S14	AT
+check	GOT-S15	C4
+check	GOT-S15	C6
+check	GOT-S16	C1
+check	GOT-S17	C2
+check	GOT-S18	SC0
+check	GOT-S18	C6
+check	GOT-S19	SC0
+check	GOT-S19	AT
+check	GOT-S20	C4
+check	GOT-S21	C6
+check	GOT-S21	AT
+check	GOT-S24	C3
+check	GOT-S24	C6
+check	GOT-S25	C3
+check	GOT-S25	C6
+check	GOT-S22	C3
+check	GOT-S22	C6
+check	GOT-S23	C6
+check	GOT-S23	C5
+axis	GOT-S01	domain	0
+token	GOT-S01	domain	accept-iff total
+token	GOT-S01	domain	enumerated refusals
+token	GOT-S01	domain	partial with named gap
+axis	GOT-S01	node disposition	1
+token	GOT-S01	node disposition	accept
+token	GOT-S01	node disposition	entry-refuse
+token	GOT-S01	node disposition	construct-refuse
+axis	GOT-S01	skip	0
+token	GOT-S01	skip	forbidden
+axis	GOT-S02a	assignment count	0
+token	GOT-S02a	assignment count	none
+token	GOT-S02a	assignment count	one
+token	GOT-S02a	assignment count	many
+axis	GOT-S02b	coverage	0
+token	GOT-S02b	coverage	all
+token	GOT-S02b	coverage	partial
+axis	GOT-S02c	body form	0
+token	GOT-S02c	body form	conjunctive
+token	GOT-S02c	body form	disjunctive
+token	GOT-S02c	body form	nested
+axis	GOT-S02d	read	0
+token	GOT-S02d	read	no state read
+token	GOT-S02d	read	state read allowed
+axis	GOT-S02d	uniqueness	0
+token	GOT-S02d	uniqueness	at most one
+token	GOT-S02d	uniqueness	many
+axis	GOT-S02e	typecheck boundary	0
+token	GOT-S02e	typecheck boundary	classification refuses
+token	GOT-S02e	typecheck boundary	typecheck refuses
+token	GOT-S02e	typecheck boundary	both
+axis	GOT-S03	kind	1
+token	GOT-S03	kind	entry
+token	GOT-S03	kind	construct
+token	GOT-S03	kind	gate
+token	GOT-S03	kind	run-level
+axis	GOT-S03	detail cell	0
+token	GOT-S03	detail cell	named
+token	GOT-S03	detail cell	empty
+axis	GOT-S03	unreachable code	0
+token	GOT-S03	unreachable code	none
+token	GOT-S03	unreachable code	removed
+token	GOT-S03	unreachable code	marked
+axis	GOT-S04	order	0
+token	GOT-S04	order	total
+token	GOT-S04	order	partial with named ties
+token	GOT-S04	order	unordered
+axis	GOT-S04	selector	0
+token	GOT-S04	selector	one deterministic rule
+token	GOT-S04	selector	check order
+axis	GOT-S04	rank statement	0
+token	GOT-S04	rank statement	once
+token	GOT-S04	rank statement	per section
+axis	GOT-S05	disposition	1
+token	GOT-S05	disposition	accept
+token	GOT-S05	disposition	entry-refuse
+token	GOT-S05	disposition	construct-refuse
+axis	GOT-S05	overstatement argument	0
+token	GOT-S05	overstatement argument	required sentence
+token	GOT-S05	overstatement argument	none
+axis	GOT-S06	order	0
+token	GOT-S06	order	ordered attempts
+token	GOT-S06	order	unordered predicate
+axis	GOT-S06	each step	0
+token	GOT-S06	each step	kernel fact
+token	GOT-S06	each step	syntactic fact
+token	GOT-S06	each step	heuristic
+axis	GOT-S06	terminal fallback	0
+token	GOT-S06	terminal fallback	obligation
+token	GOT-S06	terminal fallback	refusal
+token	GOT-S06	terminal fallback	named alternative
+axis	GOT-S07	claim	0
+token	GOT-S07	claim	universal
+token	GOT-S07	claim	existential with reachability
+token	GOT-S07	claim	pair
+token	GOT-S07	claim	none
+axis	GOT-S07	artefact pair	0
+token	GOT-S07	artefact pair	both named
+token	GOT-S07	artefact pair	one named
+axis	GOT-S08	location	0
+token	GOT-S08	location	separate file
+token	GOT-S08	location	inline
+token	GOT-S08	location	refused
+axis	GOT-S08	naming	0
+token	GOT-S08	naming	explicit token
+token	GOT-S08	naming	none
+axis	GOT-S09	condition	0
+token	GOT-S09	condition	both lemmas close
+token	GOT-S09	condition	one lemma closes
+token	GOT-S09	condition	no condition
+axis	GOT-S09	fallback	0
+token	GOT-S09	fallback	continue route
+token	GOT-S09	fallback	obligation
+axis	GOT-S10	covers	0
+token	GOT-S10	covers	inputs
+token	GOT-S10	covers	outputs
+token	GOT-S10	covers	both
+axis	GOT-S10	regeneration	0
+token	GOT-S10	regeneration	byte-exact
+token	GOT-S10	regeneration	semantic
+token	GOT-S10	regeneration	none
+axis	GOT-S11	binding	0
+token	GOT-S11	binding	one artefact per count
+token	GOT-S11	binding	prose copy
+token	GOT-S11	binding	no artefact
+axis	GOT-S11	home	0
+token	GOT-S11	home	caption
+token	GOT-S11	home	table
+token	GOT-S11	home	prose
+axis	GOT-S12	pin	0
+token	GOT-S12	pin	normalised hash
+token	GOT-S12	pin	byte hash
+token	GOT-S12	pin	none
+axis	GOT-S12	missing pin	0
+token	GOT-S12	missing pin	refusal
+token	GOT-S12	missing pin	warning
+axis	GOT-S12	regeneration	0
+token	GOT-S12	regeneration	full
+token	GOT-S12	regeneration	partial
+axis	GOT-S13	pins	1
+token	GOT-S13	pins	tool
+token	GOT-S13	pins	producer
+token	GOT-S13	pins	evaluator
+token	GOT-S13	pins	library
+axis	GOT-S13	location	0
+token	GOT-S13	location	header
+token	GOT-S13	location	manifest
+token	GOT-S13	location	prose
+axis	GOT-S14	oracle	0
+token	GOT-S14	oracle	external
+token	GOT-S14	oracle	internal
+token	GOT-S14	oracle	none
+axis	GOT-S14	unit	0
+token	GOT-S14	unit	bytes
+token	GOT-S14	unit	code points
+token	GOT-S14	unit	nodes
+token	GOT-S14	unit	values
+axis	GOT-S14	independence	0
+token	GOT-S14	independence	separate implementation
+token	GOT-S14	independence	shared
+token	GOT-S14	independence	unknown
+axis	GOT-S15	subject	0
+token	GOT-S15	subject	fixture
+token	GOT-S15	subject	test cell
+token	GOT-S15	subject	gate oracle
+token	GOT-S15	subject	spec model
+token	GOT-S15	subject	none
+axis	GOT-S15	disposition	1
+token	GOT-S15	disposition	reachable
+token	GOT-S15	disposition	removed
+token	GOT-S15	disposition	marked
+axis	GOT-S16	definition	0
+token	GOT-S16	definition	first use
+token	GOT-S16	definition	glossary
+token	GOT-S16	definition	undefined
+axis	GOT-S16	synonyms	0
+token	GOT-S16	synonyms	flagged
+token	GOT-S16	synonyms	allowed
+axis	GOT-S17	rulings	0
+token	GOT-S17	rulings	data
+token	GOT-S17	rulings	prose
+token	GOT-S17	rulings	none
+axis	GOT-S17	sweep	0
+token	GOT-S17	sweep	mechanical
+token	GOT-S17	sweep	manual
+token	GOT-S17	sweep	none
+axis	GOT-S18	form	0
+token	GOT-S18	form	two readings plus ruling target
+axis	GOT-S18	status	0
+token	GOT-S18	status	open
+token	GOT-S18	status	settled
+axis	GOT-S18	provenance	0
+token	GOT-S18	provenance	draft
+token	GOT-S18	provenance	person
+token	GOT-S18	provenance	agent
+axis	GOT-S19	domain	0
+token	GOT-S19	domain	universal
+token	GOT-S19	domain	shape-specific
+token	GOT-S19	domain	conditional
+axis	GOT-S19	domain sentence	0
+token	GOT-S19	domain sentence	present
+token	GOT-S19	domain sentence	absent
+axis	GOT-S20	refs	0
+token	GOT-S20	refs	section
+token	GOT-S20	refs	id
+token	GOT-S20	refs	line anchor
+token	GOT-S20	refs	artefact
+axis	GOT-S20	anchor uniqueness	0
+token	GOT-S20	anchor uniqueness	unique
+token	GOT-S20	anchor uniqueness	collision allowed
+axis	GOT-S20	staleness	0
+token	GOT-S20	staleness	tree-pinned
+token	GOT-S20	staleness	unpinned
+axis	GOT-S21	scope	0
+token	GOT-S21	scope	in scope
+token	GOT-S21	scope	non-goal
+token	GOT-S21	scope	deferred with owner
+axis	GOT-S21	routing	0
+token	GOT-S21	routing	named owner
+token	GOT-S21	routing	none
+axis	GOT-S24	backend per clause	0
+token	GOT-S24	backend per clause	Quint predicate
+token	GOT-S24	backend per clause	conformance config
+token	GOT-S24	backend per clause	pin and drift gate
+token	GOT-S24	backend per clause	none
+axis	GOT-S24	coverage class	0
+token	GOT-S24	coverage class	checked-now
+token	GOT-S24	coverage class	checked-with-a-planned-instrument
+token	GOT-S24	coverage class	deferred-with-evidence
+axis	GOT-S24	lowering artefact	0
+token	GOT-S24	lowering artefact	present beside the prose
+token	GOT-S24	lowering artefact	N/A with the reason
+axis	GOT-S25	comparison	0
+token	GOT-S25	comparison	state-equivalence per step
+token	GOT-S25	comparison	per-trace adjudication
+token	GOT-S25	comparison	none
+axis	GOT-S25	observable surface	0
+token	GOT-S25	observable surface	ITF shapes named
+token	GOT-S25	observable surface	free prose
+axis	GOT-S22	alters	0
+token	GOT-S22	alters	behaviour
+token	GOT-S22	alters	contract
+token	GOT-S22	alters	error shape
+token	GOT-S22	alters	performance
+token	GOT-S22	alters	published claim
+token	GOT-S22	alters	none
+axis	GOT-S22	evidence	0
+token	GOT-S22	evidence	before and after
+token	GOT-S22	evidence	none
+axis	GOT-S23	decision	0
+token	GOT-S23	decision	spec amendment
+token	GOT-S23	decision	no spec with reason
+axis	GOT-S23	battery	0
+token	GOT-S23	battery	required
+token	GOT-S23	battery	not required with reason
+familyset	0	accept
+familyset	0	entry-refuse
+familyset	0	construct-refuse
+familyset	1	entry
+familyset	1	construct
+familyset	1	gate
+familyset	1	run-level
+familyset	2	tool
+familyset	2	producer
+familyset	2	evaluator
+familyset	2	library
+familyset	3	reachable
+familyset	3	removed
+familyset	3	marked
+mandatory	DC-1	GOT-S01
+mandatory	DC-1	GOT-S02a
+mandatory	DC-1	GOT-S02b
+mandatory	DC-1	GOT-S02c
+mandatory	DC-1	GOT-S02d
+mandatory	DC-1	GOT-S02e
+mandatory	DC-1	GOT-S03
+mandatory	DC-1	GOT-S04
+mandatory	DC-1	GOT-S05
+mandatory	DC-1	GOT-S06
+mandatory	DC-1	GOT-S07
+mandatory	DC-1	GOT-S08
+mandatory	DC-1	GOT-S09
+mandatory	DC-1	GOT-S10
+mandatory	DC-1	GOT-S11
+mandatory	DC-1	GOT-S12
+mandatory	DC-1	GOT-S13
+mandatory	DC-1	GOT-S14
+mandatory	DC-1	GOT-S15
+mandatory	DC-1	GOT-S16
+mandatory	DC-1	GOT-S17
+mandatory	DC-1	GOT-S18
+mandatory	DC-1	GOT-S19
+mandatory	DC-1	GOT-S20
+mandatory	DC-1	GOT-S21
+mandatory	DC-1	GOT-S24
+mandatory	DC-1	GOT-S25
+mandatory	DC-2	GOT-S01
+mandatory	DC-2	GOT-S02a
+mandatory	DC-2	GOT-S02b
+mandatory	DC-2	GOT-S02c
+mandatory	DC-2	GOT-S02d
+mandatory	DC-2	GOT-S02e
+mandatory	DC-2	GOT-S03
+mandatory	DC-2	GOT-S04
+mandatory	DC-2	GOT-S05
+mandatory	DC-2	GOT-S06
+mandatory	DC-2	GOT-S07
+mandatory	DC-2	GOT-S08
+mandatory	DC-2	GOT-S09
+mandatory	DC-2	GOT-S10
+mandatory	DC-2	GOT-S11
+mandatory	DC-2	GOT-S12
+mandatory	DC-2	GOT-S13
+mandatory	DC-2	GOT-S14
+mandatory	DC-2	GOT-S15
+mandatory	DC-2	GOT-S16
+mandatory	DC-2	GOT-S17
+mandatory	DC-2	GOT-S18
+mandatory	DC-2	GOT-S19
+mandatory	DC-2	GOT-S20
+mandatory	DC-2	GOT-S21
+mandatory	DC-2	GOT-S24
+mandatory	DC-2	GOT-S25
+mandatory	DC-3	GOT-S01
+mandatory	DC-3	GOT-S02a
+mandatory	DC-3	GOT-S02b
+mandatory	DC-3	GOT-S02c
+mandatory	DC-3	GOT-S02d
+mandatory	DC-3	GOT-S02e
+mandatory	DC-3	GOT-S03
+mandatory	DC-3	GOT-S04
+mandatory	DC-3	GOT-S05
+mandatory	DC-3	GOT-S06
+mandatory	DC-3	GOT-S07
+mandatory	DC-3	GOT-S08
+mandatory	DC-3	GOT-S09
+mandatory	DC-3	GOT-S10
+mandatory	DC-3	GOT-S11
+mandatory	DC-3	GOT-S12
+mandatory	DC-3	GOT-S13
+mandatory	DC-3	GOT-S14
+mandatory	DC-3	GOT-S15
+mandatory	DC-3	GOT-S16
+mandatory	DC-3	GOT-S17
+mandatory	DC-3	GOT-S18
+mandatory	DC-3	GOT-S19
+mandatory	DC-3	GOT-S20
+mandatory	DC-3	GOT-S21
+mandatory	DC-3	GOT-S24
+mandatory	DC-3	GOT-S25
+mandatory	DC-3	GOT-S22
+mandatory	DC-3	GOT-S23
+classid	SC0
+classid	SC1
+classid	C1
+classid	C2
+classid	C3
+classid	C4
+classid	C5
+classid	C6
+attestation	GOT-S01
+attestation	GOT-S02d
+attestation	GOT-S05
+attestation	GOT-S07
+attestation	GOT-S14
+attestation	GOT-S19
+attestation	GOT-S21
+declblock	document class	DC-1
+declblock	slots	the fill table in section 2
+declblock	term registry	section 11
+declblock	supersession list	section 11
+declblock	artefact set	the GOT-S10 row in section 2
+declblock	count bindings	section 12
+declblock	consistency pairs	section 5
+declblock	lock record	`got-charter-lock.jdn`
+declblock	review record	`got-checker-charter-review.md`
+declblock	top section	13
+declblock	grammar pin	the tag `0.1.0`, pin P1 in section 13
+declblock	corpus pins	pins P2 to P6 in section 13
+declaration	document class	DC-1
+declaration	grammar pin	the tag `0.1.0`, pin P1 in section 13
+declaration	top section	13
+declaration	lock record	`got-charter-lock.jdn`
+declaration	corpus pins	pins P2 to P6 in section 13
+declaration	term registry	section 11
+declaration	supersession list	section 11
+top	13
+grammarpin	0.1.0	9bbe2c031a44257935f3a42902525e63676dfdcb
+pinrow	P1	0.1.0	9bbe2c031a44257935f3a42902525e63676dfdcb
+declaredids	P1	P1
+declaredids	P2 to P4	P2
+declaredids	P2 to P4	P3
+declaredids	P2 to P4	P4
+declaredids	P1, P3 to P5	P1
+declaredids	P1, P3 to P5	P3
+declaredids	P1, P3 to P5	P4
+declaredids	P1, P3 to P5	P5
+declaredids	P5 to P2	P2
+declaredids	P5 to P2	P5
+declaredids	P1 P2 P6	P1
+declaredids	P1 P2 P6	P2
+declaredids	P1 P2 P6	P6
+expandpin	P2 to P4		P2
+expandpin	P2 to P4		P3
+expandpin	P2 to P4		P4
+expandpin	P2 to P4	P5	P5
+expandpin	P2 to P4	P5	P2
+expandpin	P2 to P4	P5	P3
+expandpin	P2 to P4	P5	P4
+expandpin	P1	P1	P1
+strip	`P1`	P1
+strip	a`b`c	abc
+strip	P2	P2
+slotprefix	GOT-S01	GOT-S
+slotprefix	DC-1	DC-
+slotprefix	X9	X
+slotprefix	abc	abc
+allids	GOT-S	GOT-S01 and GOT-S10 x	GOT-S01
+allids	GOT-S	GOT-S01 and GOT-S10 x	GOT-S10
+allids	S	S1 S22	S1
+allids	S	S1 S22	S22
+allids	P	P1 P2 to P4	P1
+allids	P	P1 P2 to P4	P2
+allids	P	P1 P2 to P4	P4
+sectionnum	section 11	11
+sectionnum	sections 3, 4	<nil>
+sectionnum	section 0	0
+sectionnum	no	<nil>
+sectionrange	1	66	100
+sectionrange	2	101	173
+sectionrange	3	174	227
+sectionrange	13	752	773
+sectionrange	14	-1	-1
+sectionrange	99	-1	-1
+headingnum	term	<nil>
+headingnum	glossary	11
+headingnum	pins	13
+sectiontext	1	cd631d810e0ce18ab70cde87129bb1b616d48138fbed39263712edb021b4f492
+sectiontext	2	de51b1b1500662dae8a00073da4b456eddc46a72a51d8cf842d906a407471870
+sectiontext	3	153f32e345b342d1cb7aefed9c9d9822548a8b4946775b755985eecca3622db9
+sectiontext	11	c13d5c661de7186ff4fdb6ff73572af6dc5cb9aeb1c79afaa4aa9ce17bd2acec
+sectiontext	13	1bc1cc0619292b797ee7db96886d0d40e41fdbcb3135c286d4e476fd7e3bb7bc
+glossary	691	729
+term	charter	a document written under the grammar, with a fill table and a declared class.	696
+term	fill row	one row of the fill table, one per mandatory slot.	698
+term	finding	one report line that a class rule raised.	699
+term	fault	an admitted surface form of finding in the grammar's own usage. A fault line is a finding.	700
+term	witness line	one report line that names a review duty and never gates.	702
+term	refusal	the checker's stop under one of the four refusal kinds, from the refused input to the run that did not complete.	704
+term	kind	the finding kind or the refusal kind of one report line.	706
+term	report	the checker's output for one run, with its fault lines, its witness lines, its summary line and its end marker.	707
+term	lock record	the machine-readable revision record of section 5.	709
+term	SHA-256	the hash algorithm the fill and revision hashes use (section 5.1).	710
+term	review token	the session or person name that a reviewed fill carries.	712
+term	supersession list	the charter's ruled term replacements; the list names frozen mode, superseded by the frozen verb.	714
+term	document class	one of DC-1, DC-2 and DC-3 (grammar section 5).	716
+term	conformance config	the charter's declaration block, which the checker reads.	717
+term	clause	one decided element of a contract (grammar section 3).	719
+term	routing row	one row of the routing table, one per clause.	720
+term	lowered machine form	the machine artefact a contract emits beside its prose (grammar section 3).	721
+term	mutant cell	one corpus cell with one fault introduced.	723
+term	DC-1	the requirements charter class.	724
+term	DC-2	the specification document class.	725
+term	DC-3	the change request class.	726
+term	GOF-008	the routed SC1 inventory item, settled in section 4.1.	727
+term	GOF-009	the routed input declaration item, settled in section 6.1.	728
+supersession	frozen mode	the frozen verb
+supdeclared	1
+supentry	1
+supparsed	1
+variant	Refusal	refuse
+variant	Kind	Class
+count	slot identifiers in the grammar registry	29	the registry tables, parsed by the instrument	737
+count	fill rows in this charter	27	the fill table in section 2	738
+count	FILLED rows	22	the fill table's status column	739
+count	N/A rows	5	the five action-body rows	740
+count	OPEN rows	0	the fill table's status column	741
+count	classes	8	the class table in section 4	742
+count	SC1 rules	6	the inventory in section 4.1	743
+count	fault kinds, witness kinds, refusal kinds	9, 1, 4	the kind set in section 4	744
+count	lock states	4	the state machine in section 5.2	745
+count	routing rows	25	the routing table in section 3	746
+count	routed planned, deferred, checked-now	22, 3, 0	the routing table's coverage column	747
+count	acceptance criteria	10	section 7.1	748
+count	corpus cells	5	the corpus table in section 7.2	749
+count	glossary terms	23	section 11	750
+prose	Each count in section 12	one artefact	128
+criterion	AC1	492	On the conformant DC-1 cell, the checker reports zero faults and six witness lines. The cell is the pinned probe charter of section 7.2.
+criterion	AC2	495	On the adopted DC-1 cell, the checker reports the pinned baseline, fifty-eight slot faults and one hundred and fourteen witness lines. The itf-janet charter is the cell.
+criterion	AC3	499	On the adopted DC-2 cell, the checker reports the pinned baseline, eighty-six slot faults and one hundred and seven witness lines. The qocq slot table is the cell.
+criterion	AC4	503	On the two pre-grammar charters, the checker refuses at the entry boundary. It exits two with one entry refusal line per file and no fault kind. The two files carry no fill table, and that state is their known state under the grammar.
+criterion	AC5	508	Every fault kind has one mutant cell, and the mutant yields exactly one finding of that kind at the expected anchor. The mutant set has eleven cells, nine for the fault kinds and two for the entry and construct refusals.
+criterion	AC6	513	Two consecutive runs over one input produce byte-identical reports. A charter whose fill rows arrive in shuffled order produces the same finding order.
+criterion	AC7	517	The check verb refuses an absent, stale or recorded fill as a review-lock fault, and the run exits zero. The record verb writes and exits zero. The frozen verb writes nothing. It refuses an absent or stale record as a gate refusal and exits two.
+criterion	AC8	522	The record round-trips. Recording an unchanged charter changes no record byte, and a reviewed fill keeps its status across a re-record.
+criterion	AC9	525	The spec set's three modules pass `quint verify` and the `quint-audit` lint, and the test suite mirrors every invariant. The lock record's ITF traces replay under the state-equivalence comparison.
+criterion	AC10	529	The checker's own C6 run over this charter reports zero criterion faults. Every criterion above names an artefact and a predicate.
+tableof	declaration	0	53	document class
+tableof	declaration	0	53	DC-1
+tableof	declaration	1	54	slots
+tableof	declaration	1	54	the fill table in section 2
+tableof	declaration	2	55	term registry
+tableof	declaration	2	55	section 11
+tableof	declaration	3	56	supersession list
+tableof	declaration	3	56	section 11
+tableof	declaration	4	57	artefact set
+tableof	declaration	4	57	the GOT-S10 row in section 2
+tableof	declaration	5	58	count bindings
+tableof	declaration	5	58	section 12
+tableof	declaration	6	59	consistency pairs
+tableof	declaration	6	59	section 5
+tableof	declaration	7	60	lock record
+tableof	declaration	7	60	`got-charter-lock.jdn`
+tableof	declaration	8	61	review record
+tableof	declaration	8	61	`got-checker-charter-review.md`
+tableof	declaration	9	62	top section
+tableof	declaration	9	62	13
+tableof	declaration	10	63	grammar pin
+tableof	declaration	10	63	the tag `0.1.0`, pin P1 in section 13
+tableof	declaration	11	64	corpus pins
+tableof	declaration	11	64	pins P2 to P6 in section 13
+tableof	cell	0	539	conformant DC-1
+tableof	cell	0	539	`got-reference-probe-contract-throwaway.md`
+tableof	cell	0	539	P2
+tableof	cell	0	539	DC-1
+tableof	cell	0	539	zero faults, six witnesses
+tableof	cell	1	540	adopted DC-1
+tableof	cell	1	540	`itf-janet/requirements.md`
+tableof	cell	1	540	P3
+tableof	cell	1	540	DC-1
+tableof	cell	1	540	fifty-eight slot faults, one hundred and fourteen witnesses
+tableof	cell	2	541	adopted DC-2
+tableof	cell	2	541	`qocq/specs/slot-table.md`
+tableof	cell	2	541	P4
+tableof	cell	2	541	DC-2
+tableof	cell	2	541	eighty-six slot faults, one hundred and seven witnesses
+tableof	cell	3	542	pre-grammar
+tableof	cell	3	542	`itf-ocaml/requirements.md`
+tableof	cell	3	542	P5
+tableof	cell	3	542	none
+tableof	cell	3	542	one entry refusal
+tableof	cell	4	543	pre-grammar
+tableof	cell	4	543	`quint-check-trace/requirements.md`
+tableof	cell	4	543	P6
+tableof	cell	4	543	none
+tableof	cell	4	543	one entry refusal
+tableof	pin	0	759	P1 the grammar
+tableof	pin	0	759	`0.1.0`
+tableof	pin	0	759	`9bbe2c031a44257935f3a42902525e63676dfdcb`
+tableof	pin	1	760	P2 the conformant cell
+tableof	pin	1	760	`0.1.0`
+tableof	pin	1	760	`df234703c08244332fdba956b02eb1c50e45ce0d`
+tableof	pin	2	761	P3 the itf-janet charter
+tableof	pin	2	761	`0.1.0`
+tableof	pin	2	761	`22125d0baf78275958059177ef3c9e6678ed5673`
+tableof	pin	3	762	P4 the qocq slot table
+tableof	pin	3	762	`0.1.0`
+tableof	pin	3	762	`9dada0114f05319f4f0efc10258172428d1aeb1b`
+tableof	pin	4	763	P5 the itf-ocaml charter
+tableof	pin	4	763	`d44db9e`
+tableof	pin	4	763	`01a2d3a2ee98db751e7afabecd355c73e7cd8d96`
+tableof	pin	5	764	P6 the checktrace charter
+tableof	pin	5	764	`0.1.0`
+tableof	pin	5	764	`5be720c110410ea5830af456f25cec319d38c58b`
+wordsof	The declaration block	declaration
+wordsof	The declaration block	block
+wordsof	GOT-S01 value cell	value
+wordsof	GOT-S01 value cell	cell
+surface	01a2d3a2ee98db751e7afabecd355c73e7cd8d96
+surface	22125d0baf78275958059177ef3c9e6678ed5673
+surface	5be720c110410ea5830af456f25cec319d38c58b
+surface	9bbe2c031a44257935f3a42902525e63676dfdcb
+surface	9dada0114f05319f4f0efc10258172428d1aeb1b
+surface	acceptance
+surface	adopted
+surface	artefact
+surface	attestation
+surface	battery
+surface	bindings
+surface	block
+surface	cannot
+surface	cell
+surface	cells
+surface	charter
+surface	check
+surface	checker
+surface	checktrace
+surface	class
+surface	classes
+surface	clause
+surface	config
+surface	conformance
+surface	conformant
+surface	consistency
+surface	contract
+surface	corpus
+surface	count
+surface	criteria
+surface	d44db9e
+surface	decision
+surface	declaration
+surface	declarations
+surface	df234703c08244332fdba956b02eb1c50e45ce0d
+surface	document
+surface	eight
+surface	eighty
+surface	entry
+surface	error
+surface	fault
+surface	faults
+surface	fifty
+surface	fill
+surface	finding
+surface	first
+surface	form
+surface	fourteen
+surface	frozen
+surface	gates
+surface	glossary
+surface	goals
+surface	grammar
+surface	hundred
+surface	implementation
+surface	input
+surface	inventory
+surface	janet
+surface	kind
+surface	lane
+surface	line
+surface	list
+surface	lock
+surface	lowered
+surface	machine
+surface	mutant
+surface	name
+surface	none
+surface	ocaml
+surface	pairs
+surface	phase
+surface	pins
+surface	probe
+surface	qocq
+surface	quint
+surface	reads
+surface	record
+surface	reference
+surface	refusal
+surface	refusals
+surface	register
+surface	registry
+surface	report
+surface	requirements
+surface	review
+surface	revision
+surface	routing
+surface	rule
+surface	section
+surface	series
+surface	seven
+surface	slot
+surface	slots
+surface	sources
+surface	spec
+surface	specs
+surface	state
+surface	supersession
+surface	surface
+surface	table
+surface	term
+surface	throwaway
+surface	token
+surface	trace
+surface	verb
+surface	verification
+surface	witness
+surface	witnesses
+surface	zero
+heading	2	1	66
+heading	2	2	101
+heading	3	2.1	145
+heading	2	3	174
+heading	2	4	228
+heading	3	4.1	257
+heading	3	4.2	281
+heading	3	4.3	311
+heading	2	5	328
+heading	3	5.1	341
+heading	3	5.2	367
+heading	3	5.3	383
+heading	3	5.4	402
+heading	2	6	413
+heading	3	6.1	422
+heading	3	6.2	435
+heading	3	6.3	455
+heading	2	7	482
+heading	3	7.1	490
+heading	3	7.2	532
+heading	3	7.3	560
+heading	2	8	574
+heading	2	9	594
+heading	3	9.1	600
+heading	3	9.2	615
+heading	3	9.3	638
+heading	3	9.4	656
+heading	2	10	665
+heading	2	11	691
+heading	2	12	730
+heading	2	13	752
+declrow	document class	DC-1	53
+declrow	slots	the fill table in section 2	54
+declrow	term registry	section 11	55
+declrow	supersession list	section 11	56
+declrow	artefact set	the GOT-S10 row in section 2	57
+declrow	count bindings	section 12	58
+declrow	consistency pairs	section 5	59
+declrow	lock record	`got-charter-lock.jdn`	60
+declrow	review record	`got-checker-charter-review.md`	61
+declrow	top section	13	62
+declrow	grammar pin	the tag `0.1.0`, pin P1 in section 13	63
+declrow	corpus pins	pins P2 to P6 in section 13	64
+register	GOT-S01	acceptance totality.	150
+register	GOT-S02	the action-body family, five member slots, S02a to S02e.	151
+register	GOT-S03	the refusal inventory.	152
+register	GOT-S04	precedence and tie-break.	153
+register	GOT-S05	absence and omission.	154
+register	GOT-S06	the output-form selection procedure.	155
+register	GOT-S07	observation semantics.	156
+register	GOT-S08	unproved-claim routing.	157
+register	GOT-S09	the refutation condition.	158
+register	GOT-S10	the artefact set.	159
+register	GOT-S11	count binding.	160
+register	GOT-S12	pin and drift.	161
+register	GOT-S13	version identity.	162
+register	GOT-S14	oracle and unit.	163
+register	GOT-S15	the reachable subject.	164
+register	GOT-S16	the term registry.	165
+register	GOT-S17	ruling propagation.	166
+register	GOT-S18	the open-question form.	167
+register	GOT-S19	the claim domain.	168
+register	GOT-S20	cross-reference integrity.	169
+register	GOT-S21	scope and deferral.	170
+register	GOT-S24	lowering and routing.	171
+register	GOT-S25	trace equivalence.	172
+docconfig	23	1	2	14	1	10	109	31	30	12	23	29
+celltable-cell	conformant DC-1	conformant-dc1.md	DC-1	0	6	P2
+celltable-cell	adopted DC-1	itf-janet-requirements.md	DC-1	58	114	P3
+celltable-cell	adopted DC-2	qocq-slot-table.md	DC-2	86	107	P4
+celltable-cell	pre-grammar itf-ocaml	itf-ocaml-requirements.md	none	0	0	P5
+celltable-cell	pre-grammar quint-check-trace	quint-check-trace-requirements.md	none	0	0	P6
+celltable-pin	P1	../grammar.md	9bbe2c031a44257935f3a42902525e63676dfdcb
+celltable-pin	P2	conformant-dc1.md	df234703c08244332fdba956b02eb1c50e45ce0d
+celltable-pin	P3	itf-janet-requirements.md	22125d0baf78275958059177ef3c9e6678ed5673
+celltable-pin	P4	qocq-slot-table.md	9dada0114f05319f4f0efc10258172428d1aeb1b
+celltable-pin	P5	itf-ocaml-requirements.md	01a2d3a2ee98db751e7afabecd355c73e7cd8d96
+celltable-pin	P6	quint-check-trace-requirements.md	5be720c110410ea5830af456f25cec319d38c58b
+celltable-vendor	V1	charter.md	61a8acecfa45247ad766cb69bde2efcdb722cfc9

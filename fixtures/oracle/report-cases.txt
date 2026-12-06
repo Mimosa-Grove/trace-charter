@@ -1,0 +1,59 @@
+# captured from dev/trace-charter e474be2 got/kinds and got/report
+kinds|fault|slot,consistency,term,ruling,claim,reference,pair,criterion,review-lock
+kinds|witness|attest
+kinds|refusal|entry,gate,construct,run-level
+classes|SC0,SC1,C1,C2,C3,C4,C5,C6
+classkind|SC0|slot
+classkind|SC1|consistency
+classkind|C1|term
+classkind|C2|ruling
+classkind|C3|claim
+classkind|C4|reference
+classkind|C5|pair
+classkind|C6|criterion
+classprop|SC0|slot completeness
+classprop|SC1|cross-slot consistency
+classprop|C1|term registry
+classprop|C2|ruling propagation
+classprop|C3|claim-evidence binding
+classprop|C4|cross-reference integrity
+classprop|C5|declared consistency pairs
+classprop|C6|acceptance-criterion shape
+stages|entry,pre-parse-gate,construct,post-parse-gate,run-level
+rank|entry|0
+rank|gate|1
+rank|construct|2
+rank|run-level|4
+exit|entry|2
+exit|gate|2
+exit|construct|1
+exit|run-level|3
+kindorder|slot,consistency,term,ruling,claim,reference,pair,criterion,review-lock,attest,entry,gate,construct,run-level
+case|sort
+slots|GOT-S01,GOT-S02,GOT-S03
+finding|slot|GOT-S03|cell.md|9|b|third
+finding|term|GOT-S01|cell.md|3|a|first
+finding|slot|GOT-S01|cell.md|7|c|second
+finding|review-lock|GOT-S02|cell.md|2|d|lock
+witness|attest|GOT-S02|cell.md|4|answers
+witness|attest|GOT-S01|cell.md|8|origin
+line|FAULT slot cell.md:7 GOT-S01 second
+line|FAULT term cell.md:3 GOT-S01 first
+line|FAULT review-lock cell.md:2 GOT-S02 lock
+line|FAULT slot cell.md:9 GOT-S03 third
+line|WITNESS attest cell.md:8 GOT-S01 origin
+line|WITNESS attest cell.md:4 GOT-S02 answers
+line|SUMMARY slot=2 term=1 review-lock=1 attest=2 total=6
+line|CHECKER END-MARKER
+endcase
+case|refusal
+slots|GOT-S01,GOT-S02,GOT-S03
+refusal|construct|cell.md|a row does not parse
+line|REFUSAL construct cell.md a row does not parse
+line|SUMMARY construct=1 total=1
+line|CHECKER END-MARKER
+endcase
+case|summary
+summarykinds|slot,term,slot,attest,entry
+line|SUMMARY slot=2 term=1 attest=1 entry=1 total=5
+endcase

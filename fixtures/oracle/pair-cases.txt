@@ -1,0 +1,11 @@
+# captured from the reference tree got/sc1 C5 over the listed records
+doc	base	conformant-dc1.md
+c5	base	0	0	0
+doc	pair	mutants/pair.md
+c5	pair	1	1	0
+finding	pair	pair	GOT-S17	disagreeing-pair	78	a disagreeing pair: GOT-S17
+doc	absent	oracle/cases/absent.md
+c5	absent	1	0	1
+finding	absent	review-lock	GOT-S17	absent-fill	56	the check verb refuses an absent fill: GOT-S17
+doc	empty	conformant-dc1.md
+c5	empty	0	0	0

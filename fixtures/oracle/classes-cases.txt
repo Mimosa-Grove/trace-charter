@@ -1,0 +1,289 @@
+# captured from the reference tree got/classes over the listed documents
+doc	base	conformant-dc1.md
+report	base	c1	0
+report	base	c2own	0
+report	base	c2charter	0
+report	base	c3	0
+report	base	c4	2
+finding	base	c4	reference	section 15	unresolved-citation	134	an unresolved citation: section 15
+finding	base	c4	reference	section 15	unresolved-citation	166	an unresolved citation: section 15
+report	base	c6	0
+doc	charter	vendor/charter.md
+report	charter	c1	0
+report	charter	c2own	0
+report	charter	c2charter	0
+report	charter	c3	0
+report	charter	c4	0
+report	charter	c6	0
+doc	term	mutants/term.md
+report	term	c1	1
+finding	term	c1	term	Cell	duplicate-definition	54	a second definition of one concept: Cell
+report	term	c2own	0
+report	term	c2charter	0
+report	term	c3	0
+report	term	c4	2
+finding	term	c4	reference	section 15	unresolved-citation	135	an unresolved citation: section 15
+finding	term	c4	reference	section 15	unresolved-citation	167	an unresolved citation: section 15
+report	term	c6	0
+doc	ruling	mutants/ruling.md
+report	ruling	c1	0
+report	ruling	c2own	0
+report	ruling	c2charter	1
+finding	ruling	c2charter	ruling	frozen mode	superseded-form	47	a superseded term named by the declared supersession list: frozen mode superseded by the frozen verb
+report	ruling	c3	0
+report	ruling	c4	2
+finding	ruling	c4	reference	section 15	unresolved-citation	135	an unresolved citation: section 15
+finding	ruling	c4	reference	section 15	unresolved-citation	167	an unresolved citation: section 15
+report	ruling	c6	0
+doc	claim	mutants/claim.md
+report	claim	c1	0
+report	claim	c2own	0
+report	claim	c2charter	0
+report	claim	c3	1
+finding	claim	c3	claim	check count	no-binding	47	a count with no binding: check count
+report	claim	c4	2
+finding	claim	c4	reference	section 15	unresolved-citation	135	an unresolved citation: section 15
+finding	claim	c4	reference	section 15	unresolved-citation	167	an unresolved citation: section 15
+report	claim	c6	0
+doc	criterion	mutants/criterion.md
+report	criterion	c1	0
+report	criterion	c2own	0
+report	criterion	c2charter	0
+report	criterion	c3	0
+report	criterion	c4	2
+finding	criterion	c4	reference	section 15	unresolved-citation	135	an unresolved citation: section 15
+finding	criterion	c4	reference	section 15	unresolved-citation	167	an unresolved citation: section 15
+report	criterion	c6	1
+finding	criterion	c6	criterion	AC1	no-artefact	47	a criterion with no artefact: AC1
+doc	reference	mutants/reference.md
+report	reference	c1	0
+report	reference	c2own	0
+report	reference	c2charter	0
+report	reference	c3	0
+report	reference	c4	3
+finding	reference	c4	reference	section 12	unresolved-citation	47	an unresolved citation: section 12
+finding	reference	c4	reference	section 15	unresolved-citation	135	an unresolved citation: section 15
+finding	reference	c4	reference	section 15	unresolved-citation	167	an unresolved citation: section 15
+report	reference	c6	0
+doc	term-dup	oracle/cases/term-dup.md
+report	term-dup	c1	1
+finding	term-dup	c1	term	Cell	duplicate-definition	54	a second definition of one concept: Cell
+report	term-dup	c2own	0
+report	term-dup	c2charter	0
+report	term-dup	c3	0
+report	term-dup	c4	2
+finding	term-dup	c4	reference	section 15	unresolved-citation	135	an unresolved citation: section 15
+finding	term-dup	c4	reference	section 15	unresolved-citation	167	an unresolved citation: section 15
+report	term-dup	c6	0
+doc	variant-bad	oracle/cases/variant-bad.md
+report	variant-bad	c1	1
+finding	variant-bad	c1	term	class	variant-second-meaning	3	a listed variant that carries a second grammar meaning: class, canonical Kind
+report	variant-bad	c2own	0
+report	variant-bad	c2charter	0
+report	variant-bad	c3	0
+report	variant-bad	c4	0
+report	variant-bad	c6	0
+doc	variant-ok	oracle/cases/variant-ok.md
+report	variant-ok	c1	0
+report	variant-ok	c2own	0
+report	variant-ok	c2charter	0
+report	variant-ok	c3	0
+report	variant-ok	c4	0
+report	variant-ok	c6	0
+doc	ruling-insert	oracle/cases/ruling-insert.md
+report	ruling-insert	c1	0
+report	ruling-insert	c2own	0
+report	ruling-insert	c2charter	1
+finding	ruling-insert	c2charter	ruling	frozen mode	superseded-form	47	a superseded term named by the declared supersession list: frozen mode superseded by the frozen verb
+report	ruling-insert	c3	0
+report	ruling-insert	c4	2
+finding	ruling-insert	c4	reference	section 15	unresolved-citation	135	an unresolved citation: section 15
+finding	ruling-insert	c4	reference	section 15	unresolved-citation	167	an unresolved citation: section 15
+report	ruling-insert	c6	0
+doc	declared	oracle/cases/declared.md
+report	declared	c1	0
+report	declared	c2own	0
+report	declared	c2charter	0
+report	declared	c3	0
+report	declared	c4	0
+report	declared	c6	0
+doc	broken	oracle/cases/broken.md
+report	broken	c1	0
+report	broken	c2own	0
+refusal	broken	c2own	construct	construct	cell.md	the declared supersession list yields no pair
+report	broken	c2charter	0
+refusal	broken	c2charter	construct	construct	cell.md	the declared supersession list yields no pair
+report	broken	c3	0
+report	broken	c4	0
+report	broken	c6	0
+doc	count-nil	oracle/cases/count-nil.md
+report	count-nil	c1	0
+report	count-nil	c2own	0
+report	count-nil	c2charter	0
+report	count-nil	c3	1
+finding	count-nil	c3	claim	routing rows	no-binding	6	a count with no binding: routing rows
+report	count-nil	c4	0
+report	count-nil	c6	0
+doc	count-dup	oracle/cases/count-dup.md
+report	count-dup	c1	0
+report	count-dup	c2own	0
+report	count-dup	c2charter	0
+report	count-dup	c3	1
+finding	count-dup	c3	claim	routing rows	second-copy	6	a second copy of a count: routing rows
+report	count-dup	c4	0
+report	count-dup	c6	0
+doc	binding-doc	oracle/cases/binding-doc.md
+report	binding-doc	c1	0
+report	binding-doc	c2own	0
+report	binding-doc	c2charter	0
+report	binding-doc	c3	1
+finding	binding-doc	c3	claim	check count	no-binding	3	a count with no binding: check count
+report	binding-doc	c4	0
+report	binding-doc	c6	0
+doc	binding-ok	oracle/cases/binding-ok.md
+report	binding-ok	c1	0
+report	binding-ok	c2own	0
+report	binding-ok	c2charter	0
+report	binding-ok	c3	0
+report	binding-ok	c4	0
+report	binding-ok	c6	0
+doc	count-ok	oracle/cases/count-ok.md
+report	count-ok	c1	0
+report	count-ok	c2own	0
+report	count-ok	c2charter	0
+report	count-ok	c3	0
+report	count-ok	c4	0
+report	count-ok	c6	0
+doc	c6-missing	oracle/cases/c6-missing.md
+report	c6-missing	c1	0
+report	c6-missing	c2own	0
+report	c6-missing	c2charter	0
+report	c6-missing	c3	0
+report	c6-missing	c4	2
+finding	c6-missing	c4	reference	section 15	unresolved-citation	135	an unresolved citation: section 15
+finding	c6-missing	c4	reference	section 15	unresolved-citation	167	an unresolved citation: section 15
+report	c6-missing	c6	1
+finding	c6-missing	c6	criterion	AC1	no-artefact	47	a criterion with no artefact: AC1
+doc	c6-nopred	oracle/cases/c6-nopred.md
+report	c6-nopred	c1	0
+report	c6-nopred	c2own	0
+report	c6-nopred	c2charter	0
+report	c6-nopred	c3	0
+report	c6-nopred	c4	3
+finding	c6-nopred	c4	reference	section 7.2	unresolved-citation	47	an unresolved citation: section 7.2
+finding	c6-nopred	c4	reference	section 15	unresolved-citation	135	an unresolved citation: section 15
+finding	c6-nopred	c4	reference	section 15	unresolved-citation	167	an unresolved citation: section 15
+report	c6-nopred	c6	1
+finding	c6-nopred	c6	criterion	AC2	no-predicate	47	a criterion with no backend and pass condition: AC2
+doc	c6-uncontrolled	oracle/cases/c6-uncontrolled.md
+report	c6-uncontrolled	c1	0
+report	c6-uncontrolled	c2own	0
+report	c6-uncontrolled	c2charter	0
+report	c6-uncontrolled	c3	0
+report	c6-uncontrolled	c4	3
+finding	c6-uncontrolled	c4	reference	section 7.2	unresolved-citation	47	an unresolved citation: section 7.2
+finding	c6-uncontrolled	c4	reference	section 15	unresolved-citation	135	an unresolved citation: section 15
+finding	c6-uncontrolled	c4	reference	section 15	unresolved-citation	167	an unresolved citation: section 15
+report	c6-uncontrolled	c6	1
+finding	c6-uncontrolled	c6	criterion	AC3	uncontrolled-artefact	47	a criterion bound to an artefact the project does not control: AC3
+doc	c6-clean	oracle/cases/c6-clean.md
+report	c6-clean	c1	0
+report	c6-clean	c2own	0
+report	c6-clean	c2charter	0
+report	c6-clean	c3	0
+report	c6-clean	c4	3
+finding	c6-clean	c4	reference	section 7.2	unresolved-citation	47	an unresolved citation: section 7.2
+finding	c6-clean	c4	reference	section 15	unresolved-citation	135	an unresolved citation: section 15
+finding	c6-clean	c4	reference	section 15	unresolved-citation	167	an unresolved citation: section 15
+report	c6-clean	c6	0
+doc	c6-surface	oracle/cases/c6-surface.md
+report	c6-surface	c1	0
+report	c6-surface	c2own	0
+report	c6-surface	c2charter	0
+report	c6-surface	c3	0
+report	c6-surface	c4	2
+finding	c6-surface	c4	reference	section 15	unresolved-citation	135	an unresolved citation: section 15
+finding	c6-surface	c4	reference	section 15	unresolved-citation	167	an unresolved citation: section 15
+report	c6-surface	c6	0
+doc	c4-dup	oracle/cases/c4-dup.md
+report	c4-dup	c1	0
+report	c4-dup	c2own	0
+report	c4-dup	c2charter	0
+report	c4-dup	c3	0
+report	c4-dup	c4	3
+finding	c4-dup	c4	reference	section 8	duplicate-anchor	132	a duplicate anchor: section 8
+finding	c4-dup	c4	reference	section 15	unresolved-citation	135	an unresolved citation: section 15
+finding	c4-dup	c4	reference	section 15	unresolved-citation	167	an unresolved citation: section 15
+report	c4-dup	c6	0
+doc	c4-sec	oracle/cases/c4-sec.md
+report	c4-sec	c1	0
+report	c4-sec	c2own	0
+report	c4-sec	c2charter	0
+report	c4-sec	c3	0
+report	c4-sec	c4	3
+finding	c4-sec	c4	reference	section 14	unresolved-citation	47	an unresolved citation: section 14
+finding	c4-sec	c4	reference	section 15	unresolved-citation	135	an unresolved citation: section 15
+finding	c4-sec	c4	reference	section 15	unresolved-citation	167	an unresolved citation: section 15
+report	c4-sec	c6	0
+doc	c4-id	oracle/cases/c4-id.md
+report	c4-id	c1	0
+report	c4-id	c2own	0
+report	c4-id	c2charter	0
+report	c4-id	c3	0
+report	c4-id	c4	3
+finding	c4-id	c4	reference	section 15	unresolved-citation	135	an unresolved citation: section 15
+finding	c4-id	c4	reference	section 15	unresolved-citation	167	an unresolved citation: section 15
+finding	c4-id	c4	reference	GOT-S99	unresolved-citation	47	an unresolved citation: GOT-S99
+report	c4-id	c6	0
+doc	c4-decl	oracle/cases/c4-decl.md
+report	c4-decl	c1	0
+report	c4-decl	c2own	0
+report	c4-decl	c2charter	0
+report	c4-decl	c3	0
+report	c4-decl	c4	3
+finding	c4-decl	c4	reference	section 15	unresolved-citation	140	an unresolved citation: section 15
+finding	c4-decl	c4	reference	section 15	unresolved-citation	172	an unresolved citation: section 15
+finding	c4-decl	c4	reference	consistency pairs	dangling-artefact	51	a dangling artefact: consistency pairs
+report	c4-decl	c6	0
+doc	c4-reg	oracle/cases/c4-reg.md
+report	c4-reg	c1	0
+report	c4-reg	c2own	0
+report	c4-reg	c2charter	0
+report	c4-reg	c3	0
+report	c4-reg	c4	1
+finding	c4-reg	c4	reference	GOT-S01	undefined-register-entry	5	a register entry with no definition: GOT-S01
+report	c4-reg	c6	0
+doc	c4-empty	oracle/cases/c4-empty.md
+report	c4-empty	c1	0
+report	c4-empty	c2own	0
+report	c4-empty	c2charter	0
+report	c4-empty	c3	0
+report	c4-empty	c4	1
+finding	c4-empty	c4	reference	GOT-S01	undefined-register-entry	9	a register entry with no definition: GOT-S01
+report	c4-empty	c6	0
+doc	c4-path	oracle/cases/c4-path.md
+report	c4-path	c1	0
+report	c4-path	c2own	0
+report	c4-path	c2charter	0
+report	c4-path	c3	0
+report	c4-path	c4	3
+finding	c4-path	c4	reference	section 15	unresolved-citation	135	an unresolved citation: section 15
+finding	c4-path	c4	reference	section 15	unresolved-citation	167	an unresolved citation: section 15
+finding	c4-path	c4	reference	missing/file.md	dangling-artefact	47	a dangling artefact: missing/file.md
+report	c4-path	c6	0
+doc	c4-decl-ok	oracle/cases/c4-decl-ok.md
+report	c4-decl-ok	c1	0
+report	c4-decl-ok	c2own	0
+report	c4-decl-ok	c2charter	0
+report	c4-decl-ok	c3	0
+report	c4-decl-ok	c4	2
+finding	c4-decl-ok	c4	reference	section 15	unresolved-citation	140	an unresolved citation: section 15
+finding	c4-decl-ok	c4	reference	section 15	unresolved-citation	172	an unresolved citation: section 15
+report	c4-decl-ok	c6	0
+doc	c4-reg-ok	oracle/cases/c4-reg-ok.md
+report	c4-reg-ok	c1	0
+report	c4-reg-ok	c2own	0
+report	c4-reg-ok	c2charter	0
+report	c4-reg-ok	c3	0
+report	c4-reg-ok	c4	0
+report	c4-reg-ok	c6	0

@@ -1,0 +1,7 @@
+TRIAD: doc fixtures/vendor/charter.md
+ids: 30 mentions, 6 defined
+OQ open: 0
+ADJUDICATE (author dispositions each in the round record):
+OQ MATRIX (0 rows; author adjudicates each; record in round record):
+TRIAD: DOC PASS
+TRIAD END-MARKER

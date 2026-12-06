@@ -1,0 +1,178 @@
+  GOT-S01 [token] token not in the closed set: node disposition=dispositions accept
+  GOT-S01 [token] token not in the closed set: skip=no skip
+  GOT-S01 [origin] origin token absent: section 7.6
+  GOT-S01 [prompt] four-prompt answer absent: rationale: 
+  GOT-S01 [prompt] four-prompt answer absent: priority: 
+  GOT-S01 [prompt] four-prompt answer absent: owner: 
+  GOT-S01 [prompt] four-prompt answer absent: risk: 
+  GOT-S02a [origin] origin token absent: N1, N2
+  GOT-S02a [prompt] four-prompt answer absent: rationale: 
+  GOT-S02a [prompt] four-prompt answer absent: priority: 
+  GOT-S02a [prompt] four-prompt answer absent: owner: 
+  GOT-S02a [prompt] four-prompt answer absent: risk: 
+  GOT-S02b [origin] origin token absent: N1, N2
+  GOT-S02b [prompt] four-prompt answer absent: rationale: 
+  GOT-S02b [prompt] four-prompt answer absent: priority: 
+  GOT-S02b [prompt] four-prompt answer absent: owner: 
+  GOT-S02b [prompt] four-prompt answer absent: risk: 
+  GOT-S02c [origin] origin token absent: N1, N2
+  GOT-S02c [prompt] four-prompt answer absent: rationale: 
+  GOT-S02c [prompt] four-prompt answer absent: priority: 
+  GOT-S02c [prompt] four-prompt answer absent: owner: 
+  GOT-S02c [prompt] four-prompt answer absent: risk: 
+  GOT-S02d [origin] origin token absent: N1, N2
+  GOT-S02d [prompt] four-prompt answer absent: rationale: 
+  GOT-S02d [prompt] four-prompt answer absent: priority: 
+  GOT-S02d [prompt] four-prompt answer absent: owner: 
+  GOT-S02d [prompt] four-prompt answer absent: risk: 
+  GOT-S02e [order] entry beyond the axis set: the constructors and the writer refuse
+  GOT-S02e [order] entry beyond the axis set: there is no separate typecheck
+  GOT-S02e [origin] origin token absent: section 7.2 and section 8, AC6
+  GOT-S02e [prompt] four-prompt answer absent: rationale: 
+  GOT-S02e [prompt] four-prompt answer absent: priority: 
+  GOT-S02e [prompt] four-prompt answer absent: owner: 
+  GOT-S02e [prompt] four-prompt answer absent: risk: 
+  GOT-S03 [token] token not in the closed set: kind=kinds entry
+  GOT-S03 [token] token not in the closed set: kind=construct and gate
+  GOT-S03 [token] token not in the closed set: detail cell=detail cell named
+  GOT-S03 [token] token not in the closed set: unreachable code=unreachable code removed
+  GOT-S03 [origin] origin token absent: section 7.6
+  GOT-S03 [prompt] four-prompt answer absent: rationale: 
+  GOT-S03 [prompt] four-prompt answer absent: priority: 
+  GOT-S03 [prompt] four-prompt answer absent: owner: 
+  GOT-S03 [prompt] four-prompt answer absent: risk: 
+  GOT-S04 [token] token not in the closed set: order=`json-syntax` precedes `invalid-utf8` in the total order
+  GOT-S04 [origin] origin token absent: section 7.6
+  GOT-S04 [prompt] four-prompt answer absent: rationale: 
+  GOT-S04 [prompt] four-prompt answer absent: priority: 
+  GOT-S04 [prompt] four-prompt answer absent: owner: 
+  GOT-S04 [prompt] four-prompt answer absent: risk: 
+  GOT-S05 [token] token not in the closed set: disposition=admit
+  GOT-S05 [token] token not in the closed set: overstatement argument=overstatement argument required
+  GOT-S05 [origin] origin token absent: section 7.4
+  GOT-S05 [prompt] four-prompt answer absent: rationale: 
+  GOT-S05 [prompt] four-prompt answer absent: priority: 
+  GOT-S05 [prompt] four-prompt answer absent: owner: 
+  GOT-S05 [prompt] four-prompt answer absent: risk: 
+  GOT-S06 [token] token not in the closed set: each step=each step a syntactic fact
+  GOT-S06 [token] token not in the closed set: terminal fallback=terminal fallback refusal
+  GOT-S06 [origin] origin token absent: section 7.1
+  GOT-S06 [prompt] four-prompt answer absent: rationale: 
+  GOT-S06 [prompt] four-prompt answer absent: priority: 
+  GOT-S06 [prompt] four-prompt answer absent: owner: 
+  GOT-S06 [prompt] four-prompt answer absent: risk: 
+  GOT-S07 [token] token not in the closed set: artefact pair=artefact pair both named
+  GOT-S07 [origin] origin token absent: section 8, AC1 and AC2
+  GOT-S07 [prompt] four-prompt answer absent: rationale: 
+  GOT-S07 [prompt] four-prompt answer absent: priority: 
+  GOT-S07 [prompt] four-prompt answer absent: owner: 
+  GOT-S07 [prompt] four-prompt answer absent: risk: 
+  GOT-S08 [origin] origin token absent: the decision register
+  GOT-S08 [prompt] four-prompt answer absent: rationale: 
+  GOT-S08 [prompt] four-prompt answer absent: priority: 
+  GOT-S08 [prompt] four-prompt answer absent: owner: 
+  GOT-S08 [prompt] four-prompt answer absent: risk: 
+  GOT-S09 [token] token not in the closed set: fallback=fallback obligation
+  GOT-S09 [origin] origin token absent: section 8, AC1
+  GOT-S09 [prompt] four-prompt answer absent: rationale: 
+  GOT-S09 [prompt] four-prompt answer absent: priority: 
+  GOT-S09 [prompt] four-prompt answer absent: owner: 
+  GOT-S09 [prompt] four-prompt answer absent: risk: 
+  GOT-S10 [token] token not in the closed set: covers=covers both
+  GOT-S10 [token] token not in the closed set: regeneration=regeneration semantic
+  GOT-S10 [origin] origin token absent: section 8
+  GOT-S10 [prompt] four-prompt answer absent: rationale: 
+  GOT-S10 [prompt] four-prompt answer absent: priority: 
+  GOT-S10 [prompt] four-prompt answer absent: owner: 
+  GOT-S10 [prompt] four-prompt answer absent: risk: 
+  GOT-S11 [token] token not in the closed set: home=home table
+  GOT-S11 [origin] origin token absent: section 8
+  GOT-S11 [prompt] four-prompt answer absent: rationale: 
+  GOT-S11 [prompt] four-prompt answer absent: priority: 
+  GOT-S11 [prompt] four-prompt answer absent: owner: 
+  GOT-S11 [prompt] four-prompt answer absent: risk: 
+  GOT-S12 [token] token not in the closed set: missing pin=missing pin refused
+  GOT-S12 [token] token not in the closed set: regeneration=regeneration full
+  GOT-S12 [origin] origin token absent: section 8
+  GOT-S12 [prompt] four-prompt answer absent: rationale: 
+  GOT-S12 [prompt] four-prompt answer absent: priority: 
+  GOT-S12 [prompt] four-prompt answer absent: owner: 
+  GOT-S12 [prompt] four-prompt answer absent: risk: 
+  GOT-S13 [token] token not in the closed set: pins=the declared dependency on janet-json 0.2.0
+  GOT-S13 [token] token not in the closed set: pins=pinned at that release
+  GOT-S13 [origin] origin token absent: section 7.9
+  GOT-S13 [prompt] four-prompt answer absent: rationale: 
+  GOT-S13 [prompt] four-prompt answer absent: priority: 
+  GOT-S13 [prompt] four-prompt answer absent: owner: 
+  GOT-S13 [prompt] four-prompt answer absent: risk: 
+  GOT-S14 [origin] origin token absent: section 11
+  GOT-S14 [prompt] four-prompt answer absent: rationale: 
+  GOT-S14 [prompt] four-prompt answer absent: priority: 
+  GOT-S14 [prompt] four-prompt answer absent: owner: 
+  GOT-S14 [prompt] four-prompt answer absent: risk: 
+  GOT-S15 [origin] origin token absent: section 8, AC4
+  GOT-S15 [prompt] four-prompt answer absent: rationale: 
+  GOT-S15 [prompt] four-prompt answer absent: priority: 
+  GOT-S15 [prompt] four-prompt answer absent: owner: 
+  GOT-S15 [prompt] four-prompt answer absent: risk: 
+  GOT-S16 [token] token not in the closed set: synonyms=synonyms flagged
+  GOT-S16 [origin] origin token absent: section 6.3
+  GOT-S16 [prompt] four-prompt answer absent: rationale: 
+  GOT-S16 [prompt] four-prompt answer absent: priority: 
+  GOT-S16 [prompt] four-prompt answer absent: owner: 
+  GOT-S16 [prompt] four-prompt answer absent: risk: 
+  GOT-S17 [origin] origin token absent: the decision register is data
+  GOT-S17 [prompt] four-prompt answer absent: rationale: 
+  GOT-S17 [prompt] four-prompt answer absent: priority: 
+  GOT-S17 [prompt] four-prompt answer absent: owner: 
+  GOT-S17 [prompt] four-prompt answer absent: risk: 
+  GOT-S18 [origin] origin token absent: section 6.4
+  GOT-S18 [prompt] four-prompt answer absent: rationale: 
+  GOT-S18 [prompt] four-prompt answer absent: priority: 
+  GOT-S18 [prompt] four-prompt answer absent: owner: 
+  GOT-S18 [prompt] four-prompt answer absent: risk: 
+  GOT-S19 [token] token not in the closed set: domain sentence=domain sentence present
+  GOT-S19 [origin] origin token absent: section 8
+  GOT-S19 [prompt] four-prompt answer absent: rationale: 
+  GOT-S19 [prompt] four-prompt answer absent: priority: 
+  GOT-S19 [prompt] four-prompt answer absent: owner: 
+  GOT-S19 [prompt] four-prompt answer absent: risk: 
+  GOT-S20 [token] token not in the closed set: refs=section and id
+  GOT-S20 [origin] origin token absent: this charter
+  GOT-S20 [prompt] four-prompt answer absent: rationale: 
+  GOT-S20 [prompt] four-prompt answer absent: priority: 
+  GOT-S20 [prompt] four-prompt answer absent: owner: 
+  GOT-S20 [prompt] four-prompt answer absent: risk: 
+  GOT-S21 [token] token not in the closed set: scope=deferred with the owner
+  GOT-S21 [token] token not in the closed set: routing=the owner is named
+  GOT-S21 [origin] origin token absent: N8 to N11
+  GOT-S21 [prompt] four-prompt answer absent: rationale: 
+  GOT-S21 [prompt] four-prompt answer absent: priority: 
+  GOT-S21 [prompt] four-prompt answer absent: owner: 
+  GOT-S21 [prompt] four-prompt answer absent: risk: 
+  GOT-S24 [token] token not in the closed set: backend per clause=backend per clause
+  GOT-S24 [token] token not in the closed set: coverage class=coverage class stated
+  GOT-S24 [token] token not in the closed set: lowering artefact=lowering artefact N/A with reason
+  GOT-S24 [origin] origin token absent: section 10
+  GOT-S24 [prompt] four-prompt answer absent: rationale: 
+  GOT-S24 [prompt] four-prompt answer absent: priority: 
+  GOT-S24 [prompt] four-prompt answer absent: owner: 
+  GOT-S24 [prompt] four-prompt answer absent: risk: 
+  GOT-S25 [token] token not in the closed set: observable surface=observable surface ITF shapes named
+  GOT-S25 [origin] origin token absent: section 10
+  GOT-S25 [prompt] four-prompt answer absent: rationale: 
+  GOT-S25 [prompt] four-prompt answer absent: priority: 
+  GOT-S25 [prompt] four-prompt answer absent: owner: 
+  GOT-S25 [prompt] four-prompt answer absent: risk: 
+rows 27 FILLED 23 OPEN 0 N/A 4 missing 0
+label 0
+na 0
+order 2
+origin 27
+prompt 108
+status 0
+token 29
+rows with a fault 27 of 27
+PASS registry slots 29
+SC0 faults 58, witness lines 114
+TABLE CHECK END-MARKER

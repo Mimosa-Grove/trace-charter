@@ -1,0 +1,12 @@
+rows 27 FILLED 19 OPEN 2 N/A 6 missing 0
+label 0
+na 0
+order 0
+origin 0
+prompt 0
+status 0
+token 0
+rows with a fault 0 of 27
+PASS registry slots 29
+SC0 faults 0, witness lines 6
+TABLE CHECK END-MARKER

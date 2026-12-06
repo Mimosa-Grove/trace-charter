@@ -1,0 +1,198 @@
+# trace-charter
+
+Trace Charter names three things that hold together.
+
+The Trace Charter is the core document: a decision charter that records a project's decisions. Each decision is one row. The row names the decision, its evidence and its ruling.
+
+The Trace Charter grammar is the rule set used to create the document. It names the rows a charter must carry. It fixes the form of each row. It states how the rows must agree with each other.
+
+The Trace Charter checker checks the document against the grammar. It reports every missing, malformed or inconsistent row. It does not judge the decision itself. The check is deterministic: two runs over one input produce byte-identical reports. No model and no opinions sit in the checking path.
+
+The grammar document is part of this repository, at `grammar.md`.
+
+The diagram shows how the three parts fit together.
+
+```mermaid
+flowchart LR
+    g["Trace Charter grammar<br/>(grammar.md)"] -- "the rules used to create it" --> d["Trace Charter document<br/>(a decision charter)"]
+    d -- "checked against" --> c["Trace Charter checker"]
+    g -- "checked against" --> c
+    c --> o["verdict rows: pass / fail"]
+```
+
+The grammar defines three document classes.
+
+DC-1 is a requirements charter.
+DC-2 is a specification document.
+DC-3 is a change request.
+
+## Why the checker exists
+
+A prose contract can omit a decision. A style checklist cannot force a decision nobody wrote down. The Trace Charter grammar turns each mandatory decision into a slot with a closed set of axes.
+
+The checker reads a charter and verifies its machine-checkable properties. The properties are the fill table's shape, the eight check classes and the routing table's rows. The checker also verifies the citation resolution, the term registry and the review lock.
+
+The checker verifies that a decision exists and that its form is complete. It never decides whether the decision is right. It never edits a charter.
+
+## Quick start
+
+The checker needs OCaml 5.3 or later and dune 3.17 or later. From the repository root, build the tree and run the suite.
+
+```sh
+opam install . --deps-only --with-test
+dune build
+./run_tests.sh
+```
+
+The suite prints `RESULT: pass` and the test count with zero failures.
+
+Run the checker on the charter in the fixture set.
+
+```sh
+dune exec -- trace-charter run fixtures/vendor/charter.md grammar.md
+```
+
+The run prints six witness lines, a summary line and the end marker.
+
+```
+SUMMARY attest=6 total=6
+CHECKER END-MARKER
+```
+
+## Install
+
+`opam install .` installs the `trace-charter` command from the generated opam file. A local build needs no install.
+
+```sh
+dune exec -- trace-charter run <charter> <grammar>
+```
+
+## Using the checker
+
+The command takes one verb and its inputs.
+
+| verb | inputs | action |
+|---|---|---|
+| `run` | a charter and the grammar | the class run, with every finding |
+| `check` | a charter and the grammar | the review-lock check and the C5 pair findings |
+| `record` | a charter and the grammar | writes the declared lock record |
+| `review` | a charter, the grammar, a slot id and a token | names the token on one recorded fill |
+| `frozen` | a charter and the grammar | the CI form, which writes nothing |
+
+A run that completes exits 0, with or without findings. A construct refusal exits 1. An entry or gate refusal exits 2. A run-level refusal exits 3.
+
+## What it checks
+
+The checker supplies the eight classes of the grammar's enforcement mapping.
+
+| class | the property it asserts | fault kind |
+|---|---|---|
+| SC0 | the mandatory slot set is complete | `slot` |
+| SC1 | the six cross-slot rules hold, and the routing table is complete | `consistency` |
+| C1 | every registry term is defined once, and a variant pair is flagged | `term` |
+| C2 | no superseded form appears after a ruling | `ruling` |
+| C3 | every count and every claim binds to a named artefact | `claim` |
+| C4 | every section, id, artefact and anchor resolves | `reference` |
+| C5 | every declared consistency pair agrees | `pair` |
+| C6 | every criterion names an artefact and a checkable predicate | `criterion` |
+
+The review lock adds the fault kind `review-lock`. The witness kind `attest` never gates. The kind set is closed at nine fault kinds, one witness kind and four refusal kinds.
+
+Findings sort by slot order, then class order, then line anchor. Two runs over one input produce byte-identical reports.
+
+## Refusals
+
+A refusal line names the kind, the input path and the reason. A refusal is a returned value, not a raised exception.
+
+| kind | trigger | exit code |
+|---|---|---|
+| entry | no fill table, no declared class, an unknown class or an unreadable input | 2 |
+| construct | an omission that no class names, or a row or line that does not parse | 1 |
+| gate | a missing pin, a missing top-section declaration, an unresolvable record schema or an absent or stale record under `frozen` | 2 |
+| run-level | the run did not complete | 3 |
+
+The four refusal kinds mark the input boundary, not a fault in the document.
+
+The stages rank in the order entry, pre-parse gate, construct, post-parse gate, run-level. The checker reports the first trigger reached.
+
+## The review lock
+
+The lock record holds at most one entry per fill row, sorted by slot id. A row is absent, recorded, reviewed or stale.
+
+`check` reports an absent, stale or recorded fill as a `review-lock` fault and exits 0. `record` writes the changed fills as recorded. `review` names the token on one recorded fill. `frozen` writes nothing and exits 2 when the record would change.
+
+## The instruments
+
+The package provides three document instruments.
+
+- `table_check` re-derives a charter's fill table, routing table and counts, and applies the SC0 parse to a document under test.
+- `triad_check` runs the id census and the open-question matrix over a document, and the completeness check over a brief.
+- `citation_check` resolves every `path:line` citation in a document against an explicit root.
+
+```sh
+dune exec -- maintenance/table_check_main.exe <grammar> <charter> self
+dune exec -- maintenance/triad_check_main.exe doc <file>
+dune exec -- maintenance/citation_check_main.exe <root> <doc> [<doc> ...]
+```
+
+The table check's `corpus` mode reads a class argument. The `self` mode checks the vendored charter's own tables and counts. Its pin check runs in the documentation project, because the pin targets live outside this package.
+
+## Tests
+
+```sh
+./run_tests.sh
+```
+
+The runner builds the tree, regenerates the mutation cells in a scratch directory and compares them with the committed tree. It then runs the suite.
+
+The suite re-derives the six corpus pins from their bytes and the git blob hash. It checks the SC0 clauses, the six SC1 rules, the eight classes, the report order, the command line and the review lock. It also runs the five corpus cells against their pinned baselines and replays the three instruments' captured verdicts.
+
+## Modules
+
+| module | role |
+|---|---|
+| `Cli` | the five verbs, the dispatch, the usage text and the exit codes |
+| `Main` | the process entry and the process exit |
+| `Config` | the declaration block and the registry from the grammar |
+| `Parse` | the fill-table parse and the SC0 clauses |
+| `Sc1` | the six cross-slot rules and C5 |
+| `Classes` | the text classes C1 to C4 and C6 |
+| `Kinds` | the closed kind set, the stage ranks and the exit codes |
+| `Input` | the input boundary and the refusal stages |
+| `Report` | the report lines, the order and the end marker |
+| `Lock` | the lock record and the four verbs |
+| `Digest` | the digest layer and the git blob hash |
+| `Corpus` | the corpus runner and the pinned baselines |
+| `Version` | the library version |
+
+A program can link the library, read the registry and run one stage.
+
+The dune library name is `trace-charter`, and the module is `Trace_charter`.
+
+```ocaml
+open Trace_charter
+
+let read path =
+  let ic = open_in_bin path in
+  let n = in_channel_length ic in
+  let text = really_input_string ic n in
+  close_in ic;
+  text
+
+let () =
+  let registry = Config.registry (read "grammar.md") in
+  let text = read "fixtures/conformant-dc1.md" in
+  let result = Parse.sc0 "conformant-dc1.md" text registry "DC-1" in
+  Printf.printf "faults %d, witnesses %d\n" result.Parse.sr_fault_count
+    result.Parse.sr_witness_count
+```
+
+The program prints `faults 0, witnesses 6`.
+
+## Licence
+
+Trace Charter is licensed under AGPL-3.0-or-later. The full licence text is in [LICENSE](LICENSE).
+
+## AI assistance
+
+The code in this repository was written with the assistance of a large language model and reviewed by its maintainer.

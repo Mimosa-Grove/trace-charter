@@ -1,0 +1,4 @@
+(executable
+ (name main)
+ (public_name trace-charter)
+ (libraries trace_charter))

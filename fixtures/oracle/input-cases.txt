@@ -1,0 +1,12 @@
+# captured from dev/trace-charter e474be2 got/input over fixtures
+refusal-cell	control	1	0	0	none	none			0
+refusal-cell	entry no fill table	0	2	1	entry	entry	no fill table	no-fill-table.md	0
+refusal-cell	entry no declared class	0	2	1	entry	entry	no declared class	no-declared-class.md	0
+refusal-cell	entry unknown class	0	2	1	entry	entry	unknown class: DC-9	unknown-class.md	0
+refusal-cell	entry unreadable input	0	2	1	entry	entry	unreadable input	absent.md	0
+refusal-cell	gate missing grammar pin	0	2	1	gate	pre-parse-gate	missing grammar pin	no-grammar-pin.md	0
+refusal-cell	gate missing top-section declaration	0	2	1	gate	pre-parse-gate	missing top-section declaration	no-top-section.md	0
+refusal-cell	gate unresolvable record schema	0	2	1	gate	pre-parse-gate	unresolvable record schema	record-bad.jdn	0
+refusal-cell	gate missing corpus pin	0	2	1	gate	post-parse-gate	missing corpus pin: P3	itf-janet-requirements.md	0
+corpus-missing	itf-janet-requirements.md
+INPUT CAPTURE END-MARKER

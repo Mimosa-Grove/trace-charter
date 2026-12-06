@@ -1,0 +1,12 @@
+# captured from dev/trace-charter e474be2 got/input boundary cells
+omitted	tail	construct	123	an omitted section: section 8
+gap	tail	8	123
+omitted	unnumbered	construct	83	an omitted section: section 5
+gap	unnumbered	1	1
+omitted	above-top	none	-1	
+gap	above-top	-1	-1
+omitted	absent	none	-1	
+gap	absent	-1	-1
+omitted	conformant	none	-1	
+gap	conformant	-1	-1
+BOUNDARY CAPTURE END-MARKER

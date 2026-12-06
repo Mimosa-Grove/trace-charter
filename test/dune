@@ -1,0 +1,6 @@
+(test
+ (name test_trace_charter)
+ (libraries trace_charter tc_fixtures alcotest)
+ (deps
+  ../grammar.md
+  (source_tree ../fixtures)))

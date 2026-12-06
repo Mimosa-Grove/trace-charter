@@ -1,0 +1,6 @@
+self	charter	0	6	41	marker
+cell	conformant DC-1	0	6	-1	marker
+cell	adopted DC-1	58	114	-1	marker
+cell	adopted DC-2	86	107	-1	marker
+cell	pre-grammar itf-ocaml	0	0	-1	marker
+cell	pre-grammar quint-check-trace	0	0	-1	marker
