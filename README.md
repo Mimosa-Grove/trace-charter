@@ -27,6 +27,29 @@ DC-1 is a requirements charter.
 DC-2 is a specification document.
 DC-3 is a change request.
 
+## The Trace Charter grammar
+
+The grammar at `grammar.md` in this repository carries the rule set. Section 4 is the slot registry. Section 5 is the mandatory slot set for each document class. Section 8 is the enforcement mapping.
+
+A slot names one mandatory decision. The author records the decision in one row of the fill table. The four columns are slot, value, evidence and status. The value lists one entry per axis of the slot's closed set. The evidence cell names the decision's origin and answers the prompts for rationale, priority, owner and risk. The status is FILLED, OPEN or N/A.
+
+The grammar also fixes how rows must agree. SC1 applies the cross-slot rules. C5 compares every consistency pair that the charter declares. The routing table adds one row per clause.
+
+A charter is conformant when every mandatory slot of its class carries a well-formed row. The rows must agree. A well-formed row holds a closed-set value for each settled axis and an origin token in the evidence cell.
+
+## Authoring a charter
+
+The grammar's section 6 states the authoring procedure in full.
+
+1. Choose the document class: DC-1 a requirements charter, DC-2 a specification document, DC-3 a change request.
+2. Copy the fill-table form for that class from the grammar.
+3. Write one row per mandatory slot: the decision, its evidence and its ruling.
+4. Register every term the charter uses, once.
+5. State the consistency pairs the rows claim.
+6. Verify with `dune exec -- trace-charter run <charter> grammar.md`. Each finding names its slot and its fault kind.
+
+A missing slot reports as an SC0 finding. A broken agreement reports as an SC1 or C5 finding. The report order is the fix order.
+
 ## Why the checker exists
 
 A prose contract can omit a decision. A style checklist cannot force a decision nobody wrote down. The Trace Charter grammar turns each mandatory decision into a slot with a closed set of axes.
