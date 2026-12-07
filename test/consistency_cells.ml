@@ -300,6 +300,122 @@ let load_problems () =
     "the empty findings table fires no resolution cascade" false
     (has c "citation-resolution" "does not resolve")
 
+(* The negation-family cell: a negated scope phrase is no claim, so a
+   section 8 exclusion makes no false conflict. Probe N1. *)
+let negation_family () =
+  let dir = Filename.concat temp_dir "negation-family" in
+  Sys.mkdir dir 0o755;
+  let charter =
+    "## 2. The stack\n\n\
+     | capability | admits | evidence |\n\
+     | --- | --- | --- |\n\
+     | cap a | text | none |\n\n\
+     | GOT-S21 | scope: the showcase order is not deferred, and the per-spec \
+     strengthening is never in scope | agent; section 1 | FILLED |\n\n\
+     ## 8. The exclusions\n\n\
+     The showcase order is out of scope. The per-spec strengthening is a \
+     non-goal.\n"
+  in
+  let c = synth_checks dir charter (synth_residue ()) in
+  Alcotest.(check bool)
+    "a negated scope phrase makes no false conflict" false
+    (has c "disposition-uniqueness" "two dispositions")
+
+(* The malformed-entry cell: a table entry with no name records one
+   problem line and degrades without a flood. Probe N2. *)
+let malformed_entry () =
+  let dir = Filename.concat temp_dir "malformed-entry" in
+  Sys.mkdir dir 0o755;
+  let _ =
+    write_temp dir "findings.tsv" "QGS-001\tthe surface\tinstrument\tcon\n"
+  in
+  let _ = write_temp dir "residue.md" "## 1. The residue\n" in
+  let charter =
+    "## 2. The stack\n\n\
+     | capability | admits | evidence |\n\
+     | --- | --- | --- |\n\
+     | cap a | text | QGS-001 |\n"
+  in
+  let _ =
+    synth_manifest dir
+      "{:name \"findings\" :path \"findings.tsv\" :columns [\"id\"]}"
+      ":residue \"residue.md\""
+  in
+  let good =
+    match Consistency.load_manifest (Filename.concat dir "sources.jdn") with
+    | Some m -> m
+    | None -> failwith "the good manifest did not load"
+  in
+  let g =
+    Consistency.run ~charter_name:"synthetic-charter.md" ~charter
+      ~residue_name:"residue.md" ~residue:"" ~registry ~manifest:good
+  in
+  Alcotest.(check bool)
+    "the good manifest carries no problem line" false
+    (has g "citation-resolution" "the manifest");
+  let _ =
+    synth_manifest dir "{:path \"findings.tsv\" :columns [\"id\"]}"
+      ":residue \"residue.md\""
+  in
+  let bad =
+    match Consistency.load_manifest (Filename.concat dir "sources.jdn") with
+    | Some m -> m
+    | None -> failwith "the malformed manifest did not load"
+  in
+  let b =
+    Consistency.run ~charter_name:"synthetic-charter.md" ~charter
+      ~residue_name:"residue.md" ~residue:"" ~registry ~manifest:bad
+  in
+  Alcotest.(check int)
+    "the malformed entry names one problem line" 1
+    (check_count b "carries no name");
+  Alcotest.(check int)
+    "the malformed entry degrades without a flood" 1
+    (check_count b "does not resolve");
+  let _ =
+    synth_manifest dir
+      "{:name \"findings\" :path \"findings.tsv\" :columns [\"id\"]}"
+      ":residue 5"
+  in
+  let docbad =
+    match Consistency.load_manifest (Filename.concat dir "sources.jdn") with
+    | Some m -> m
+    | None -> failwith "the document-value manifest did not load"
+  in
+  let d =
+    Consistency.run ~charter_name:"synthetic-charter.md" ~charter
+      ~residue_name:"residue.md" ~residue:"" ~registry ~manifest:docbad
+  in
+  Alcotest.(check int)
+    "a document entry that is not a path names one problem line" 1
+    (check_count d "is not a path")
+
+(* The duplicate-count cell: two mentions of one id in one row count as
+   one residue row. Probe N3. *)
+let duplicate_row_count () =
+  let dir = Filename.concat temp_dir "duplicate-rows" in
+  Sys.mkdir dir 0o755;
+  let charter =
+    "## 2. The stack\n\n\
+     | capability | admits | evidence |\n\
+     | --- | --- | --- |\n\
+     | the shared capability | text | none |\n\n\
+     - QGS-001: the shared capability\n"
+  in
+  let residue =
+    "## 1. The residue\n\n\
+     | item | a | b | status |\n\
+     | --- | --- | --- | --- |\n\
+     | row one | QGS-001 | QGS-001 | none |\n"
+  in
+  let c = synth_checks dir charter residue in
+  Alcotest.(check bool)
+    "two mentions in one row count as one row" true
+    (has c "duplicate-membership" "appears on 1 residue row(s)");
+  Alcotest.(check bool)
+    "the row count is not the mention count" false
+    (has c "duplicate-membership" "appears on 2 residue row(s)")
+
 let render () =
   let check =
     {
@@ -345,4 +461,10 @@ let suite =
         pin_guard;
       Alcotest.test_case "not a non-goal is not an exclusion" `Quick negation;
       Alcotest.test_case "vanished sources are named" `Quick load_problems;
+      Alcotest.test_case "the negated scope forms make no conflict" `Quick
+        negation_family;
+      Alcotest.test_case "a malformed table entry names one problem line" `Quick
+        malformed_entry;
+      Alcotest.test_case "two mentions in one row count as one row" `Quick
+        duplicate_row_count;
     ] )

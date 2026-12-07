@@ -78,7 +78,13 @@ let load_manifest path =
                             did not load"
                            k s);
                     Some (k, s)
-                | None -> None)
+                | None ->
+                    add_problem k
+                      (Printf.sprintf
+                         "the manifest names document %s and the value is not \
+                          a path"
+                         k);
+                    None)
               kv
         | _ -> []
       in
@@ -145,7 +151,22 @@ let load_manifest path =
                             (String.split_on_char '\n' t)
                     in
                     Some (name, rows)
-                | _ -> None)
+                | _ ->
+                    (match (name, p) with
+                    | Some n, None ->
+                        add_problem n
+                          (Printf.sprintf
+                             "the manifest names table %s and declares no path"
+                             n)
+                    | None, Some q ->
+                        add_problem "tables"
+                          (Printf.sprintf
+                             "the manifest table entry %s carries no name" q)
+                    | _ ->
+                        add_problem "tables"
+                          "the manifest carries a table entry with no name and \
+                           no path");
+                    None)
               xs
         | _ -> []
       in
@@ -464,11 +485,13 @@ let check_duplicate ~charter_name ~charter ~residue =
     (residue_rows residue);
   Hashtbl.fold
     (fun id lines acc ->
-      let first = List.fold_left (fun a (l, _) -> min a l) max_int lines in
+      (* mentions inside one row count as one row (QCF-003) *)
+      let rows = List.sort_uniq compare lines in
+      let first = List.fold_left (fun a (l, _) -> min a l) max_int rows in
       mk "duplicate-membership" id charter_name first
         (Printf.sprintf
            "%s is a shared capability and appears on %d residue row(s)" id
-           (List.length lines))
+           (List.length rows))
       :: acc)
     groups []
 
@@ -803,13 +826,25 @@ let owner_of rest =
   else if contains_ci rest "spec set's own authors own" then "authors"
   else ""
 
+(* The negation family: a negated status phrase is no claim. The forms
+   enumerate the charter prose and the grammar's scope vocabulary
+   (in scope, out of scope, non-goal, deferred) under the not/never
+   negations. QCF-001. *)
+let negated_status =
+  [
+    "not a non-goal";
+    "not non-goal";
+    "not out of scope";
+    "not deferred";
+    "never deferred";
+    "never in scope";
+    "never a non-goal";
+    "never out of scope";
+  ]
+
 let status_of rest =
   if contains_ci rest "not in scope" then "excluded"
-  else if
-    contains_ci rest "not a non-goal"
-    || contains_ci rest "not non-goal"
-    || contains_ci rest "not out of scope"
-  then ""
+  else if List.exists (contains_ci rest) negated_status then ""
   else if contains_ci rest "non-goal" then "excluded"
   else if contains_ci rest "out of scope" then "excluded"
   else if contains_ci rest "in scope" then "included"
