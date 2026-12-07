@@ -1,0 +1,13 @@
+ChonkyBFT	tuples	tuple
+ChonkyBFT	get()	get()
+ChonkyBFT	Option[...]	Option[
+ChonkyBFT	keys()	map values
+ChonkyBFT	powerset	powerset
+ChonkyBFT	fold	fold
+ChonkyBFT	intersect	intersection
+ChonkyBFT	map	set map operator
+ChonkyBFT	List[...]	List
+ChonkyBFT	match	match
+ChonkyBFT	quantification	quantifier
+ChonkyBFT	Set[record]	record-element sets
+HotShot	values()	values()

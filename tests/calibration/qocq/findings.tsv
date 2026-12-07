@@ -1,0 +1,16 @@
+QGS-001	multi-module input	capability	module,import,instance
+QGS-002	library entry with no machine	capability	
+QGS-003	temporal declarations	capability	temporal,temporal_always
+QGS-004	const declarations	capability	const
+QGS-005	assume declarations	capability	assume
+QGS-006	plain def	capability	def
+QGS-007	draws from a state set	capability	nondet_any,nondet_oneOf
+QGS-008	quantifiers	capability	quant_forall,quant_exists
+QGS-009	set algebra and combinators	capability	set_union,set_intersect,set_filter,set_size,set_powerset,set_map,set_fold,set_subseteq,set_exclude,map_mapBy,map_setBy,set_flatten,set_difference
+QGS-010	map values	capability	map_type,map_mapBy
+QGS-011	match	capability	match
+QGS-012	arithmetic / % ^	capability	
+QGS-013	List and list operations	capability	
+QGS-014	set types with record or int elements	capability	set_type
+QGS-015	sum variants with payloads	capability	sum-variant
+QGS-016	non-ASCII source bytes	instrument	

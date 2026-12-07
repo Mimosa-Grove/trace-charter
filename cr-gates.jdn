@@ -1,0 +1,22 @@
+# Gate declaration: the Trace Charter port lane.
+# The feature-cr set is lint, typecheck, unit, corpus and triad.
+# The corpus gate runs the OCaml digest, differential and table instruments.
+# The triad gate runs the ported triad checker on the README.
+{:cr-type "feature-cr"
+ :required ["lint" "typecheck" "unit" "corpus" "triad"]
+ :gates
+ {"lint"
+  {:cmd "opam exec --switch=itf-clean -- sh -c 'dune build @fmt && dune build @check && zanuda -dir .' && echo LINT: OK"
+   :marker "LINT: OK"}
+  "typecheck"
+  {:cmd "opam exec --switch=itf-clean -- dune build @check && echo TYPECHECK: OK"
+   :marker "TYPECHECK: OK"}
+  "unit"
+  {:cmd "sh -c 'TRACE_CHARTER_SWITCH=itf-clean sh run_tests.sh'"
+   :marker "RESULT: pass"}
+  "corpus"
+  {:cmd "sh -c 'opam exec --switch=itf-clean -- dune exec -- maintenance/spec_digest.exe && opam exec --switch=itf-clean -- dune exec -- maintenance/digest_oracle.exe && opam exec --switch=itf-clean -- dune exec -- maintenance/corpus_digest.exe tests/corpus && opam exec --switch=itf-clean -- dune exec -- maintenance/differential.exe fixtures fixtures/oracle/corpus-cases.txt && opam exec --switch=itf-clean -- dune exec -- maintenance/table_check_main.exe grammar.md fixtures/vendor/charter.md self' && echo 'CORPUS END-MARKER'"
+   :marker "CORPUS END-MARKER"}
+  "triad"
+  {:cmd "opam exec --switch=itf-clean -- dune exec -- maintenance/triad_check_main.exe doc README.md"
+   :marker "TRIAD END-MARKER"}}}

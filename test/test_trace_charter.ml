@@ -28,5 +28,6 @@ let () =
       Corpus_cells.suite;
       Cli_cells.suite;
       Instrument_cells.suite;
+      Consistency_cells.suite;
       One_copy.suite;
     ]

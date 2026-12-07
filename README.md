@@ -107,6 +107,7 @@ The command takes one verb and its inputs.
 | verb | inputs | action |
 |---|---|---|
 | `run` | a charter and the grammar | the class run, with every finding |
+| `run --sources <file>` | the same, plus a structured-source manifest | the class run, plus the warning-class checks |
 | `check` | a charter and the grammar | the review-lock check and the C5 pair findings |
 | `record` | a charter and the grammar | writes the declared lock record |
 | `review` | a charter, the grammar, a slot id and a token | names the token on one recorded fill |
@@ -130,6 +131,19 @@ The checker supplies the eight classes of the grammar's enforcement mapping.
 | C6 | every criterion names an artefact and a checkable predicate | `criterion` |
 
 The review lock adds the fault kind `review-lock`. The witness kind `attest` never gates. The kind set is closed at nine fault kinds, one witness kind and four refusal kinds.
+
+A `run` with `--sources <file>` adds eight warning classes over the charter and its pinned structured sources. A warning renders as a `CHECK` line and never changes the exit code. The summary counts the checks.
+
+| check | what it warns about |
+|---|---|
+| duplicate-membership | one shared surface appears in two disposition tables |
+| coverage-completeness | a pinned census item lands in no stack row, residue row or exclusion |
+| citation-resolution | a cited source does not resolve, or a required source is missing |
+| disposition-uniqueness | one subject carries two dispositions or two owners |
+| binding-resolution | a routing target contradicts its declared fill-table binding |
+| tension-detection | one subject is fixed and deferred across sections |
+| deviation-markers | the stack deviates from a pinned ordering without a recorded reason |
+| self-consistent-evidence | a claimed pin or a non-goal citation names no declared source |
 
 Findings sort by slot order, then class order, then line anchor. Two runs over one input produce byte-identical reports.
 
@@ -180,6 +194,8 @@ The runner builds the tree, regenerates the mutation cells in a scratch director
 
 The suite re-derives the six corpus pins from their bytes and the git blob hash. It checks the SC0 clauses, the six SC1 rules, the eight classes, the report order, the command line and the review lock. It also runs the five corpus cells against their pinned baselines and replays the three instruments' captured verdicts.
 
+The consistency cells replay five states of one measured charter. Each cell asserts the class-matched `CHECK` lines; the final state asserts zero lines. The fixtures sit under `tests/calibration` and the cells run with the suite.
+
 ## Modules
 
 | module | role |
@@ -193,6 +209,7 @@ The suite re-derives the six corpus pins from their bytes and the git blob hash.
 | `Kinds` | the closed kind set, the stage ranks and the exit codes |
 | `Input` | the input boundary and the refusal stages |
 | `Report` | the report lines, the order and the end marker |
+| `Consistency` | the eight warning-class consistency and citation checks |
 | `Lock` | the lock record and the four verbs |
 | `Digest` | the digest layer and the git blob hash |
 | `Corpus` | the corpus runner and the pinned baselines |

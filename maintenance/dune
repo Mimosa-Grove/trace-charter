@@ -14,7 +14,8 @@
   sync_fixtures
   citation_check_main
   table_check_main
-  triad_check_main)
+  triad_check_main
+  consistency_check_main)
  (modules
   digest_oracle
   spec_digest
@@ -24,5 +25,6 @@
   sync_fixtures
   citation_check_main
   table_check_main
-  triad_check_main)
+  triad_check_main
+  consistency_check_main)
  (libraries trace_charter tc_fixtures))

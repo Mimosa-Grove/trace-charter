@@ -1,0 +1,102 @@
+specs/aztec-governance/spec/checkpoints.qnt	module	1
+specs/aztec-governance/spec/checkpoints.qnt	import	1
+specs/aztec-governance/spec/checkpoints.qnt	val	18
+specs/aztec-governance/spec/checkpoints.qnt	pure def	10
+specs/aztec-governance/spec/empire_base.qnt	module	1
+specs/aztec-governance/spec/empire_base.qnt	import	1
+specs/aztec-governance/spec/empire_base.qnt	val	20
+specs/aztec-governance/spec/empire_base.qnt	pure def	4
+specs/aztec-governance/spec/erc20.qnt	module	1
+specs/aztec-governance/spec/erc20.qnt	import	1
+specs/aztec-governance/spec/erc20.qnt	val	2
+specs/aztec-governance/spec/erc20.qnt	pure def	2
+specs/aztec-governance/spec/governance.qnt	module	1
+specs/aztec-governance/spec/governance.qnt	import	5
+specs/aztec-governance/spec/governance.qnt	val	65
+specs/aztec-governance/spec/governance.qnt	pure def	16
+specs/aztec-governance/spec/governance_proposer.qnt	module	1
+specs/aztec-governance/spec/governance_proposer.qnt	import	4
+specs/aztec-governance/spec/governance_proposer.qnt	pure val	8
+specs/aztec-governance/spec/governance_proposer.qnt	val	9
+specs/aztec-governance/spec/governance_proposer.qnt	pure def	8
+specs/aztec-governance/spec/governance_proposer_props.qnt	module	1
+specs/aztec-governance/spec/governance_proposer_props.qnt	import	1
+specs/aztec-governance/spec/governance_proposer_props.qnt	val	3
+specs/aztec-governance/spec/governance_proposer_props.qnt	def	1
+specs/aztec-governance/spec/governance_props.qnt	module	1
+specs/aztec-governance/spec/governance_props.qnt	import	4
+specs/aztec-governance/spec/governance_props.qnt	pure val	14
+specs/aztec-governance/spec/governance_props.qnt	val	1
+specs/aztec-governance/spec/governance_props.qnt	pure def	4
+specs/aztec-governance/spec/gse.qnt	module	1
+specs/aztec-governance/spec/gse.qnt	import	6
+specs/aztec-governance/spec/gse.qnt	val	68
+specs/aztec-governance/spec/gse.qnt	pure def	16
+specs/aztec-governance/spec/gse_payload.qnt	module	1
+specs/aztec-governance/spec/gse_payload.qnt	import	3
+specs/aztec-governance/spec/gse_payload.qnt	pure val	9
+specs/aztec-governance/spec/gse_payload.qnt	pure def	2
+specs/aztec-governance/spec/gse_props.qnt	module	1
+specs/aztec-governance/spec/gse_props.qnt	import	3
+specs/aztec-governance/spec/gse_props.qnt	pure def	1
+specs/aztec-governance/spec/invariant.qnt	module	1
+specs/aztec-governance/spec/invariant.qnt	import	6
+specs/aztec-governance/spec/invariant.qnt	instance	1
+specs/aztec-governance/spec/invariant.qnt	pure val	21
+specs/aztec-governance/spec/invariant.qnt	val	91
+specs/aztec-governance/spec/invariant.qnt	pure def	42
+specs/aztec-governance/spec/invariant.qnt	const	15
+specs/aztec-governance/spec/invariant_model.qnt	module	1
+specs/aztec-governance/spec/invariant_model.qnt	import	14
+specs/aztec-governance/spec/invariant_model.qnt	type	2
+specs/aztec-governance/spec/invariant_model.qnt	val	130
+specs/aztec-governance/spec/invariant_model.qnt	pure def	1
+specs/aztec-governance/spec/invariant_model.qnt	def	2
+specs/aztec-governance/spec/invariant_model.qnt	action	48
+specs/aztec-governance/spec/invariant_model.qnt	var	3
+specs/aztec-governance/spec/invariant_model.qnt	nondet	145
+specs/aztec-governance/spec/invariant_model.qnt	sum-variant	33
+specs/aztec-governance/spec/libraries.qnt	module	6
+specs/aztec-governance/spec/libraries.qnt	import	10
+specs/aztec-governance/spec/libraries.qnt	type	2
+specs/aztec-governance/spec/libraries.qnt	pure val	16
+specs/aztec-governance/spec/libraries.qnt	val	57
+specs/aztec-governance/spec/libraries.qnt	pure def	17
+specs/aztec-governance/spec/registry.qnt	module	1
+specs/aztec-governance/spec/registry.qnt	import	1
+specs/aztec-governance/spec/registry.qnt	pure val	14
+specs/aztec-governance/spec/registry.qnt	pure def	9
+specs/aztec-governance/spec/reward_distributor.qnt	module	1
+specs/aztec-governance/spec/reward_distributor.qnt	import	2
+specs/aztec-governance/spec/reward_distributor.qnt	pure val	8
+specs/aztec-governance/spec/reward_distributor.qnt	pure def	3
+specs/aztec-governance/spec/slasher.qnt	module	1
+specs/aztec-governance/spec/slasher.qnt	import	1
+specs/aztec-governance/spec/slasher.qnt	pure val	2
+specs/aztec-governance/spec/slasher.qnt	val	1
+specs/aztec-governance/spec/slasher.qnt	pure def	2
+specs/aztec-governance/spec/slashing_proposer.qnt	module	1
+specs/aztec-governance/spec/slashing_proposer.qnt	import	3
+specs/aztec-governance/spec/slashing_proposer.qnt	pure val	6
+specs/aztec-governance/spec/slashing_proposer.qnt	val	3
+specs/aztec-governance/spec/slashing_proposer.qnt	pure def	5
+specs/aztec-governance/spec/slashing_proposer_machine.qnt	module	1
+specs/aztec-governance/spec/slashing_proposer_machine.qnt	import	5
+specs/aztec-governance/spec/slashing_proposer_machine.qnt	type	1
+specs/aztec-governance/spec/slashing_proposer_machine.qnt	pure val	1
+specs/aztec-governance/spec/slashing_proposer_machine.qnt	val	40
+specs/aztec-governance/spec/slashing_proposer_machine.qnt	pure def	3
+specs/aztec-governance/spec/slashing_proposer_machine.qnt	action	5
+specs/aztec-governance/spec/slashing_proposer_machine.qnt	var	2
+specs/aztec-governance/spec/slashing_proposer_machine.qnt	nondet	24
+specs/aztec-governance/spec/slashing_proposer_machine.qnt	sum-variant	3
+specs/aztec-governance/spec/slashing_proposer_props.qnt	module	1
+specs/aztec-governance/spec/slashing_proposer_props.qnt	import	3
+specs/aztec-governance/spec/slashing_proposer_props.qnt	val	16
+specs/aztec-governance/spec/slashing_proposer_props.qnt	pure def	2
+specs/aztec-governance/spec/slashing_proposer_props.qnt	def	3
+specs/aztec-governance/spec/types.qnt	module	1
+specs/aztec-governance/spec/types.qnt	type	48
+specs/aztec-governance/spec/types.qnt	pure val	17
+specs/aztec-governance/spec/types.qnt	val	1
+specs/aztec-governance/spec/types.qnt	pure def	10

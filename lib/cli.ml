@@ -9,7 +9,7 @@
 type sink = string -> unit
 
 let usage =
-  "usage: trace-charter run <charter> <grammar> [class]\n\
+  "usage: trace-charter run <charter> <grammar> [class] [--sources <file>]\n\
   \       trace-charter check|record|frozen <charter> <grammar>\n\
   \       trace-charter review <charter> <grammar> <slot> <token>"
 
@@ -68,6 +68,17 @@ let report_of registry (result : Report.result) =
       witnesses = result.Report.witnesses;
       refusal = result.Report.refusal;
     }
+
+let report_of_checks registry (result : Report.result) checks =
+  let slots = match registry with Some r -> r.Config.slots | None -> [] in
+  Report.report_text_checks
+    {
+      Report.slots;
+      findings = result.Report.findings;
+      witnesses = result.Report.witnesses;
+      refusal = result.Report.refusal;
+    }
+    checks
 
 type verb_inputs = {
   vi_boundary_refusal : Kinds.refusal option;
@@ -170,10 +181,19 @@ let report_boundary ~out (v : verb_inputs) refusal code =
   out (report_of v.vi_registry (empty_result ~refusal ()));
   code
 
+let split_run_args rest =
+  let rec loop class_ sources = function
+    | [] -> (class_, sources)
+    | "--sources" :: path :: more -> loop class_ (Some path) more
+    | _ :: more when class_ <> None -> loop class_ sources more
+    | c :: more -> loop (Some c) sources more
+  in
+  loop None None rest
+
 let run_run ~out args =
   match args with
   | charter :: grammar :: rest ->
-      let class_ = match rest with c :: _ -> Some c | [] -> None in
+      let class_, sources_path = split_run_args rest in
       let g =
         Input.guard
           {
@@ -196,14 +216,33 @@ let run_run ~out args =
             registry
             (Option.value ~default:"" g.Input.grammar_text)
         in
-        out
-          (report_of g.Input.registry
-             ( empty_result ~refusal:None () |> fun r ->
-               {
-                 r with
-                 Report.findings = run.cr_findings;
-                 witnesses = run.cr_witnesses;
-               } ));
+        let result =
+          empty_result ~refusal:None () |> fun r ->
+          {
+            r with
+            Report.findings = run.cr_findings;
+            witnesses = run.cr_witnesses;
+          }
+        in
+        let checks =
+          match sources_path with
+          | None -> []
+          | Some p -> (
+              match Consistency.load_manifest p with
+              | None -> []
+              | Some m ->
+                  let residue =
+                    match
+                      List.assoc_opt "residue" m.Consistency.m_documents
+                    with
+                    | Some _ -> Consistency.document m "residue"
+                    | None -> ""
+                  in
+                  Consistency.run ~charter_name:charter
+                    ~charter:(Option.value ~default:"" g.Input.charter_text)
+                    ~residue_name:"residue" ~residue ~registry ~manifest:m)
+        in
+        out (report_of_checks g.Input.registry result checks);
         0)
       else
         let result = empty_result ~refusal:g.Input.refusal () in

@@ -2,10 +2,7 @@
 
 (** SPDX-License-Identifier: AGPL-3.0-or-later *)
 (* report - the line forms, the canonical order, the summary and the marker.
-   Licence: AGPL-3.0-or-later. README pointer: the what it checks section.
-   Why: one line form per finding kind keeps the report a pure function of the
-   findings. The sort consumes the registry's slot order and the kind module's
-   class order. *)
+   Licence: AGPL-3.0-or-later. README pointer: the what it checks section. *)
 
 type finding = {
   kind : Kinds.fault_kind;
@@ -28,6 +25,14 @@ type refusal_line = {
   kind : Kinds.refusal_kind;
   path : string;
   reason : string;
+}
+
+type check = {
+  ch_class : string;
+  ch_slot : string;
+  ch_source : string;
+  ch_line : int;
+  ch_message : string;
 }
 
 type any_kind =
@@ -74,6 +79,12 @@ let witness_line (w : witness) =
 let refusal_line (r : refusal_line) =
   String.concat " "
     [ "REFUSAL"; Kinds.string_of_refusal_kind r.kind; r.path; r.reason ]
+
+let check_line (c : check) =
+  String.concat " "
+    [
+      "CHECK"; c.ch_class; anchor c.ch_source c.ch_line; c.ch_slot; c.ch_message;
+    ]
 
 let class_ranks = List.map Kinds.fault_kind_of_class Kinds.classes
 
@@ -124,6 +135,11 @@ let sort_witnesses slots witnesses =
     (fun a b -> compare_witness_key (witness_key slots a) (witness_key slots b))
     witnesses
 
+let check_key (c : check) = (c.ch_class, c.ch_line, c.ch_slot, c.ch_message)
+
+let sort_checks checks =
+  List.stable_sort (fun a b -> compare (check_key a) (check_key b)) checks
+
 let kind_order =
   List.map (fun k -> Fault k) Kinds.fault_kinds
   @ List.map (fun k -> Witness k) Kinds.witness_kinds
@@ -144,6 +160,17 @@ let summary_line kinds =
   let parts = parts @ [ "total=" ^ string_of_int (List.length kinds) ] in
   "SUMMARY " ^ String.concat " " parts
 
+let summary_line_checks kinds n =
+  if n = 0 then summary_line kinds
+  else
+    let base = summary_line kinds in
+    let parts = String.split_on_char ' ' base in
+    match List.rev parts with
+    | total :: rest ->
+        String.concat " "
+          (List.rev (total :: ("check=" ^ string_of_int n) :: rest))
+    | [] -> base
+
 let report_lines result =
   match result.refusal with
   | Some refusal ->
@@ -163,4 +190,25 @@ let report_lines result =
       let kinds = List.map snd (fault_lines @ witness_lines) in
       lines @ [ summary_line kinds; end_marker ]
 
+let report_lines_checks result checks =
+  match result.refusal with
+  | Some _ -> report_lines result
+  | None ->
+      let findings = sort_findings result.slots result.findings in
+      let witnesses = sort_witnesses result.slots result.witnesses in
+      let checks = sort_checks checks in
+      let fault_lines =
+        List.map (fun f -> (fault_line f, Fault f.kind)) findings
+      in
+      let witness_lines =
+        List.map (fun w -> (witness_line w, Witness w.kind)) witnesses
+      in
+      let check_lines = List.map check_line checks in
+      let lines = List.map fst (fault_lines @ witness_lines) @ check_lines in
+      let kinds = List.map snd (fault_lines @ witness_lines) in
+      lines @ [ summary_line_checks kinds (List.length checks); end_marker ]
+
 let report_text result = String.concat "\n" (report_lines result) ^ "\n"
+
+let report_text_checks result checks =
+  String.concat "\n" (report_lines_checks result checks) ^ "\n"

@@ -1,0 +1,18 @@
+{:root "."
+ :documents {:residue "residue-63fa010.md"}
+ :tables
+ [{:name "findings" :path "findings.tsv" :columns ["id" "surface" "disposition" "constructs"]}
+  {:name "dependencies" :path "dependencies.tsv" :columns ["set" "dependency" "covering_surface"]}
+  {:name "bindings" :path "bindings.tsv" :columns ["clause" "slot"]}
+  {:name "required-citations" :path "required-citations.tsv" :columns ["kind" "name" "keyword"]}
+  {:name "stack-rank" :path "stack-rank.tsv" :columns ["capability" "rank"]}
+  {:name "attribution" :path "attribution.tsv" :columns ["construct"]}
+  {:name "clause-rows" :path "clause-rows.tsv" :columns ["slot" "clause"]}
+  {:name "survey-artefacts" :path "survey-artefacts.tsv" :columns ["name"]}
+  {:name "survey-results" :path "survey-results.tsv" :columns ["uncoded"]}
+  {:name "census" :path "census-constructs.tsv" :columns ["file" "construct" "count"]}
+  {:name "census-chonky" :path "census-constructs-chonky.tsv" :columns ["file" "construct" "count"]}
+  {:name "decls-chonky" :path "census-decls-chonky.tsv" :columns ["file" "kind" "count"]}
+  {:name "decls-hotshot" :path "census-decls-hotshot.tsv" :columns ["file" "kind" "count"]}
+  {:name "decls-zksync" :path "census-decls-zksync.tsv" :columns ["file" "kind" "count"]}
+  {:name "decls-aztec" :path "census-decls-aztec.tsv" :columns ["file" "kind" "count"]}]}

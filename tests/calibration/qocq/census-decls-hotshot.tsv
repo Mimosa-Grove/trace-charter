@@ -1,0 +1,42 @@
+specs/hotshot/communication.qnt	module	1
+specs/hotshot/communication.qnt	import	2
+specs/hotshot/communication.qnt	pure def	5
+specs/hotshot/hotshotTimeout.qnt	module	2
+specs/hotshot/hotshotTimeout.qnt	import	7
+specs/hotshot/hotshotTimeout.qnt	pure val	68
+specs/hotshot/hotshotTimeout.qnt	val	36
+specs/hotshot/hotshotTimeout.qnt	pure def	26
+specs/hotshot/hotshotTimeout.qnt	action	4
+specs/hotshot/hotshotTimeout.qnt	var	2
+specs/hotshot/hotshotTimeout.qnt	const	7
+specs/hotshot/hotshotTimeout.qnt	nondet	3
+specs/hotshot/spells/BoundedUInt.qnt	module	5
+specs/hotshot/spells/BoundedUInt.qnt	import	4
+specs/hotshot/spells/BoundedUInt.qnt	type	1
+specs/hotshot/spells/BoundedUInt.qnt	pure val	18
+specs/hotshot/spells/BoundedUInt.qnt	val	8
+specs/hotshot/spells/BoundedUInt.qnt	pure def	21
+specs/hotshot/spells/BoundedUInt.qnt	def	1
+specs/hotshot/spells/BoundedUInt.qnt	const	1
+specs/hotshot/spells/basicSpells.qnt	module	1
+specs/hotshot/spells/basicSpells.qnt	type	1
+specs/hotshot/spells/basicSpells.qnt	pure val	2
+specs/hotshot/spells/basicSpells.qnt	val	1
+specs/hotshot/spells/basicSpells.qnt	pure def	24
+specs/hotshot/spells/basicSpells.qnt	run	22
+specs/hotshot/spells/commonSpells.qnt	module	1
+specs/hotshot/spells/commonSpells.qnt	pure def	4
+specs/hotshot/spells/commonSpells.qnt	run	4
+specs/hotshot/spells/rareSpells.qnt	module	1
+specs/hotshot/spells/rareSpells.qnt	type	1
+specs/hotshot/spells/rareSpells.qnt	val	2
+specs/hotshot/spells/rareSpells.qnt	pure def	5
+specs/hotshot/spells/rareSpells.qnt	run	3
+specs/hotshot/spells/rareSpells.qnt	sum-variant	3
+specs/hotshot/types.qnt	module	1
+specs/hotshot/types.qnt	import	1
+specs/hotshot/types.qnt	type	13
+specs/hotshot/utils.qnt	module	1
+specs/hotshot/utils.qnt	import	4
+specs/hotshot/utils.qnt	val	2
+specs/hotshot/utils.qnt	pure def	4

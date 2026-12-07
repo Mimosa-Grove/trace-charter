@@ -1,0 +1,61 @@
+specs/zksync-governance/spec/emergencyUpgradeBoard.qnt	module	1
+specs/zksync-governance/spec/emergencyUpgradeBoard.qnt	import	7
+specs/zksync-governance/spec/emergencyUpgradeBoard.qnt	pure val	3
+specs/zksync-governance/spec/emergencyUpgradeBoard.qnt	val	9
+specs/zksync-governance/spec/emergencyUpgradeBoard.qnt	pure def	1
+specs/zksync-governance/spec/guardians.qnt	module	1
+specs/zksync-governance/spec/guardians.qnt	import	5
+specs/zksync-governance/spec/guardians.qnt	pure val	12
+specs/zksync-governance/spec/guardians.qnt	val	20
+specs/zksync-governance/spec/guardians.qnt	pure def	5
+specs/zksync-governance/spec/hashing.qnt	module	1
+specs/zksync-governance/spec/hashing.qnt	import	1
+specs/zksync-governance/spec/hashing.qnt	type	2
+specs/zksync-governance/spec/hashing.qnt	pure def	11
+specs/zksync-governance/spec/main.qnt	module	1
+specs/zksync-governance/spec/main.qnt	import	8
+specs/zksync-governance/spec/main.qnt	pure val	17
+specs/zksync-governance/spec/main.qnt	val	287
+specs/zksync-governance/spec/main.qnt	def	2
+specs/zksync-governance/spec/main.qnt	action	29
+specs/zksync-governance/spec/main.qnt	var	4
+specs/zksync-governance/spec/main.qnt	temporal	3
+specs/zksync-governance/spec/main.qnt	nondet	77
+specs/zksync-governance/spec/multisig.qnt	module	1
+specs/zksync-governance/spec/multisig.qnt	import	3
+specs/zksync-governance/spec/multisig.qnt	pure val	4
+specs/zksync-governance/spec/multisig.qnt	val	2
+specs/zksync-governance/spec/multisig.qnt	pure def	4
+specs/zksync-governance/spec/protocolUpgradeHandler.qnt	module	1
+specs/zksync-governance/spec/protocolUpgradeHandler.qnt	import	3
+specs/zksync-governance/spec/protocolUpgradeHandler.qnt	pure val	33
+specs/zksync-governance/spec/protocolUpgradeHandler.qnt	val	62
+specs/zksync-governance/spec/protocolUpgradeHandler.qnt	pure def	20
+specs/zksync-governance/spec/securityCouncil.qnt	module	1
+specs/zksync-governance/spec/securityCouncil.qnt	import	5
+specs/zksync-governance/spec/securityCouncil.qnt	pure val	24
+specs/zksync-governance/spec/securityCouncil.qnt	val	19
+specs/zksync-governance/spec/securityCouncil.qnt	pure def	6
+specs/zksync-governance/spec/state.qnt	module	1
+specs/zksync-governance/spec/state.qnt	import	2
+specs/zksync-governance/spec/state.qnt	type	10
+specs/zksync-governance/spec/state.qnt	val	6
+specs/zksync-governance/spec/state.qnt	pure def	6
+specs/zksync-governance/spec/state.qnt	def	2
+specs/zksync-governance/spec/tests.qnt	module	1
+specs/zksync-governance/spec/tests.qnt	import	7
+specs/zksync-governance/spec/tests.qnt	val	58
+specs/zksync-governance/spec/tests.qnt	run	9
+specs/zksync-governance/spec/types.qnt	module	1
+specs/zksync-governance/spec/types.qnt	type	24
+specs/zksync-governance/spec/types.qnt	pure val	1
+specs/zksync-governance/spec/types.qnt	pure def	15
+specs/zksync-governance/spec/types.qnt	def	2
+specs/zksync-governance/spec/types.qnt	sum-variant	13
+specs/zksync-governance/spec/upgradeStateMachine.qnt	module	1
+specs/zksync-governance/spec/upgradeStateMachine.qnt	import	4
+specs/zksync-governance/spec/upgradeStateMachine.qnt	pure val	10
+specs/zksync-governance/spec/upgradeStateMachine.qnt	val	20
+specs/zksync-governance/spec/upgradeStateMachine.qnt	action	4
+specs/zksync-governance/spec/upgradeStateMachine.qnt	var	3
+specs/zksync-governance/spec/upgradeStateMachine.qnt	nondet	14

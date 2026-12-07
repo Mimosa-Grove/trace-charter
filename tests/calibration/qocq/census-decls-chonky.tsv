@@ -1,0 +1,38 @@
+specs/chonkybft-all/defs.qnt	module	1
+specs/chonkybft-all/defs.qnt	pure def	1
+specs/chonkybft-all/option.qnt	module	1
+specs/chonkybft-all/option.qnt	type	1
+specs/chonkybft-all/option.qnt	pure def	3
+specs/chonkybft-all/option.qnt	def	2
+specs/chonkybft-all/option.qnt	sum-variant	2
+specs/chonkybft-all/simplified/inductive.qnt	module	1
+specs/chonkybft-all/simplified/inductive.qnt	import	3
+specs/chonkybft-all/simplified/inductive.qnt	pure val	24
+specs/chonkybft-all/simplified/inductive.qnt	val	72
+specs/chonkybft-all/simplified/inductive.qnt	pure def	7
+specs/chonkybft-all/simplified/inductive.qnt	def	3
+specs/chonkybft-all/simplified/inductive.qnt	action	6
+specs/chonkybft-all/simplified/inductive.qnt	var	2
+specs/chonkybft-all/simplified/inductive.qnt	const	10
+specs/chonkybft-all/simplified/inductive.qnt	nondet	22
+specs/chonkybft-all/simplified/n6f1b1.qnt	module	1
+specs/chonkybft-all/simplified/n6f1b1.qnt	import	1
+specs/chonkybft-all/simplified/n6f1b1_inductive.qnt	module	1
+specs/chonkybft-all/simplified/n6f1b1_inductive.qnt	import	1
+specs/chonkybft-all/simplified/replica.qnt	module	1
+specs/chonkybft-all/simplified/replica.qnt	import	3
+specs/chonkybft-all/simplified/replica.qnt	pure val	13
+specs/chonkybft-all/simplified/replica.qnt	val	150
+specs/chonkybft-all/simplified/replica.qnt	pure def	7
+specs/chonkybft-all/simplified/replica.qnt	def	23
+specs/chonkybft-all/simplified/replica.qnt	action	19
+specs/chonkybft-all/simplified/replica.qnt	var	13
+specs/chonkybft-all/simplified/replica.qnt	const	7
+specs/chonkybft-all/simplified/replica.qnt	assume	3
+specs/chonkybft-all/simplified/replica.qnt	nondet	60
+specs/chonkybft-all/simplified/types.qnt	module	1
+specs/chonkybft-all/simplified/types.qnt	import	1
+specs/chonkybft-all/simplified/types.qnt	type	23
+specs/chonkybft-all/simplified/types.qnt	pure val	5
+specs/chonkybft-all/simplified/types.qnt	pure def	1
+specs/chonkybft-all/simplified/types.qnt	sum-variant	3

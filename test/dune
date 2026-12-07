@@ -3,4 +3,5 @@
  (libraries trace_charter tc_fixtures alcotest)
  (deps
   ../grammar.md
-  (source_tree ../fixtures)))
+  (source_tree ../fixtures)
+  (source_tree ../tests/calibration)))
