@@ -243,7 +243,7 @@ let run_run ~out args =
                        ~charter:(Option.value ~default:"" g.Input.charter_text)
                        ~residue_name:"residue" ~residue ~registry ~manifest:m))
         in
-        (match checks with
+        match checks with
         | None ->
             out
               (report_of g.Input.registry
@@ -258,7 +258,7 @@ let run_run ~out args =
             2
         | Some checks ->
             out (report_of_checks g.Input.registry result checks);
-            0))
+            0)
       else
         let result = empty_result ~refusal:g.Input.refusal () in
         out (report_of g.Input.registry result);

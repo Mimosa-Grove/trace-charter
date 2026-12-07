@@ -50,9 +50,7 @@ let load_manifest path =
   | Some j ->
       let dir = Filename.dirname path in
       let problems = ref [] in
-      let add_problem slot message =
-        problems := (slot, message) :: !problems
-      in
+      let add_problem slot message = problems := (slot, message) :: !problems in
       let root =
         match Config.jfield j "root" with
         | Some v -> (
@@ -111,8 +109,7 @@ let load_manifest path =
                     if columns = [] then
                       add_problem name
                         (Printf.sprintf
-                           "the manifest names table %s and declares no \
-                            columns"
+                           "the manifest names table %s and declares no columns"
                            name);
                     let full =
                       if Filename.is_relative p then Filename.concat root p
@@ -124,8 +121,8 @@ let load_manifest path =
                       | None ->
                           add_problem name
                             (Printf.sprintf
-                               "the manifest names table %s at %s and the \
-                                file did not load"
+                               "the manifest names table %s at %s and the file \
+                                did not load"
                                name p);
                           []
                       | Some t ->
@@ -134,9 +131,7 @@ let load_manifest path =
                               let line = Config.trim line in
                               if line = "" then None
                               else
-                                let cells =
-                                  String.split_on_char '\t' line
-                                in
+                                let cells = String.split_on_char '\t' line in
                                 Some
                                   (List.mapi
                                      (fun i c ->
@@ -353,9 +348,7 @@ let qgs_ids s =
         incr j
       done;
       let len = !j - (!i + 4) in
-      let terminated =
-        !j >= n || not (s.[!j] >= '0' && s.[!j] <= '9')
-      in
+      let terminated = !j >= n || not (s.[!j] >= '0' && s.[!j] <= '9') in
       if len >= 1 && len <= 4 && terminated then
         out := String.sub s !i (!j - !i) :: !out;
       i := !j)
@@ -368,12 +361,11 @@ let pin_ids s =
   let out = ref [] in
   let i = ref 0 in
   while !i + 1 < n do
-    if s.[!i] = 'P' && s.[!i + 1] >= '1' && s.[!i + 1] <= '9' then (
-      let terminated =
-        !i + 2 >= n
-        || not (s.[!i + 2] >= '0' && s.[!i + 2] <= '9')
-      in
-      if terminated then out := ("P" ^ String.make 1 s.[!i + 1]) :: !out);
+    (if s.[!i] = 'P' && s.[!i + 1] >= '1' && s.[!i + 1] <= '9' then
+       let terminated =
+         !i + 2 >= n || not (s.[!i + 2] >= '0' && s.[!i + 2] <= '9')
+       in
+       if terminated then out := ("P" ^ String.make 1 s.[!i + 1]) :: !out);
     incr i
   done;
   List.rev !out
@@ -649,52 +641,54 @@ let check_citations ~registry ~charter_name ~charter ~residue_name ~residue
     if failed "census" || failed "census-chonky" then []
     else
       List.concat_map
-      (fun r ->
-        if r.rr_section < 1 || r.rr_section > 4 then []
-        else
-          let prefix = set_prefix r.rr_heading in
-          if prefix = "" then []
+        (fun r ->
+          if r.rr_section < 1 || r.rr_section > 4 then []
           else
-            let row_text = String.concat " " r.rr_cells in
-            List.concat_map
-              (fun id ->
-                match List.find_opt (fun f -> field f "id" = id) findings with
-                | None -> []
-                | Some f ->
-                    let constructs =
-                      String.split_on_char ',' (field f "constructs")
-                      |> List.map Config.trim
-                      |> List.filter (fun c -> c <> "")
-                    in
-                    let required =
-                      List.filter (fun c -> List.mem c attribution) constructs
-                    in
-                    if required = [] then []
-                    else
-                      let files =
-                        List.concat_map
-                          (fun c -> census_files prefix c @ decl_files prefix c)
-                          required
+            let prefix = set_prefix r.rr_heading in
+            if prefix = "" then []
+            else
+              let row_text = String.concat " " r.rr_cells in
+              List.concat_map
+                (fun id ->
+                  match List.find_opt (fun f -> field f "id" = id) findings with
+                  | None -> []
+                  | Some f ->
+                      let constructs =
+                        String.split_on_char ',' (field f "constructs")
+                        |> List.map Config.trim
+                        |> List.filter (fun c -> c <> "")
                       in
-                      let named =
-                        List.exists
-                          (fun file ->
-                            let base = Filename.basename file in
-                            String.length base >= 5 && contains_ci row_text base)
-                          files
+                      let required =
+                        List.filter (fun c -> List.mem c attribution) constructs
                       in
-                      if named then []
+                      if required = [] then []
                       else
-                        [
-                          mk "citation-resolution" id residue_name r.rr_line
-                            (Printf.sprintf
-                               "the row cites the %s census and names no file \
-                                that the census attributes to %s"
-                               (List.hd required)
-                               (String.concat ", " required));
-                        ])
-              (qgs_ids row_text))
-      res
+                        let files =
+                          List.concat_map
+                            (fun c ->
+                              census_files prefix c @ decl_files prefix c)
+                            required
+                        in
+                        let named =
+                          List.exists
+                            (fun file ->
+                              let base = Filename.basename file in
+                              String.length base >= 5
+                              && contains_ci row_text base)
+                            files
+                        in
+                        if named then []
+                        else
+                          [
+                            mk "citation-resolution" id residue_name r.rr_line
+                              (Printf.sprintf
+                                 "the row cites the %s census and names no \
+                                  file that the census attributes to %s"
+                                 (List.hd required)
+                                 (String.concat ", " required));
+                          ])
+                (qgs_ids row_text))
+        res
   in
   let required = table manifest "required-citations" in
   let required_checks =

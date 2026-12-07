@@ -131,8 +131,7 @@ let class_sweep () =
 
 (* ---------- synthetic-edge cells ---------- *)
 
-let temp_dir =
-  Filename.temp_dir "trace-charter-consistency" ""
+let temp_dir = Filename.temp_dir "trace-charter-consistency" ""
 
 let write_temp dir name content =
   let p = Filename.concat dir name in
@@ -159,8 +158,7 @@ let synth_charter () =
    | capability | admits | evidence |\n\
    | --- | --- | --- |\n\
    | cap a | text | QGS-999 |\n\
-   | cap b | text | QGS-999 |\n\
-   \n\
+   | cap b | text | QGS-999 |\n\n\
    ## 8. The exclusions\n\n\
    The temporal layer is not a non-goal. The Y layer is a non-goal.\n"
 
@@ -176,7 +174,8 @@ let synth_setup dir =
   in
   let _ =
     synth_manifest dir
-      "{:name \"findings\" :path \"findings.tsv\" :columns [\"id\" \"surface\" \"disposition\" \"constructs\"]}"
+      "{:name \"findings\" :path \"findings.tsv\" :columns [\"id\" \"surface\" \
+       \"disposition\" \"constructs\"]}"
       ""
   in
   ()
@@ -196,8 +195,7 @@ let synth_charter_pins () =
   "## 2. The stack\n\n\
    | capability | admits | evidence |\n\
    | --- | --- | --- |\n\
-   | cap a | text | QGS-999 |\n\
-   \n\
+   | cap a | text | QGS-999 |\n\n\
    ## 13. The pins\n\n\
    | id | decision | axis | criterion | verdict | citation |\n\
    | --- | --- | --- | --- | --- | --- |\n\
@@ -218,7 +216,8 @@ let truncation () =
   in
   let _ =
     synth_manifest dir
-      "{:name \"findings\" :path \"findings.tsv\" :columns [\"id\" \"surface\" \"disposition\" \"constructs\"]}"
+      "{:name \"findings\" :path \"findings.tsv\" :columns [\"id\" \"surface\" \
+       \"disposition\" \"constructs\"]}"
       ""
   in
   let charter =
@@ -248,7 +247,8 @@ let pin_guard () =
   in
   let _ =
     synth_manifest dir
-      "{:name \"findings\" :path \"findings.tsv\" :columns [\"id\" \"surface\" \"disposition\" \"constructs\"]}"
+      "{:name \"findings\" :path \"findings.tsv\" :columns [\"id\" \"surface\" \
+       \"disposition\" \"constructs\"]}"
       ""
   in
   let manifest =
@@ -278,8 +278,7 @@ let load_problems () =
   Sys.mkdir dir 0o755;
   let _ =
     synth_manifest dir
-      "{:name \"findings\" :path \"findings-GONE.tsv\" :columns [\"id\"]}"
-      ""
+      "{:name \"findings\" :path \"findings-GONE.tsv\" :columns [\"id\"]}" ""
   in
   let manifest =
     match Consistency.load_manifest (Filename.concat dir "sources.jdn") with
@@ -339,8 +338,7 @@ let suite =
       Alcotest.test_case "every class reproduces a recorded finding" `Quick
         class_sweep;
       Alcotest.test_case "the CHECK line and the summary" `Quick render;
-      Alcotest.test_case "an unknown id cited twice resolves once" `Quick
-        edges;
+      Alcotest.test_case "an unknown id cited twice resolves once" `Quick edges;
       Alcotest.test_case "a long id is not credited to its prefix" `Quick
         truncation;
       Alcotest.test_case "a two-digit pin form names no declared pin" `Quick
