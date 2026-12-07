@@ -487,8 +487,8 @@ declaration	corpus pins	pins P2 to P6 in section 13
 declaration	term registry	section 11
 declaration	supersession list	section 11
 top	13
-grammarpin	0.1.0	9bbe2c031a44257935f3a42902525e63676dfdcb
-pinrow	P1	0.1.0	9bbe2c031a44257935f3a42902525e63676dfdcb
+grammarpin	0.1.0	44e603b77e8dd2458a8f3e45a4f77de2ab2e0385
+pinrow	P1	0.1.0	44e603b77e8dd2458a8f3e45a4f77de2ab2e0385
 declaredids	P1	P1
 declaredids	P2 to P4	P2
 declaredids	P2 to P4	P3
@@ -530,73 +530,73 @@ sectionnum	section 0	0
 sectionnum	no	<nil>
 sectionrange	1	66	100
 sectionrange	2	101	173
-sectionrange	3	174	227
-sectionrange	13	752	773
+sectionrange	3	174	226
+sectionrange	13	751	772
 sectionrange	14	-1	-1
 sectionrange	99	-1	-1
 headingnum	term	<nil>
 headingnum	glossary	11
 headingnum	pins	13
-sectiontext	1	cd631d810e0ce18ab70cde87129bb1b616d48138fbed39263712edb021b4f492
-sectiontext	2	de51b1b1500662dae8a00073da4b456eddc46a72a51d8cf842d906a407471870
-sectiontext	3	153f32e345b342d1cb7aefed9c9d9822548a8b4946775b755985eecca3622db9
-sectiontext	11	c13d5c661de7186ff4fdb6ff73572af6dc5cb9aeb1c79afaa4aa9ce17bd2acec
-sectiontext	13	1bc1cc0619292b797ee7db96886d0d40e41fdbcb3135c286d4e476fd7e3bb7bc
-glossary	691	729
-term	charter	a document written under the grammar, with a fill table and a declared class.	696
-term	fill row	one row of the fill table, one per mandatory slot.	698
-term	finding	one report line that a class rule raised.	699
-term	fault	an admitted surface form of finding in the grammar's own usage. A fault line is a finding.	700
-term	witness line	one report line that names a review duty and never gates.	702
-term	refusal	the checker's stop under one of the four refusal kinds, from the refused input to the run that did not complete.	704
-term	kind	the finding kind or the refusal kind of one report line.	706
-term	report	the checker's output for one run, with its fault lines, its witness lines, its summary line and its end marker.	707
-term	lock record	the machine-readable revision record of section 5.	709
-term	SHA-256	the hash algorithm the fill and revision hashes use (section 5.1).	710
-term	review token	the session or person name that a reviewed fill carries.	712
-term	supersession list	the charter's ruled term replacements; the list names frozen mode, superseded by the frozen verb.	714
-term	document class	one of DC-1, DC-2 and DC-3 (grammar section 5).	716
-term	conformance config	the charter's declaration block, which the checker reads.	717
-term	clause	one decided element of a contract (grammar section 3).	719
-term	routing row	one row of the routing table, one per clause.	720
-term	lowered machine form	the machine artefact a contract emits beside its prose (grammar section 3).	721
-term	mutant cell	one corpus cell with one fault introduced.	723
-term	DC-1	the requirements charter class.	724
-term	DC-2	the specification document class.	725
-term	DC-3	the change request class.	726
-term	GOF-008	the routed SC1 inventory item, settled in section 4.1.	727
-term	GOF-009	the routed input declaration item, settled in section 6.1.	728
+sectiontext	1	d8d513e9496c452b4fada16719634862e276296f03c3be3fa612f27cc015c514
+sectiontext	2	5fae840f6b7d1b42e4d051cfbf09a083524bc2cafc5717efaa9a45ce23e06a17
+sectiontext	3	5462b8d713cd952ed407eaaf99a26b1a2b3d7c1dcb34217a8261a344ce76c539
+sectiontext	11	9aa6628c168d6a8c288b5b9a2c5d00617a88432f96cd7ce32e3344dc12dd075f
+sectiontext	13	cf40e5926b2523a8544cccf38e91d00a44cf75394ba639290bb6f19fb2265264
+glossary	690	728
+term	charter	a document written under the grammar, with a fill table and a declared class.	695
+term	fill row	one row of the fill table, one per mandatory slot.	697
+term	finding	one report line that a class rule raised.	698
+term	fault	an admitted surface form of finding in the grammar's own usage. A fault line is a finding.	699
+term	witness line	one report line that names a review duty and never gates.	701
+term	refusal	the checker's stop under one of the four refusal kinds, from the refused input to the run that did not complete.	703
+term	kind	the finding kind or the refusal kind of one report line.	705
+term	report	the checker's output for one run, with its fault lines, its witness lines, its summary line and its end marker.	706
+term	lock record	the machine-readable revision record of section 5.	708
+term	SHA-256	the hash algorithm the fill and revision hashes use (section 5.1).	709
+term	review token	the session or person name that a reviewed fill carries.	711
+term	supersession list	the charter's ruled term replacements; the list names frozen mode, superseded by the frozen verb.	713
+term	document class	one of DC-1, DC-2 and DC-3 (grammar section 4).	715
+term	conformance config	the charter's declaration block, which the checker reads.	716
+term	clause	one decided element of a contract (grammar section 3).	718
+term	routing row	one row of the routing table, one per clause.	719
+term	lowered machine form	the machine artefact a contract emits beside its prose (grammar section 3).	720
+term	mutant cell	one corpus cell with one fault introduced.	722
+term	DC-1	the requirements charter class.	723
+term	DC-2	the specification document class.	724
+term	DC-3	the change request class.	725
+term	GOF-008	the routed SC1 inventory item, settled in section 4.1.	726
+term	GOF-009	the routed input declaration item, settled in section 6.1.	727
 supersession	frozen mode	the frozen verb
 supdeclared	1
 supentry	1
 supparsed	1
 variant	Refusal	refuse
 variant	Kind	Class
-count	slot identifiers in the grammar registry	29	the registry tables, parsed by the instrument	737
-count	fill rows in this charter	27	the fill table in section 2	738
-count	FILLED rows	22	the fill table's status column	739
-count	N/A rows	5	the five action-body rows	740
-count	OPEN rows	0	the fill table's status column	741
-count	classes	8	the class table in section 4	742
-count	SC1 rules	6	the inventory in section 4.1	743
-count	fault kinds, witness kinds, refusal kinds	9, 1, 4	the kind set in section 4	744
-count	lock states	4	the state machine in section 5.2	745
-count	routing rows	25	the routing table in section 3	746
-count	routed planned, deferred, checked-now	22, 3, 0	the routing table's coverage column	747
-count	acceptance criteria	10	section 7.1	748
-count	corpus cells	5	the corpus table in section 7.2	749
-count	glossary terms	23	section 11	750
+count	slot identifiers in the grammar registry	29	the registry tables, parsed by the instrument	736
+count	fill rows in this charter	27	the fill table in section 2	737
+count	FILLED rows	22	the fill table's status column	738
+count	N/A rows	5	the five action-body rows	739
+count	OPEN rows	0	the fill table's status column	740
+count	classes	8	the class table in section 4	741
+count	SC1 rules	6	the inventory in section 4.1	742
+count	fault kinds, witness kinds, refusal kinds	9, 1, 4	the kind set in section 4	743
+count	lock states	4	the state machine in section 5.2	744
+count	routing rows	25	the routing table in section 3	745
+count	routed planned, deferred, checked-now	22, 3, 0	the routing table's coverage column	746
+count	acceptance criteria	10	section 7.1	747
+count	corpus cells	5	the corpus table in section 7.2	748
+count	glossary terms	23	section 11	749
 prose	Each count in section 12	one artefact	128
-criterion	AC1	492	On the conformant DC-1 cell, the checker reports zero faults and six witness lines. The cell is the pinned probe charter of section 7.2.
-criterion	AC2	495	On the adopted DC-1 cell, the checker reports the pinned baseline, fifty-eight slot faults and one hundred and fourteen witness lines. The itf-janet charter is the cell.
-criterion	AC3	499	On the adopted DC-2 cell, the checker reports the pinned baseline, eighty-six slot faults and one hundred and seven witness lines. The qocq slot table is the cell.
-criterion	AC4	503	On the two pre-grammar charters, the checker refuses at the entry boundary. It exits two with one entry refusal line per file and no fault kind. The two files carry no fill table, and that state is their known state under the grammar.
-criterion	AC5	508	Every fault kind has one mutant cell, and the mutant yields exactly one finding of that kind at the expected anchor. The mutant set has eleven cells, nine for the fault kinds and two for the entry and construct refusals.
-criterion	AC6	513	Two consecutive runs over one input produce byte-identical reports. A charter whose fill rows arrive in shuffled order produces the same finding order.
-criterion	AC7	517	The check verb refuses an absent, stale or recorded fill as a review-lock fault, and the run exits zero. The record verb writes and exits zero. The frozen verb writes nothing. It refuses an absent or stale record as a gate refusal and exits two.
-criterion	AC8	522	The record round-trips. Recording an unchanged charter changes no record byte, and a reviewed fill keeps its status across a re-record.
-criterion	AC9	525	The spec set's three modules pass `quint verify` and the `quint-audit` lint, and the test suite mirrors every invariant. The lock record's ITF traces replay under the state-equivalence comparison.
-criterion	AC10	529	The checker's own C6 run over this charter reports zero criterion faults. Every criterion above names an artefact and a predicate.
+criterion	AC1	491	On the conformant DC-1 cell, the checker reports zero faults and six witness lines. The cell is the pinned probe charter of section 7.2.
+criterion	AC2	494	On the adopted DC-1 cell, the checker reports the pinned baseline, fifty-eight slot faults and one hundred and fourteen witness lines. The itf-janet charter is the cell.
+criterion	AC3	498	On the adopted DC-2 cell, the checker reports the pinned baseline, eighty-six slot faults and one hundred and seven witness lines. The qocq slot table is the cell.
+criterion	AC4	502	On the two pre-grammar charters, the checker refuses at the entry boundary. It exits two with one entry refusal line per file and no fault kind. The two files carry no fill table, and that state is their known state under the grammar.
+criterion	AC5	507	Every fault kind has one mutant cell, and the mutant yields exactly one finding of that kind at the expected anchor. The mutant set has eleven cells, nine for the fault kinds and two for the entry and construct refusals.
+criterion	AC6	512	Two consecutive runs over one input produce byte-identical reports. A charter whose fill rows arrive in shuffled order produces the same finding order.
+criterion	AC7	516	The check verb refuses an absent, stale or recorded fill as a review-lock fault, and the run exits zero. The record verb writes and exits zero. The frozen verb writes nothing. It refuses an absent or stale record as a gate refusal and exits two.
+criterion	AC8	521	The record round-trips. Recording an unchanged charter changes no record byte, and a reviewed fill keeps its status across a re-record.
+criterion	AC9	524	The spec set's three modules pass `quint verify` and the `quint-audit` lint, and the test suite mirrors every invariant. The lock record's ITF traces replay under the state-equivalence comparison.
+criterion	AC10	528	The checker's own C6 run over this charter reports zero criterion faults. Every criterion above names an artefact and a predicate.
 tableof	declaration	0	53	document class
 tableof	declaration	0	53	DC-1
 tableof	declaration	1	54	slots
@@ -621,57 +621,57 @@ tableof	declaration	10	63	grammar pin
 tableof	declaration	10	63	the tag `0.1.0`, pin P1 in section 13
 tableof	declaration	11	64	corpus pins
 tableof	declaration	11	64	pins P2 to P6 in section 13
-tableof	cell	0	539	conformant DC-1
-tableof	cell	0	539	`got-reference-probe-contract-throwaway.md`
-tableof	cell	0	539	P2
-tableof	cell	0	539	DC-1
-tableof	cell	0	539	zero faults, six witnesses
-tableof	cell	1	540	adopted DC-1
-tableof	cell	1	540	`itf-janet/requirements.md`
-tableof	cell	1	540	P3
-tableof	cell	1	540	DC-1
-tableof	cell	1	540	fifty-eight slot faults, one hundred and fourteen witnesses
-tableof	cell	2	541	adopted DC-2
-tableof	cell	2	541	`qocq/specs/slot-table.md`
-tableof	cell	2	541	P4
-tableof	cell	2	541	DC-2
-tableof	cell	2	541	eighty-six slot faults, one hundred and seven witnesses
-tableof	cell	3	542	pre-grammar
-tableof	cell	3	542	`itf-ocaml/requirements.md`
-tableof	cell	3	542	P5
-tableof	cell	3	542	none
-tableof	cell	3	542	one entry refusal
-tableof	cell	4	543	pre-grammar
-tableof	cell	4	543	`quint-check-trace/requirements.md`
-tableof	cell	4	543	P6
-tableof	cell	4	543	none
-tableof	cell	4	543	one entry refusal
-tableof	pin	0	759	P1 the grammar
-tableof	pin	0	759	`0.1.0`
-tableof	pin	0	759	`9bbe2c031a44257935f3a42902525e63676dfdcb`
-tableof	pin	1	760	P2 the conformant cell
-tableof	pin	1	760	`0.1.0`
-tableof	pin	1	760	`df234703c08244332fdba956b02eb1c50e45ce0d`
-tableof	pin	2	761	P3 the itf-janet charter
-tableof	pin	2	761	`0.1.0`
-tableof	pin	2	761	`22125d0baf78275958059177ef3c9e6678ed5673`
-tableof	pin	3	762	P4 the qocq slot table
-tableof	pin	3	762	`0.1.0`
-tableof	pin	3	762	`9dada0114f05319f4f0efc10258172428d1aeb1b`
-tableof	pin	4	763	P5 the itf-ocaml charter
-tableof	pin	4	763	`d44db9e`
-tableof	pin	4	763	`01a2d3a2ee98db751e7afabecd355c73e7cd8d96`
-tableof	pin	5	764	P6 the checktrace charter
-tableof	pin	5	764	`0.1.0`
-tableof	pin	5	764	`5be720c110410ea5830af456f25cec319d38c58b`
+tableof	cell	0	538	conformant DC-1
+tableof	cell	0	538	`got-reference-probe-contract-throwaway.md`
+tableof	cell	0	538	P2
+tableof	cell	0	538	DC-1
+tableof	cell	0	538	zero faults, six witnesses
+tableof	cell	1	539	adopted DC-1
+tableof	cell	1	539	`itf-janet/requirements.md`
+tableof	cell	1	539	P3
+tableof	cell	1	539	DC-1
+tableof	cell	1	539	fifty-eight slot faults, one hundred and fourteen witnesses
+tableof	cell	2	540	adopted DC-2
+tableof	cell	2	540	`qocq/specs/slot-table.md`
+tableof	cell	2	540	P4
+tableof	cell	2	540	DC-2
+tableof	cell	2	540	eighty-six slot faults, one hundred and seven witnesses
+tableof	cell	3	541	pre-grammar
+tableof	cell	3	541	`itf-ocaml/requirements.md`
+tableof	cell	3	541	P5
+tableof	cell	3	541	none
+tableof	cell	3	541	one entry refusal
+tableof	cell	4	542	pre-grammar
+tableof	cell	4	542	`quint-check-trace/requirements.md`
+tableof	cell	4	542	P6
+tableof	cell	4	542	none
+tableof	cell	4	542	one entry refusal
+tableof	pin	0	758	P1 the grammar
+tableof	pin	0	758	`0.1.0`
+tableof	pin	0	758	`44e603b77e8dd2458a8f3e45a4f77de2ab2e0385`
+tableof	pin	1	759	P2 the conformant cell
+tableof	pin	1	759	`0.1.0`
+tableof	pin	1	759	`df234703c08244332fdba956b02eb1c50e45ce0d`
+tableof	pin	2	760	P3 the itf-janet charter
+tableof	pin	2	760	`0.1.0`
+tableof	pin	2	760	`22125d0baf78275958059177ef3c9e6678ed5673`
+tableof	pin	3	761	P4 the qocq slot table
+tableof	pin	3	761	`0.1.0`
+tableof	pin	3	761	`9dada0114f05319f4f0efc10258172428d1aeb1b`
+tableof	pin	4	762	P5 the itf-ocaml charter
+tableof	pin	4	762	`d44db9e`
+tableof	pin	4	762	`01a2d3a2ee98db751e7afabecd355c73e7cd8d96`
+tableof	pin	5	763	P6 the checktrace charter
+tableof	pin	5	763	`0.1.0`
+tableof	pin	5	763	`5be720c110410ea5830af456f25cec319d38c58b`
 wordsof	The declaration block	declaration
 wordsof	The declaration block	block
 wordsof	GOT-S01 value cell	value
 wordsof	GOT-S01 value cell	cell
 surface	01a2d3a2ee98db751e7afabecd355c73e7cd8d96
 surface	22125d0baf78275958059177ef3c9e6678ed5673
+surface	44e603b77e8dd2458a8f3e45a4f77de2ab2e0385
 surface	5be720c110410ea5830af456f25cec319d38c58b
-surface	9bbe2c031a44257935f3a42902525e63676dfdcb
 surface	9dada0114f05319f4f0efc10258172428d1aeb1b
 surface	acceptance
 surface	adopted
@@ -781,33 +781,33 @@ heading	2	1	66
 heading	2	2	101
 heading	3	2.1	145
 heading	2	3	174
-heading	2	4	228
-heading	3	4.1	257
-heading	3	4.2	281
-heading	3	4.3	311
-heading	2	5	328
-heading	3	5.1	341
-heading	3	5.2	367
-heading	3	5.3	383
-heading	3	5.4	402
-heading	2	6	413
-heading	3	6.1	422
-heading	3	6.2	435
-heading	3	6.3	455
-heading	2	7	482
-heading	3	7.1	490
-heading	3	7.2	532
-heading	3	7.3	560
-heading	2	8	574
-heading	2	9	594
-heading	3	9.1	600
-heading	3	9.2	615
-heading	3	9.3	638
-heading	3	9.4	656
-heading	2	10	665
-heading	2	11	691
-heading	2	12	730
-heading	2	13	752
+heading	2	4	227
+heading	3	4.1	256
+heading	3	4.2	280
+heading	3	4.3	310
+heading	2	5	327
+heading	3	5.1	340
+heading	3	5.2	366
+heading	3	5.3	382
+heading	3	5.4	401
+heading	2	6	412
+heading	3	6.1	421
+heading	3	6.2	434
+heading	3	6.3	454
+heading	2	7	481
+heading	3	7.1	489
+heading	3	7.2	531
+heading	3	7.3	559
+heading	2	8	573
+heading	2	9	593
+heading	3	9.1	599
+heading	3	9.2	614
+heading	3	9.3	637
+heading	3	9.4	655
+heading	2	10	664
+heading	2	11	690
+heading	2	12	729
+heading	2	13	751
 declrow	document class	DC-1	53
 declrow	slots	the fill table in section 2	54
 declrow	term registry	section 11	55
@@ -843,16 +843,16 @@ register	GOT-S20	cross-reference integrity.	169
 register	GOT-S21	scope and deferral.	170
 register	GOT-S24	lowering and routing.	171
 register	GOT-S25	trace equivalence.	172
-docconfig	23	1	2	14	1	10	109	31	30	12	23	29
+docconfig	23	1	2	14	1	10	109	31	41	12	23	29
 celltable-cell	conformant DC-1	conformant-dc1.md	DC-1	0	6	P2
 celltable-cell	adopted DC-1	itf-janet-requirements.md	DC-1	58	114	P3
 celltable-cell	adopted DC-2	qocq-slot-table.md	DC-2	86	107	P4
 celltable-cell	pre-grammar itf-ocaml	itf-ocaml-requirements.md	none	0	0	P5
 celltable-cell	pre-grammar quint-check-trace	quint-check-trace-requirements.md	none	0	0	P6
-celltable-pin	P1	../grammar.md	9bbe2c031a44257935f3a42902525e63676dfdcb
+celltable-pin	P1	../grammar.md	44e603b77e8dd2458a8f3e45a4f77de2ab2e0385
 celltable-pin	P2	conformant-dc1.md	df234703c08244332fdba956b02eb1c50e45ce0d
 celltable-pin	P3	itf-janet-requirements.md	22125d0baf78275958059177ef3c9e6678ed5673
 celltable-pin	P4	qocq-slot-table.md	9dada0114f05319f4f0efc10258172428d1aeb1b
 celltable-pin	P5	itf-ocaml-requirements.md	01a2d3a2ee98db751e7afabecd355c73e7cd8d96
 celltable-pin	P6	quint-check-trace-requirements.md	5be720c110410ea5830af456f25cec319d38c58b
-celltable-vendor	V1	charter.md	61a8acecfa45247ad766cb69bde2efcdb722cfc9
+celltable-vendor	V1	charter.md	d61adf44e47dda3a1525daefed0752801bf1a89d

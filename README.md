@@ -29,7 +29,7 @@ DC-3 is a change request.
 
 ## The Trace Charter grammar
 
-The grammar at `grammar.md` in this repository carries the rule set. Section 4 is the slot registry. Section 5 is the mandatory slot set for each document class. Section 8 is the enforcement mapping.
+The grammar at `grammar.md` in this repository carries the rule set. Section 6 is the slot registry. Section 4 is the mandatory slot set for each document class. Section 9 is the enforcement mapping.
 
 A slot names one mandatory decision. The author records the decision in one row of the fill table. The four columns are slot, value, evidence and status. The value lists one entry per axis of the slot's closed set. The evidence cell names the decision's origin and answers the prompts for rationale, priority, owner and risk. The status is FILLED, OPEN or N/A.
 
@@ -37,9 +37,18 @@ The grammar also fixes how rows must agree. SC1 applies the cross-slot rules. C5
 
 A charter is conformant when every mandatory slot of its class carries a well-formed row. The rows must agree. A well-formed row holds a closed-set value for each settled axis and an origin token in the evidence cell.
 
+## Documentation
+
+The repository carries four documentation surfaces.
+
+- `grammar.md` states the grammar: the mandatory decision slots, the row form, the consistency rules and the style layer.
+- `docs/grammar-commentary.md` explains the grammar. It carries the measured baseline, the authoring history and the class mapping.
+- `docs/specs/` carries the specification set for the checker. The three Quint modules state the completeness, refusal and lock models.
+- `fixtures/oracle/` carries the captured baselines. The test suite replays them against the checker.
+
 ## Authoring a charter
 
-The grammar's section 6 states the authoring procedure in full.
+The grammar's section 5.2 states the authoring procedure in full.
 
 1. Choose the document class: DC-1 a requirements charter, DC-2 a specification document, DC-3 a change request.
 2. Copy the fill-table form for that class from the grammar.

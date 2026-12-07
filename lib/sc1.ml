@@ -66,23 +66,43 @@ let slot_with_axis registry axis_name =
 
 let row_by_slot rows slot = List.find_opt (fun r -> r.Parse.fr_slot = slot) rows
 
-let tokens_of_axis row axis_name =
+let tokens_of_axis registry row axis_name =
+  let axes =
+    match List.assoc_opt row.Parse.fr_slot registry.Config.axes with
+    | Some a -> a
+    | None -> []
+  in
+  let names = List.map (fun a -> a.Config.ax_name) axes in
   let out = ref [] in
+  let pos = ref 0 in
   List.iter
     (fun entry ->
-      match Config.find_sub ": " entry with
-      | None -> ()
-      | Some colon ->
+      let axis = ref None in
+      let value = ref entry in
+      (match Config.find_sub ": " entry with
+      | Some colon -> (
           let nam =
             Config.ascii_lower (Config.trim (Config.slice entry 0 colon))
           in
-          if nam = axis_name then
-            List.iter
-              (fun tok ->
-                let t = Config.trim tok in
-                if t <> "" then out := t :: !out)
-              (Config.split_on ", "
-                 (Config.slice entry (colon + 2) (String.length entry))))
+          value := Config.slice entry (colon + 2) (String.length entry);
+          match List.find_opt (fun a -> a.Config.ax_name = nam) axes with
+          | Some a -> (
+              axis := Some a;
+              match Config.slot_order_index names nam with
+              | Some idx -> pos := idx + 1
+              | None -> ())
+          | None -> ())
+      | None ->
+          if !pos < List.length axes then axis := Some (List.nth axes !pos);
+          incr pos);
+      match !axis with
+      | Some a when a.Config.ax_name = axis_name ->
+          List.iter
+            (fun tok ->
+              let t = Config.trim tok in
+              if t <> "" then out := t :: !out)
+            (Config.split_on ", " !value)
+      | _ -> ())
     (Parse.entries_of row.Parse.fr_value);
   List.rev !out
 
@@ -360,7 +380,7 @@ let rule_s05 source rows registry =
   | Some s05, Some s01 -> (
       match (row_by_slot rows s05, row_by_slot rows s01) with
       | Some row, Some formal ->
-          let forms = tokens_of_axis formal "node disposition" in
+          let forms = tokens_of_axis registry formal "node disposition" in
           List.iter
             (fun tok ->
               if not (in_set tok forms) then
@@ -368,7 +388,7 @@ let rule_s05 source rows registry =
                   finding source s05 "s05-disposition" row.Parse.fr_line
                     ("an S05 disposition outside the S01 forms: " ^ tok)
                   :: !out)
-            (tokens_of_axis row "disposition")
+            (tokens_of_axis registry row "disposition")
       | _ -> ())
   | _ -> ());
   List.rev !out
@@ -561,7 +581,7 @@ let rule_routing source text rows registry =
                   finding source s24 "routing-agreement" row.Parse.fr_line
                     ("an S24 fill that contradicts the routing table: " ^ tok)
                   :: !out)
-            (tokens_of_axis row "backend per clause");
+            (tokens_of_axis registry row "backend per clause");
           List.iter
             (fun tok ->
               if not (in_set tok !coverages) then
@@ -569,7 +589,7 @@ let rule_routing source text rows registry =
                   finding source s24 "routing-agreement" row.Parse.fr_line
                     ("an S24 fill that contradicts the routing table: " ^ tok)
                   :: !out)
-            (tokens_of_axis row "coverage class");
+            (tokens_of_axis registry row "coverage class");
           let claimed =
             let rec scan from =
               match Config.find_sub ~from "section " row.Parse.fr_value with

@@ -5,7 +5,7 @@ Status: Phase 1 charter, written 2026-12-03 for the Trace Charter lane
 `grammar.md` at `0.1.0` (pin P1). That
 revision carries twenty-seven core slots and the two change-request
 slots. The document class is DC-1, the requirements
-charter class (grammar section 5).
+charter class (grammar section 4).
 
 The charter is authored under the grammar that governs it. It carries a
 27-row fill table, a 25-row routing table, a decision register and a
@@ -46,7 +46,7 @@ Companion records in this lane:
 ## The declaration block
 
 The checker reads these declarations from a charter. This block is the
-conformance config for this document (grammar section 8).
+conformance config for this document (grammar section 9).
 
 | declaration | value |
 | --- | --- |
@@ -70,7 +70,7 @@ machine-checkable properties. Those properties are the fill table's
 shape, the class sets and the routing table's rows. The remaining
 properties are the citation resolution, the register's
 self-description and the lock record's review coverage. Grammar
-section 8 fixes the four stages: the fill-table parse, the cross-slot
+section 9 fixes the four stages: the fill-table parse, the cross-slot
 rules, the text classes and the report.
 
 The checker reports named findings. It never reports silence as a
@@ -78,8 +78,8 @@ result. A run that finds nothing prints a clean line with its counts.
 A run that cannot finish says so and exits with the run-level code.
 
 The checker verifies that a decision exists and that its form is
-complete. It never decides whether the decision is right. Grammar
-section 11 item 1 records that seam, and the attestation slots stay
+complete. It never decides whether the decision is right. Grammar Annex B
+item 1 records that seam, and the attestation slots stay
 review work.
 
 Every class claim covers every charter of the declared class at the
@@ -88,7 +88,7 @@ GOT-S19. It binds the report's claims to the pinned input.
 
 The checker is scoped to the decision-slot layer. It checks the form,
 the eight classes and the review lock. It checks no reasoning about
-the contract's truth (grammar section 8).
+the contract's truth (grammar section 9).
 
 The subject is a document, not a program. The checker carries no
 action bodies and no typecheck of a program. The five action-body
@@ -100,7 +100,7 @@ GOT-S05.
 
 ## 2. The fill table
 
-The table has one row per mandatory DC-1 slot (grammar section 5). It
+The table has one row per mandatory DC-1 slot (grammar section 4). It
 carries twenty-two FILLED rows, five N/A rows and no OPEN row. The
 five N/A rows are the action-body family, and each names its absent
 subject.
@@ -111,33 +111,33 @@ prompts. Every N/A reason names the structural absence.
 
 | slot | value | evidence | status |
 | --- | --- | --- | --- |
-| GOT-S01 | domain: accept-iff total; node disposition: accept, entry-refuse, construct-refuse; skip: forbidden. The three inputs close the domain: the charter file, the lock record and the pinned grammar | agent; section 6; grammar section 4.1; rationale: the input contract names every accepted and refused shape; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S02a | N/A: the subject is a document checker and carries no generated action-body family | agent; section 6; grammar section 4.1; rationale: the action-body family governs generated programs, which the checker does not emit; priority: none; owner: agent; risk: none | N/A |
-| GOT-S02b | N/A: no action body exists to carry a coverage decision | agent; section 6; grammar section 4.1; rationale: coverage governs a body the subject does not have; priority: none; owner: agent; risk: none | N/A |
-| GOT-S02c | N/A: no action body exists to carry a body-form decision | agent; section 6; grammar section 4.1; rationale: body form governs a body the subject does not have; priority: none; owner: agent; risk: none | N/A |
-| GOT-S02d | N/A: no action body exists to carry a read or uniqueness boundary | agent; section 6; grammar section 4.1; rationale: the read boundary governs a body the subject does not have; priority: none; owner: agent; risk: none | N/A |
-| GOT-S02e | N/A: the subject runs no classifier over an action body and no typecheck | agent; section 6; grammar section 4.1; rationale: the typecheck boundary governs a program the subject does not emit; priority: none; owner: agent; risk: none | N/A |
-| GOT-S03 | kind: entry, construct, gate, run-level; detail cell: named; unreachable code: none. Each entry and construct refusal names its requirement and its fixture, and the gate and run-level kinds carry no fixture | agent; section 6.2; grammar section 4.1; rationale: the four kinds cover the input boundary and every in-document refusal; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S04 | order: total; selector: one deterministic rule; rank statement: once. Findings sort by the slot order, then the class order, then the line anchor, and the refusal kinds rank in the stage order stated in section 6.3 | agent; section 6.3; grammar section 4.1; rationale: one tuple comparison fixes the report order for every input; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S05 | disposition: construct-refuse; overstatement argument: required sentence. An omission no class names is refused as a construct, and a class-named omission reports as that class's finding. The checker never accepts an omission silently | agent; section 6.2; section 1; grammar section 4.1; rationale: an omission is a named finding or a refusal, and the report states its own limit; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S06 | order: ordered attempts; each step: syntactic fact; terminal fallback: refusal. The report tries a fault line, then a witness line, then the unparsed-row refusal | agent; section 6.3; grammar section 4.2; rationale: every line form follows from the parsed cells; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S07 | claim: pair; artefact pair: both named. The observed artefact is the charter under test, and the reference artefact is the corpus cell's pinned report | agent; section 7.2; grammar section 4.2; rationale: the comparison names both sides for every cell; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S08 | location: inline; naming: explicit token. A duty the machine cannot decide prints an inline witness line with the token attest | agent; section 4.3; grammar section 4.2; rationale: the report names the duty at its slot and never passes it silently; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S09 | condition: one lemma closes; fallback: obligation. One disagreeing mutant cell refutes the class's claim, and the refuted claim becomes a spec obligation | agent; section 7.3; section 9.2; grammar section 4.2; rationale: a single counterexample closes the refutation and the remedy is a proof obligation; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S10 | covers: both; regeneration: byte-exact. The inputs are the charter, the lock record and the grammar, and the outputs are the report and the lock record. The artefact set also includes the conformance config and the three Quint modules. | agent; section 6.3; section 5; grammar section 4.2; rationale: both sides are named artefacts and the report regenerates byte-exactly; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S11 | binding: one artefact per count; home: table. Each count in section 12 binds to one artefact. A prose statement of a count is a summary of that artefact, and the section 12 row governs when the two disagree. | agent; section 12; grammar section 4.3; rationale: one artefact per count removes the stale-copy class; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S12 | pin: byte hash; missing pin: refusal; regeneration: full. The corpus cells pin by blob hash, and a missing pin is a gate refusal | agent; section 5.1; section 7.2; section 13; grammar section 4.3; rationale: a byte hash over the pinned blob is the strongest available pin; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S13 | pins: tool, producer; location: header, prose. The grammar revision sits in the header, the corpus pins sit in section 13, and the checker version lands with slice S1 | agent; the status block; section 13; grammar section 4.3; rationale: the tool and the grammar are the two components that decide the report; priority: none; owner: agent; risk: the checker version is unpinned until S1 lands | FILLED |
-| GOT-S14 | oracle: external; unit: values; independence: separate implementation. The oracle is the pinned grammar and the corpus blobs, and the checker derives its closed sets from the grammar text | agent; section 4.1; section 7.2; grammar section 4.3; rationale: the closed sets are read from the grammar, not copied into the code; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S15 | subject: fixture, test cell; disposition: reachable. Every fault kind and every check class has a mutant cell or a test cell | agent; section 7.3; grammar section 4.3; rationale: a kind with no cell is an unreachable claim; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S16 | definition: glossary; synonyms: flagged. Section 11 defines each term once, and the standard vocabulary supplies the canonical forms | agent; section 11; grammar section 4.4; rationale: the glossary removes the near-synonym class at the source; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S17 | rulings: data; sweep: mechanical. The grammar's registry and class table are read as data, and a declared supersession list drives the C2 sweep | agent; section 4.3; grammar section 4.4; rationale: the rulings are data the checker reads, not knowledge it copies; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S18 | form: two readings plus ruling target; status: settled; provenance: agent. No fill row is open, because each in-charter choice carries a doctrine verdict in section 10 | agent; section 10; grammar section 4.4; rationale: every in-charter choice carries a verdict under the doctrine; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S19 | domain: universal; domain sentence: present. Every class claim covers every charter of the declared class at the pinned grammar revision | agent; section 4.1; grammar section 4.4; rationale: the domain sentence bounds every claim in one place; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S20 | refs: section, id, artefact; anchor uniqueness: unique; staleness: tree-pinned. Every slot id resolves against the pinned grammar, and every section reference resolves in this file | agent; section 13; grammar section 4.4; rationale: the tree-pinned grammar makes a stale citation a named fault; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S21 | scope: in scope, non-goal, deferred with owner; routing: named owner. The three deferred clauses route to the owner through board #118 | agent; section 8; section 3; grammar section 4.4; rationale: every deferral names its owner and its reason; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S24 | backend per clause: Quint predicate, conformance config, pin and drift gate, none; coverage class: checked-with-a-planned-instrument, deferred-with-evidence; lowering artefact: present beside the prose. The routing section is section 3 | agent; section 3; grammar section 4.7; rationale: the backends follow the grammar's routing boundary; priority: none; owner: agent; risk: none | FILLED |
-| GOT-S25 | comparison: state-equivalence per step; observable surface: ITF shapes named. The lock record's revisions are the traces, and the named shapes are records, lists and strings | agent; section 5.4; section 9.2; grammar section 4.7; rationale: the revision record is a state log, so the trace lane compares states per step; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S01 | domain: accept-iff total; node disposition: accept, entry-refuse, construct-refuse; skip: forbidden. The three inputs close the domain: the charter file, the lock record and the pinned grammar | agent; section 6; grammar section 6.1; rationale: the input contract names every accepted and refused shape; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S02a | N/A: the subject is a document checker and carries no generated action-body family | agent; section 6; grammar section 6.1; rationale: the action-body family governs generated programs, which the checker does not emit; priority: none; owner: agent; risk: none | N/A |
+| GOT-S02b | N/A: no action body exists to carry a coverage decision | agent; section 6; grammar section 6.1; rationale: coverage governs a body the subject does not have; priority: none; owner: agent; risk: none | N/A |
+| GOT-S02c | N/A: no action body exists to carry a body-form decision | agent; section 6; grammar section 6.1; rationale: body form governs a body the subject does not have; priority: none; owner: agent; risk: none | N/A |
+| GOT-S02d | N/A: no action body exists to carry a read or uniqueness boundary | agent; section 6; grammar section 6.1; rationale: the read boundary governs a body the subject does not have; priority: none; owner: agent; risk: none | N/A |
+| GOT-S02e | N/A: the subject runs no classifier over an action body and no typecheck | agent; section 6; grammar section 6.1; rationale: the typecheck boundary governs a program the subject does not emit; priority: none; owner: agent; risk: none | N/A |
+| GOT-S03 | kind: entry, construct, gate, run-level; detail cell: named; unreachable code: none. Each entry and construct refusal names its requirement and its fixture, and the gate and run-level kinds carry no fixture | agent; section 6.2; grammar section 6.1; rationale: the four kinds cover the input boundary and every in-document refusal; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S04 | order: total; selector: one deterministic rule; rank statement: once. Findings sort by the slot order, then the class order, then the line anchor, and the refusal kinds rank in the stage order stated in section 6.3 | agent; section 6.3; grammar section 6.1; rationale: one tuple comparison fixes the report order for every input; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S05 | disposition: construct-refuse; overstatement argument: required sentence. An omission no class names is refused as a construct, and a class-named omission reports as that class's finding. The checker never accepts an omission silently | agent; section 6.2; section 1; grammar section 6.1; rationale: an omission is a named finding or a refusal, and the report states its own limit; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S06 | order: ordered attempts; each step: syntactic fact; terminal fallback: refusal. The report tries a fault line, then a witness line, then the unparsed-row refusal | agent; section 6.3; grammar section 6.2; rationale: every line form follows from the parsed cells; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S07 | claim: pair; artefact pair: both named. The observed artefact is the charter under test, and the reference artefact is the corpus cell's pinned report | agent; section 7.2; grammar section 6.2; rationale: the comparison names both sides for every cell; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S08 | location: inline; naming: explicit token. A duty the machine cannot decide prints an inline witness line with the token attest | agent; section 4.3; grammar section 6.2; rationale: the report names the duty at its slot and never passes it silently; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S09 | condition: one lemma closes; fallback: obligation. One disagreeing mutant cell refutes the class's claim, and the refuted claim becomes a spec obligation | agent; section 7.3; section 9.2; grammar section 6.2; rationale: a single counterexample closes the refutation and the remedy is a proof obligation; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S10 | covers: both; regeneration: byte-exact. The inputs are the charter, the lock record and the grammar, and the outputs are the report and the lock record. The artefact set also includes the conformance config and the three Quint modules. | agent; section 6.3; section 5; grammar section 6.2; rationale: both sides are named artefacts and the report regenerates byte-exactly; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S11 | binding: one artefact per count; home: table. Each count in section 12 binds to one artefact. A prose statement of a count is a summary of that artefact, and the section 12 row governs when the two disagree. | agent; section 12; grammar section 6.3; rationale: one artefact per count removes the stale-copy class; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S12 | pin: byte hash; missing pin: refusal; regeneration: full. The corpus cells pin by blob hash, and a missing pin is a gate refusal | agent; section 5.1; section 7.2; section 13; grammar section 6.3; rationale: a byte hash over the pinned blob is the strongest available pin; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S13 | pins: tool, producer; location: header, prose. The grammar revision sits in the header, the corpus pins sit in section 13, and the checker version lands with slice S1 | agent; the status block; section 13; grammar section 6.3; rationale: the tool and the grammar are the two components that decide the report; priority: none; owner: agent; risk: the checker version is unpinned until S1 lands | FILLED |
+| GOT-S14 | oracle: external; unit: values; independence: separate implementation. The oracle is the pinned grammar and the corpus blobs, and the checker derives its closed sets from the grammar text | agent; section 4.1; section 7.2; grammar section 6.3; rationale: the closed sets are read from the grammar, not copied into the code; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S15 | subject: fixture, test cell; disposition: reachable. Every fault kind and every check class has a mutant cell or a test cell | agent; section 7.3; grammar section 6.3; rationale: a kind with no cell is an unreachable claim; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S16 | definition: glossary; synonyms: flagged. Section 11 defines each term once, and the standard vocabulary supplies the canonical forms | agent; section 11; grammar section 6.4; rationale: the glossary removes the near-synonym class at the source; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S17 | rulings: data; sweep: mechanical. The grammar's registry and class table are read as data, and a declared supersession list drives the C2 sweep | agent; section 4.3; grammar section 6.4; rationale: the rulings are data the checker reads, not knowledge it copies; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S18 | form: two readings plus ruling target; status: settled; provenance: agent. No fill row is open, because each in-charter choice carries a doctrine verdict in section 10 | agent; section 10; grammar section 6.4; rationale: every in-charter choice carries a verdict under the doctrine; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S19 | domain: universal; domain sentence: present. Every class claim covers every charter of the declared class at the pinned grammar revision | agent; section 4.1; grammar section 6.4; rationale: the domain sentence bounds every claim in one place; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S20 | refs: section, id, artefact; anchor uniqueness: unique; staleness: tree-pinned. Every slot id resolves against the pinned grammar, and every section reference resolves in this file | agent; section 13; grammar section 6.4; rationale: the tree-pinned grammar makes a stale citation a named fault; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S21 | scope: in scope, non-goal, deferred with owner; routing: named owner. The three deferred clauses route to the owner through board #118 | agent; section 8; section 3; grammar section 6.4; rationale: every deferral names its owner and its reason; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S24 | backend per clause: Quint predicate, conformance config, pin and drift gate, none; coverage class: checked-with-a-planned-instrument, deferred-with-evidence; lowering artefact: present beside the prose. The routing section is section 3 | agent; section 3; grammar section 6.6; rationale: the backends follow the grammar's routing boundary; priority: none; owner: agent; risk: none | FILLED |
+| GOT-S25 | comparison: state-equivalence per step; observable surface: ITF shapes named. The lock record's revisions are the traces, and the named shapes are records, lists and strings | agent; section 5.4; section 9.2; grammar section 6.6; rationale: the revision record is a state log, so the trace lane compares states per step; priority: none; owner: agent; risk: none | FILLED |
 
 No row is OPEN, so the table carries no readings line and no routing
 line. Section 10 records the decisions that would otherwise stay open.
@@ -145,7 +145,7 @@ line. Section 10 records the decisions that would otherwise stay open.
 ### 2.1 The slot register
 
 The register defines each slot id this file cites. The definitions are
-the grammar's registry names (grammar section 4).
+the grammar's registry names (grammar section 6).
 
 - GOT-S01: acceptance totality.
 - GOT-S02: the action-body family, five member slots, S02a to S02e.
@@ -173,12 +173,12 @@ the grammar's registry names (grammar section 4).
 
 ## 3. The routing table
 
-The table has one row per clause (grammar section 4.7). A row names the
+The table has one row per clause (grammar section 6.6). A row names the
 slot, the backend, the coverage class and the lowered machine form. For
 a class-level clause the row names the slot whose decision the class's
 implementation serves. The backends follow the grammar's boundary: state-machine clauses route to
 Quint, and shape and classification clauses route to the conformance
-config (grammar section 15).
+config (grammar section 8).
 
 | clause | slot | backend | coverage class | the lowered machine form |
 | --- | --- | --- | --- | --- |
@@ -212,8 +212,7 @@ The counts are zero checked-now, twenty-two checked-with-a-planned-instrument
 and three deferred-with-evidence. The coverage count is a count, and it
 binds to this table in section 12.
 
-Each deferred row carries a recorded transformation attempt (grammar
-section 6 duty 5). The attempts are the standard vocabulary, the farm's
+Each deferred row carries a recorded transformation attempt (grammar section 5.2 duty 5). The attempts are the standard vocabulary, the farm's
 rule inventories and the external pattern libraries (Dwyer and EARS).
 No rule decides whether a reviewer's argument is right. No rule decides
 where one clause ends and the next begins. No rule decides whether a
@@ -228,7 +227,7 @@ judgement dressed as a machine check is the failure (grammar section
 ## 4. The eight classes
 
 The checker supplies the eight classes of the grammar's enforcement
-mapping (grammar section 8). Two are slot classes and six are text
+mapping (grammar section 9). Two are slot classes and six are text
 classes. The class table's fourth column is the finding kind each class
 emits. The kind set is closed: nine fault kinds, one witness kind and
 four refusal kinds.
@@ -245,7 +244,7 @@ four refusal kinds.
 | C6 | every criterion names an artefact this project controls and a checkable predicate | a criterion with no artefact, a criterion with no backend and pass condition, and a criterion bound to an artefact the project does not control | criterion |
 
 The witness kind is attest. It never gates. It names an attestation
-duty at its slot (grammar section 8).
+duty at its slot (grammar section 9).
 
 The four refusal kinds are the input boundary, not the document's
 faults. An entry refusal is an input the checker cannot accept. A
@@ -261,18 +260,18 @@ routed item GOF-008). The inventory is closed by the grammar's routed bindings. 
 rule whose binding routes to this inventory (GOF-008) appears below. A
 rule whose check the grammar assigns to another class stays there.
 
-1. One rank per refusal kind (grammar section 8, the SC1 row).
-2. One artefact per count (grammar section 8, the SC1 row, and
+1. One rank per refusal kind (grammar section 9, the SC1 row).
+2. One artefact per count (grammar section 9, the SC1 row, and
    GOT-S11).
 3. The GOT-S05 dispositions reuse the GOT-S01 node-disposition forms
-   (grammar section 4.1).
+   (grammar section 6.1).
 4. The GOT-S24 fill and the routing table agree: every clause has one
    row, every row names the four attributes, and the fill records the
-   table's aggregate (grammar section 4.7 and section 15).
+   table's aggregate (grammar section 6.6 and section 8).
 5. An affected slot's readings line states the readings its carrier's
-   line names (grammar section 4.6).
+   line names (grammar section 7).
 6. Where two components implement one contract, both derive from a
-   single generated table (grammar section 8, the dual-implementation
+   single generated table (grammar section 9, the dual-implementation
    rule).
 
 The sixth rule is a design rule. The checker reports it where a charter
@@ -298,7 +297,7 @@ section numbered above the declared top sits outside the set. Subsection
 numbers are not part of the set.
 
 Three duties stay review work. The evidence cell's four prompts are a
-review duty (grammar section 4.6 and section 8). The OPEN row's reading
+review duty (grammar section 7 and section 9). The OPEN row's reading
 content is a review duty. The attestation slots' arguments are review
 duties. The checker emits one witness line per FILLED attestation slot
 and one per missing prompt answer, and it never scores either as a
@@ -311,12 +310,12 @@ closed, and the four prompts are checked by the review record.
 ### 4.3 The attestation slots
 
 The attestation slots are GOT-S01, GOT-S02d, GOT-S05, GOT-S07,
-GOT-S14, GOT-S19 and GOT-S21 (grammar section 8). Six bear on this
+GOT-S14, GOT-S19 and GOT-S21 (grammar section 9). Six bear on this
 document, and one does not. GOT-S02d is an N/A row, so it carries no
 duty here.
 
 The review record for this charter carries one claim table per
-attestation claim. The table has the five columns of grammar section 8:
+attestation claim. The table has the five columns of grammar section 9:
 Method, Possible, Claim, Drawback and Probe. The review record also
 answers the evidence cell's four prompts.
 
@@ -424,13 +423,13 @@ class run's CI form.
 The checker reads the declaration block at the charter's head. The
 block names the class, the slots, the terms, the artefacts, the count
 bindings, the consistency pairs, the top section and the pins (grammar
-section 8).
+section 9).
 
 The block is the conformance config (the routed item GOF-009). The
 charter declares its own surfaces and no second copy exists. The
 checker derives the class's mandatory slot set and every closed axis
 set from the pinned grammar. The derivation is the enumeration-binding
-rule (grammar section 4.1, harvest row 1).
+rule (grammar section 6.1, harvest row 1).
 
 ### 6.2 The refusals
 
@@ -442,8 +441,8 @@ gate and run-level kinds carry no fixture.
 | --- | --- | --- | --- |
 | entry | no fill table, no declared class, an unknown class, an unreadable input | 2 | the entry-refusal mutants |
 | construct | an omission no class names, such as an omitted section, or a row or line that does not parse | 1 | the construct-refusal mutants |
-| gate | a missing grammar pin, a missing top-section declaration, a missing corpus pin, an unresolvable record schema, or an absent or stale record under the frozen verb | 2 | none, per grammar section 4.1 |
-| run-level | the run did not complete | 3 | none, per grammar section 4.1 |
+| gate | a missing grammar pin, a missing top-section declaration, a missing corpus pin, an unresolvable record schema, or an absent or stale record under the frozen verb | 2 | none, per grammar section 6.1 |
+| run-level | the run did not complete | 3 | none, per grammar section 6.1 |
 
 An omitted section is a construct refusal (GOT-S05). The mandatory
 prose-section set is the declared set in section 4.2, and a missing
@@ -583,7 +582,7 @@ defect in the grammar is an escalation to the owner, never a local
 reading.
 
 The checker never amends the grammar. A new slot or a new class is
-owner work under grammar section 17.
+owner work under grammar section 12.
 
 The checker does not repair the pre-grammar charters. Their missing
 tables are named entry refusals, not a repair queue.
@@ -671,19 +670,19 @@ criterion that separated them.
 | id | decision | the readings | the separating criterion | citation |
 | --- | --- | --- | --- | --- |
 | D1 | The checker reports findings and never edits | findings alone, or findings plus repair | fail-closed: repair would hide a fault in a mutation | the CR brief, item 6; section 8 |
-| D2 | The kind set is one kind per class plus the refusals and the witness | one kind per class, or one generic finding kind | determinism: the kind is a pure function of the class | grammar section 8; section 4 |
-| D3 | The SC1 inventory is the six landed cross-slot rules | the composed inventory, or an open set | fail-closed: an open set leaves a rule unchecked | grammar section 8; section 4.1 |
-| D4 | The conformance config is the charter's own declaration block | a separate config file, or the charter's declarations | determinism: one copy cannot drift from the document | grammar section 8; section 6.1 |
-| D5 | The lock tracks every fill row, N/A included | every row, or the FILLED rows | truth: an N/A reason change is a decision change | grammar section 5; section 5.1 |
+| D2 | The kind set is one kind per class plus the refusals and the witness | one kind per class, or one generic finding kind | determinism: the kind is a pure function of the class | grammar section 9; section 4 |
+| D3 | The SC1 inventory is the six landed cross-slot rules | the composed inventory, or an open set | fail-closed: an open set leaves a rule unchecked | grammar section 9; section 4.1 |
+| D4 | The conformance config is the charter's own declaration block | a separate config file, or the charter's declarations | determinism: one copy cannot drift from the document | grammar section 9; section 6.1 |
+| D5 | The lock tracks every fill row, N/A included | every row, or the FILLED rows | truth: an N/A reason change is a decision change | grammar section 4; section 5.1 |
 | D6 | The check refuses any fill whose status is recorded | refuse recorded fills, or pass them | fail-closed: a recorded fill is unreviewed | section 5.3 |
-| D7 | The lock carries the trace lane | a trace lane, or none | truth: the record is a state log, so a comparison exists | grammar section 4.7; section 5.4 |
-| D8 | The routing split follows the grammar's boundary | the grammar's boundary, or a per-clause choice | determinism: the boundary is a stated rule, not a preference | grammar section 15; section 3 |
-| D9 | The four-prompt gap is a witness, not an SC0 fault | a fault, or a witness | truth: SC0's fault list is closed and the prompts are a review duty | grammar section 4.6; section 4.2 |
+| D7 | The lock carries the trace lane | a trace lane, or none | truth: the record is a state log, so a comparison exists | grammar section 6.6; section 5.4 |
+| D8 | The routing split follows the grammar's boundary | the grammar's boundary, or a per-clause choice | determinism: the boundary is a stated rule, not a preference | grammar section 8; section 3 |
+| D9 | The four-prompt gap is a witness, not an SC0 fault | a fault, or a witness | truth: SC0's fault list is closed and the prompts are a review duty | grammar section 7; section 4.2 |
 | D10 | The exit codes separate findings from refusals | four codes, or two | fail-closed: a broken run must not read as a faulty charter | section 6.2 |
-| D11 | The action-body family takes N/A rows | N/A rows, or filled rows | truth: the subject carries no action body | grammar section 5; section 2 |
+| D11 | The action-body family takes N/A rows | N/A rows, or filled rows | truth: the subject carries no action body | grammar section 4; section 2 |
 | D12 | The corpus cells pin baselines, not a clean claim | baselines, or an expected-clean cell | truth: the adopted cells carry measured deviations | section 7.2 |
-| D13 | The report is byte-regenerable | byte-exact, or semantic | determinism: a sorted report is a pure function of the input | grammar section 4.2; section 6.3 |
-| D14 | The review-lock check adds one fault kind outside the eight classes | a ninth fault kind, or the check reports an existing kind | determinism: the kind is a pure function of the check | grammar section 8; section 4; section 5 |
+| D13 | The report is byte-regenerable | byte-exact, or semantic | determinism: a sorted report is a pure function of the input | grammar section 6.2; section 6.3 |
+| D14 | The review-lock check adds one fault kind outside the eight classes | a ninth fault kind, or the check reports an existing kind | determinism: the kind is a pure function of the check | grammar section 9; section 4; section 5 |
 
 No verdict is a tie. No decision was escalated, and no settled grammar
 ruling was re-decided.
@@ -691,7 +690,7 @@ ruling was re-decided.
 ## 11. The glossary
 
 The glossary defines each term once (GOT-S16). The canonical forms
-follow the standard vocabulary (grammar section 13).
+follow the standard vocabulary (grammar section 3.2).
 
 - charter: a document written under the grammar, with a fill table and
   a declared class.
@@ -713,7 +712,7 @@ follow the standard vocabulary (grammar section 13).
   carries.
 - supersession list: the charter's ruled term replacements; the list
   names frozen mode, superseded by the frozen verb.
-- document class: one of DC-1, DC-2 and DC-3 (grammar section 5).
+- document class: one of DC-1, DC-2 and DC-3 (grammar section 4).
 - conformance config: the charter's declaration block, which the
   checker reads.
 - clause: one decided element of a contract (grammar section 3).
@@ -756,15 +755,15 @@ The pins are byte hashes of the git blobs at the stated revision
 
 | pin | revision | blob |
 | --- | --- | --- |
-| P1 the grammar | `0.1.0` | `9bbe2c031a44257935f3a42902525e63676dfdcb` |
+| P1 the grammar | `0.1.0` | `44e603b77e8dd2458a8f3e45a4f77de2ab2e0385` |
 | P2 the conformant cell | `0.1.0` | `df234703c08244332fdba956b02eb1c50e45ce0d` |
 | P3 the itf-janet charter | `0.1.0` | `22125d0baf78275958059177ef3c9e6678ed5673` |
 | P4 the qocq slot table | `0.1.0` | `9dada0114f05319f4f0efc10258172428d1aeb1b` |
 | P5 the itf-ocaml charter | `d44db9e` | `01a2d3a2ee98db751e7afabecd355c73e7cd8d96` |
 | P6 the checktrace charter | `0.1.0` | `5be720c110410ea5830af456f25cec319d38c58b` |
 
-The grammar sections cited by this charter are sections 3, 4, 4.1 to
-4.4, 4.6, 4.7, 5, 6, 8, 11, 13, 15 and 17. Every GOT-S id in this file
+The grammar sections cited by this charter are sections 3, 3.2, 4, 5.2,
+6, 6.1 to 6.4, 6.6, 7, 8, 9, 12 and Annex B. Every GOT-S id in this file
 resolves against the registry at the pinned revision.
 
 The sources are the CR brief, the reference outcome, the harvest, the

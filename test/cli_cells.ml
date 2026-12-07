@@ -265,7 +265,7 @@ let boundary_cells () =
 let gate_cells () =
   let badpin =
     temp_charter "badpin-charter.md"
-      (Config.replace_all "9bbe2c031a44257935f3a42902525e63676dfdcb"
+      (Config.replace_all "44e603b77e8dd2458a8f3e45a4f77de2ab2e0385"
          "0000000000000000000000000000000000000000" (charter_text ()))
   in
   List.iter

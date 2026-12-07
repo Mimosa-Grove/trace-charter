@@ -461,7 +461,7 @@ let all_ids prefix text =
   List.rev !out
 
 let class_table grammar =
-  table_rows (text_between grammar "## 5. Document classes" "## 6. ") "DC-"
+  table_rows (text_between grammar "## 4. The document classes" "## 5. ") "DC-"
 
 let mandatory_sets grammar slots =
   let prefix = match slots with s :: _ -> slot_prefix s | [] -> "" in
@@ -519,7 +519,7 @@ let registry grammar =
             class_ids := !class_ids @ [ head ]
       | [] -> ())
     (table_rows
-       (text_between grammar "## 8. The enforcement mapping" "## 9. ")
+       (text_between grammar "## 9. The enforcement mapping" "## 10. ")
        "");
   {
     slots;
@@ -893,7 +893,7 @@ let word_after s pos =
   String.sub s pos (!i - pos)
 
 let admitted_variants grammar =
-  let flat = collapse_spaces (replace_all "\n" " " (section_text grammar 13)) in
+  let flat = collapse_spaces (replace_all "\n" " " (section_text grammar 3)) in
   let out = ref [] in
   (match find_sub " is the canonical noun. The verb " flat with
   | Some at ->

@@ -5,4 +5,4 @@
    README pointer: the modules section.
    Why: the suite asserts the package identity at load. *)
 
-let value = "0.1.0"
+let value = "0.2.0"

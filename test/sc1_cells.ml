@@ -135,6 +135,32 @@ let anchor_cell () =
         "a consistency finding carries an anchor" true (f.Report.line > 0))
     r.Sc1.s1_findings
 
+(* TBY-001 regression: grammar section 7.1 permits a positional value
+   cell. The cross-slot S05 rule must read such a cell by registry axis
+   order, not by literal label only. *)
+let positional_value_cell () =
+  let reg = registry () in
+  let base = doc_text "vendor/charter.md" in
+  let labelled =
+    "domain: accept-iff total; node disposition: accept, entry-refuse, \
+     construct-refuse; skip: forbidden."
+  in
+  let positional =
+    "accept-iff total; accept, entry-refuse, construct-refuse; forbidden."
+  in
+  let partial =
+    "accept-iff total; node disposition: accept, entry-refuse, \
+     construct-refuse; forbidden."
+  in
+  let faults replacement =
+    let text = Config.replace_all labelled replacement base in
+    let r = Sc1.sc1 "cell.md" text reg "DC-1" in
+    r.Sc1.s1_fault_count
+  in
+  Alcotest.(check int) "labelled control reports no fault" 0 (faults labelled);
+  Alcotest.(check int) "positional cell reports no fault" 0 (faults positional);
+  Alcotest.(check int) "partial label reports no fault" 0 (faults partial)
+
 let suite =
   ( "sc1",
     [
@@ -142,4 +168,5 @@ let suite =
       Alcotest.test_case "pair-cases" `Quick pair_cell;
       Alcotest.test_case "determinism" `Quick determinism_cell;
       Alcotest.test_case "anchor" `Quick anchor_cell;
+      Alcotest.test_case "positional value cell" `Quick positional_value_cell;
     ] )
