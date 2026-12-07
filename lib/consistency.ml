@@ -86,9 +86,18 @@ let load_manifest path =
                          k);
                     None)
               kv
-        | _ -> []
+        | Some _ ->
+            add_problem "documents" "the manifest documents value is not a map";
+            []
+        | None -> []
       in
-      if not (List.mem_assoc "residue" documents) then
+      let documents_shape_ok =
+        match Config.jfield j "documents" with
+        | Some (Config.JMap _) -> true
+        | Some _ -> false
+        | None -> true
+      in
+      if documents_shape_ok && not (List.mem_assoc "residue" documents) then
         add_problem "residue" "the manifest names no residue document";
       let tables =
         match Config.jfield j "tables" with
@@ -107,7 +116,25 @@ let load_manifest path =
                 in
                 let columns =
                   match Config.jfield entry "columns" with
-                  | Some (Config.JList cs) -> List.filter_map Config.jstring cs
+                  | Some (Config.JList cs) ->
+                      if
+                        List.for_all
+                          (fun c -> Option.is_some (Config.jstring c))
+                          cs
+                      then List.filter_map Config.jstring cs
+                      else (
+                        (match name with
+                        | Some n ->
+                            add_problem n
+                              (Printf.sprintf
+                                 "the manifest table %s declares a column that \
+                                  is not a name"
+                                 n)
+                        | None ->
+                            add_problem "tables"
+                              "the manifest declares a table column that is \
+                               not a name");
+                        List.filter_map Config.jstring cs)
                   | _ -> []
                 in
                 match (name, p) with
@@ -168,7 +195,10 @@ let load_manifest path =
                            no path");
                     None)
               xs
-        | _ -> []
+        | Some _ ->
+            add_problem "tables" "the manifest tables value is not a list";
+            []
+        | None -> []
       in
       Some
         {
@@ -595,19 +625,21 @@ let check_citations ~registry ~charter_name ~charter ~residue_name ~residue
   in
   let cited = cited_by_caps @ cited_by_residue in
   let coverage_checks =
-    List.filter_map
-      (fun row ->
-        let id = field row "id" in
-        let disposition = field row "disposition" in
-        if disposition = "instrument" || List.mem id cited then None
-        else
-          Some
-            (mk "citation-resolution" id charter_name 1
-               (Printf.sprintf
-                  "%s is a survey finding and no capability row or residue row \
-                   cites it"
-                  id)))
-      findings
+    if failed "findings" then []
+    else
+      List.filter_map
+        (fun row ->
+          let id = field row "id" in
+          let disposition = field row "disposition" in
+          if disposition = "instrument" || List.mem id cited then None
+          else
+            Some
+              (mk "citation-resolution" id charter_name 1
+                 (Printf.sprintf
+                    "%s is a survey finding and no capability row or residue \
+                     row cites it"
+                    id)))
+        findings
   in
   let resolution_checks =
     if failed "findings" then []
@@ -660,8 +692,14 @@ let check_citations ~registry ~charter_name ~charter ~residue_name ~residue
           rows)
       decls
   in
+  let failed_decls =
+    List.exists
+      (fun (slot, _) ->
+        String.length slot >= 6 && String.sub slot 0 6 = "decls-")
+      manifest.m_problems
+  in
   let file_checks =
-    if failed "census" || failed "census-chonky" then []
+    if failed "census" || failed "census-chonky" || failed_decls then []
     else
       List.concat_map
         (fun r ->
@@ -826,25 +864,67 @@ let owner_of rest =
   else if contains_ci rest "spec set's own authors own" then "authors"
   else ""
 
-(* The negation family: a negated status phrase is no claim. The forms
-   enumerate the charter prose and the grammar's scope vocabulary
-   (in scope, out of scope, non-goal, deferred) under the not/never
-   negations. QCF-001. *)
-let negated_status =
+(* The negation family: a status phrase under a not/never negation is no
+   claim. The scan reads a small window before each phrase, so compounds
+   ("not currently deferred", "no longer a non-goal") fall in the same
+   family. QCF-001; QCH-001. *)
+let hedge_words =
   [
-    "not a non-goal";
-    "not non-goal";
-    "not out of scope";
-    "not deferred";
-    "never deferred";
-    "never in scope";
-    "never a non-goal";
-    "never out of scope";
+    "the";
+    "a";
+    "an";
+    "in";
+    "of";
+    "to";
+    "still";
+    "currently";
+    "yet";
+    "ever";
+    "been";
+    "longer";
+    "anymore";
   ]
 
+let negation_words = [ "not"; "never"; "no" ]
+
+let ends_in_negation window =
+  let b = Buffer.create 16 in
+  let out = ref [] in
+  String.iter
+    (fun c ->
+      if (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c = '-' then
+        Buffer.add_char b (Char.lowercase_ascii c)
+      else if Buffer.length b > 0 then (
+        out := Buffer.contents b :: !out;
+        Buffer.clear b))
+    window;
+  if Buffer.length b > 0 then out := Buffer.contents b :: !out;
+  let rec first = function
+    | w :: rest -> if List.mem w hedge_words then first rest else Some w
+    | [] -> None
+  in
+  match first !out with Some w -> List.mem w negation_words | None -> false
+
+let negated_before hay phrase =
+  let s = ascii_lower hay in
+  let plen = String.length phrase in
+  let n = String.length s in
+  let rec loop i =
+    if i + plen > n then false
+    else if String.sub s i plen = phrase then
+      if ends_in_negation (String.sub s (max 0 (i - 40)) (min 40 i)) then true
+      else loop (i + 1)
+    else loop (i + 1)
+  in
+  loop 0
+
 let status_of rest =
+  let negated = negated_before rest in
   if contains_ci rest "not in scope" then "excluded"
-  else if List.exists (contains_ci rest) negated_status then ""
+  else if
+    negated "deferred" || negated "non-goal" || negated "out of scope"
+    || negated "in scope"
+  then ""
   else if contains_ci rest "non-goal" then "excluded"
   else if contains_ci rest "out of scope" then "excluded"
   else if contains_ci rest "in scope" then "included"
@@ -1307,11 +1387,24 @@ let check_evidence ~registry ~charter_name ~charter ~manifest:_manifest =
         | None -> None
         | Some fr ->
             let v = ascii_lower fr.Parse.fr_value in
+            (* A "pinned" occurrence under a not/never negation is no
+               claim (QCH-002). *)
+            let has_unnegated_pin s =
+              let n = String.length s in
+              let rec loop i =
+                if i + 6 > n then false
+                else if String.sub s i 6 = "pinned" then
+                  if ends_in_negation (String.sub s (max 0 (i - 40)) (min 40 i))
+                  then loop (i + 6)
+                  else true
+                else loop (i + 1)
+              in
+              loop 0
+            in
             let claims_pin =
-              has_sub "pinned" v
-              && (not (has_sub "not pinned" v))
-              && (not (has_sub "no tool pin" v))
-              && not (has_sub "unpinned" v)
+              has_unnegated_pin v
+              && (not (has_sub "unpinned" v))
+              && not (has_sub "no tool pin" v)
             in
             let has_pin_row =
               has_sub "tool" pin_text || has_sub "producer" pin_text

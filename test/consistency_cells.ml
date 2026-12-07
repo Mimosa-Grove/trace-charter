@@ -416,6 +416,167 @@ let duplicate_row_count () =
     "the row count is not the mention count" false
     (has c "duplicate-membership" "appears on 2 residue row(s)")
 
+(* The compound-negation cell: a status phrase negated through an
+   intervening adverb or filler is no claim, so the section 8 exclusions
+   make no false conflict. Probe C1. *)
+let negation_compounds () =
+  let dir = Filename.concat temp_dir "negation-compounds" in
+  Sys.mkdir dir 0o755;
+  let charter =
+    "## 2. The stack\n\n\
+     | capability | admits | evidence |\n\
+     | --- | --- | --- |\n\
+     | cap a | text | none |\n\n\
+     | GOT-S21 | scope: the showcase order is not currently deferred, and the \
+     fast path is not in the non-goal, and the per-spec strengthening is no \
+     longer a non-goal | agent; section 1 | FILLED |\n\n\
+     ## 8. The exclusions\n\n\
+     The showcase order is out of scope. The fast path is out of scope. The \
+     per-spec strengthening is out of scope.\n"
+  in
+  let c = synth_checks dir charter (synth_residue ()) in
+  Alcotest.(check bool)
+    "a compound negation makes no false conflict" false
+    (has c "disposition-uniqueness" "two dispositions")
+
+(* The pin-negation cell: a negated pin claim fires no pin check. Probe
+   C2. *)
+let pin_negation () =
+  let dir = Filename.concat temp_dir "pin-negation" in
+  Sys.mkdir dir 0o755;
+  let charter =
+    "## 2. The stack\n\n\
+     | capability | admits | evidence |\n\
+     | --- | --- | --- |\n\
+     | cap a | text | none |\n\n\
+     | GOT-S13 | pins: the qocq tool and the Quint producer are never pinned \
+     by this charter, and section 13 carries no pin rows | agent; section 13 | \
+     FILLED |\n"
+  in
+  let c = synth_checks dir charter (synth_residue ()) in
+  Alcotest.(check bool)
+    "a negated pin claim fires no pin check" false
+    (has c "self-consistent-evidence" "claims a tool pin")
+
+(* The manifest-shapes cell: a whole-section value with the wrong shape
+   records one problem line naming the cause, a column entry that is not
+   a name records one problem line and fires no cascade. Probe C3. *)
+let manifest_shapes () =
+  let dir = Filename.concat temp_dir "manifest-shapes" in
+  Sys.mkdir dir 0o755;
+  let _ =
+    write_temp dir "findings.tsv" "QGS-001\tthe surface\tinstrument\tcon\n"
+  in
+  let _ = write_temp dir "residue.md" "## 1. The residue\n" in
+  let charter =
+    "## 2. The stack\n\n\
+     | capability | admits | evidence |\n\
+     | --- | --- | --- |\n\
+     | cap a | text | QGS-001 |\n"
+  in
+  let run_with () =
+    let manifest =
+      match Consistency.load_manifest (Filename.concat dir "sources.jdn") with
+      | Some m -> m
+      | None -> failwith "the manifest-shapes manifest did not load"
+    in
+    Consistency.run ~charter_name:"synthetic-charter.md" ~charter
+      ~residue_name:"residue.md" ~residue:"" ~registry ~manifest
+  in
+  let _ =
+    write_temp dir "sources.jdn"
+      "{:root \".\" :documents {:residue \"residue.md\"} :tables \
+       \"findings.tsv\"}"
+  in
+  let c1 = run_with () in
+  Alcotest.(check int)
+    "a tables value that is not a list names one problem" 1
+    (check_count c1 "is not a list");
+  let _ =
+    write_temp dir "sources.jdn" "{:root \".\" :documents [1 2] :tables []}"
+  in
+  let c2 = run_with () in
+  Alcotest.(check int)
+    "a documents value that is not a map names one problem" 1
+    (check_count c2 "is not a map");
+  Alcotest.(check int)
+    "a malformed documents value names no false residue problem" 0
+    (check_count c2 "names no residue document");
+  let _ =
+    write_temp dir "sources.jdn"
+      "{:root \".\" :documents {:residue \"residue.md\"} :tables [{:name \
+       \"findings\" :path \"findings.tsv\" :columns [\"id\" \"surface\" 9 \
+       \"constructs\"]}]}"
+  in
+  let c3 = run_with () in
+  Alcotest.(check int)
+    "a column entry that is not a name records one problem" 1
+    (check_count c3 "is not a name");
+  Alcotest.(check int)
+    "the broken columns fire no coverage cascade" 0
+    (check_count c3 "is a survey finding and no capability row")
+
+(* The decls-vanished cell: a vanished decls table records its problem
+   line and fires no misattributed file check. Probe C4. *)
+let decls_vanished () =
+  let dir = Filename.concat temp_dir "decls-vanished" in
+  Sys.mkdir dir 0o755;
+  let _ =
+    write_temp dir "findings.tsv" "QGS-001\tthe surface\tinstrument\tmodule\n"
+  in
+  let _ = write_temp dir "attribution.tsv" "module\n" in
+  let _ =
+    write_temp dir "census-constructs.tsv"
+      "specs/hotshot/other.qnt\tmodule\t5\n"
+  in
+  let _ =
+    write_temp dir "census-decls-hotshot.tsv"
+      "specs/hotshot/communication.qnt\tmodule\t1\n"
+  in
+  let residue =
+    "## 1. The hotshot residue\n\n\
+     | item | a | b | status |\n\
+     | --- | --- | --- | --- |\n\
+     | row one | QGS-001 | specs/hotshot/communication.qnt | deferred |\n"
+  in
+  let _ = write_temp dir "residue.md" residue in
+  let charter =
+    "## 2. The stack\n\n\
+     | capability | admits | evidence |\n\
+     | --- | --- | --- |\n\
+     | cap a | text | none |\n"
+  in
+  let tables good =
+    Printf.sprintf
+      "{:name \"findings\" :path \"findings.tsv\" :columns [\"id\" \"surface\" \
+       \"disposition\" \"constructs\"]} {:name \"attribution\" :path \
+       \"attribution.tsv\" :columns [\"construct\"]} {:name \"census\" :path \
+       \"census-constructs.tsv\" :columns [\"file\" \"construct\" \"count\"]} \
+       {:name \"decls-hotshot\" :path \"%s\" :columns [\"file\" \"kind\" \
+       \"count\"]}"
+      (if good then "census-decls-hotshot.tsv" else "census-decls-GONE.tsv")
+  in
+  let run_with tables =
+    let _ = synth_manifest dir tables ":residue \"residue.md\"" in
+    let manifest =
+      match Consistency.load_manifest (Filename.concat dir "sources.jdn") with
+      | Some m -> m
+      | None -> failwith "the decls-vanished manifest did not load"
+    in
+    Consistency.run ~charter_name:"synthetic-charter.md" ~charter
+      ~residue_name:"residue.md" ~residue ~registry ~manifest
+  in
+  let good = run_with (tables true) in
+  Alcotest.(check int)
+    "the present decls table fires no check" 0 (List.length good);
+  let bad = run_with (tables false) in
+  Alcotest.(check int)
+    "a vanished decls table is named" 1
+    (check_count bad "census-decls-GONE.tsv");
+  Alcotest.(check int)
+    "the vanished decls table fires no attribution check" 0
+    (check_count bad "names no file that the census attributes")
+
 let render () =
   let check =
     {
@@ -467,4 +628,12 @@ let suite =
         malformed_entry;
       Alcotest.test_case "two mentions in one row count as one row" `Quick
         duplicate_row_count;
+      Alcotest.test_case "a compound negation makes no conflict" `Quick
+        negation_compounds;
+      Alcotest.test_case "a negated pin claim fires no pin check" `Quick
+        pin_negation;
+      Alcotest.test_case "a wrong-shape manifest section names one problem"
+        `Quick manifest_shapes;
+      Alcotest.test_case "a vanished decls table fires no attribution check"
+        `Quick decls_vanished;
     ] )
