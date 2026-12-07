@@ -113,6 +113,17 @@ let class_run_cell () =
   let _, again, _ = dispatch [ "run"; charter_path; grammar_path ] in
   Alcotest.(check string) "two runs are byte-identical" out again
 
+let sources_cell () =
+  let charter_path = fixtures () ^ "/vendor/charter.md" in
+  let code, out, _ =
+    dispatch
+      [ "run"; charter_path; grammar_path; "--sources"; work "missing.jdn" ]
+  in
+  Alcotest.(check int) "a manifest that does not load exits two" 2 code;
+  Alcotest.(check string) "the manifest refusal kind" "entry" (refusal_kind out);
+  Alcotest.(check bool)
+    "the manifest refusal names the path" true (has out "missing.jdn")
+
 let construct_cell () =
   let lines = split_lines (charter_text ()) in
   let broken = join (replace_line "| GOT-S01 " "| GOT-S01 broken" lines) in
@@ -338,6 +349,7 @@ let suite =
     [
       Alcotest.test_case "usage" `Quick usage_cell;
       Alcotest.test_case "class-run" `Quick class_run_cell;
+      Alcotest.test_case "sources-refusal" `Quick sources_cell;
       Alcotest.test_case "entry" `Quick entry_cell;
       Alcotest.test_case "construct" `Quick construct_cell;
       Alcotest.test_case "lock" `Quick lock_cells;
