@@ -226,10 +226,10 @@ let run_run ~out args =
         in
         let checks =
           match sources_path with
-          | None -> []
+          | None -> Some []
           | Some p -> (
               match Consistency.load_manifest p with
-              | None -> []
+              | None -> None
               | Some m ->
                   let residue =
                     match
@@ -238,12 +238,27 @@ let run_run ~out args =
                     | Some _ -> Consistency.document m "residue"
                     | None -> ""
                   in
-                  Consistency.run ~charter_name:charter
-                    ~charter:(Option.value ~default:"" g.Input.charter_text)
-                    ~residue_name:"residue" ~residue ~registry ~manifest:m)
+                  Some
+                    (Consistency.run ~charter_name:charter
+                       ~charter:(Option.value ~default:"" g.Input.charter_text)
+                       ~residue_name:"residue" ~residue ~registry ~manifest:m))
         in
-        out (report_of_checks g.Input.registry result checks);
-        0)
+        (match checks with
+        | None ->
+            out
+              (report_of g.Input.registry
+                 (empty_result
+                    ~refusal:
+                      (Some
+                         (Kinds.refusal ~kind:Kinds.Entry
+                            ~stage:Kinds.Entry_stage
+                            ~path:(Option.get sources_path)
+                            ~reason:"the sources manifest did not load"))
+                    ()));
+            2
+        | Some checks ->
+            out (report_of_checks g.Input.registry result checks);
+            0))
       else
         let result = empty_result ~refusal:g.Input.refusal () in
         out (report_of g.Input.registry result);

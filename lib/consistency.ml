@@ -10,9 +10,11 @@
 type table_row = (string * string) list
 
 type manifest = {
+  m_path : string;
   m_root : string;
   m_documents : (string * string) list;
   m_tables : (string * table_row list) list;
+  m_problems : (string * string) list;
 }
 
 type md_row = { ml_line : int; ml_cells : string list }
@@ -47,6 +49,10 @@ let load_manifest path =
   | None -> None
   | Some j ->
       let dir = Filename.dirname path in
+      let problems = ref [] in
+      let add_problem slot message =
+        problems := (slot, message) :: !problems
+      in
       let root =
         match Config.jfield j "root" with
         | Some v -> (
@@ -62,11 +68,24 @@ let load_manifest path =
             List.filter_map
               (fun (k, v) ->
                 match Config.jstring v with
-                | Some s -> Some (k, s)
+                | Some s ->
+                    let full =
+                      if Filename.is_relative s then Filename.concat root s
+                      else s
+                    in
+                    if Option.is_none (read_file full) then
+                      add_problem k
+                        (Printf.sprintf
+                           "the manifest names document %s at %s and the file \
+                            did not load"
+                           k s);
+                    Some (k, s)
                 | None -> None)
               kv
         | _ -> []
       in
+      if not (List.mem_assoc "residue" documents) then
+        add_problem "residue" "the manifest names no residue document";
       let tables =
         match Config.jfield j "tables" with
         | Some (Config.JList xs) ->
@@ -89,36 +108,60 @@ let load_manifest path =
                 in
                 match (name, p) with
                 | Some name, Some p ->
+                    if columns = [] then
+                      add_problem name
+                        (Printf.sprintf
+                           "the manifest names table %s and declares no \
+                            columns"
+                           name);
                     let full =
                       if Filename.is_relative p then Filename.concat root p
                       else p
                     in
-                    let text = unopt (read_file full) in
+                    let text = read_file full in
                     let rows =
-                      List.filter_map
-                        (fun line ->
-                          let line = Config.trim line in
-                          if line = "" then None
-                          else
-                            let cells = String.split_on_char '\t' line in
-                            Some
-                              (List.mapi
-                                 (fun i c ->
-                                   let key =
-                                     match List.nth_opt columns i with
-                                     | Some n -> n
-                                     | None -> string_of_int i
-                                   in
-                                   (key, Config.trim c))
-                                 cells))
-                        (String.split_on_char '\n' text)
+                      match text with
+                      | None ->
+                          add_problem name
+                            (Printf.sprintf
+                               "the manifest names table %s at %s and the \
+                                file did not load"
+                               name p);
+                          []
+                      | Some t ->
+                          List.filter_map
+                            (fun line ->
+                              let line = Config.trim line in
+                              if line = "" then None
+                              else
+                                let cells =
+                                  String.split_on_char '\t' line
+                                in
+                                Some
+                                  (List.mapi
+                                     (fun i c ->
+                                       let key =
+                                         match List.nth_opt columns i with
+                                         | Some n -> n
+                                         | None -> string_of_int i
+                                       in
+                                       (key, Config.trim c))
+                                     cells))
+                            (String.split_on_char '\n' t)
                     in
                     Some (name, rows)
                 | _ -> None)
               xs
         | _ -> []
       in
-      Some { m_root = root; m_documents = documents; m_tables = tables }
+      Some
+        {
+          m_path = path;
+          m_root = root;
+          m_documents = documents;
+          m_tables = tables;
+          m_problems = List.rev !problems;
+        }
 
 let document m role =
   match List.assoc_opt role m.m_documents with
@@ -303,13 +346,18 @@ let qgs_ids s =
   let n = String.length s in
   let out = ref [] in
   let i = ref 0 in
-  while !i + 7 <= n do
+  while !i + 4 <= n do
     if String.sub s !i 4 = "QGS-" then (
       let j = ref (!i + 4) in
-      while !j < n && s.[!j] >= '0' && s.[!j] <= '9' && !j - (!i + 4) < 3 do
+      while !j < n && s.[!j] >= '0' && s.[!j] <= '9' && !j - (!i + 4) < 4 do
         incr j
       done;
-      if !j - (!i + 4) = 3 then out := String.sub s !i (!j - !i) :: !out;
+      let len = !j - (!i + 4) in
+      let terminated =
+        !j >= n || not (s.[!j] >= '0' && s.[!j] <= '9')
+      in
+      if len >= 1 && len <= 4 && terminated then
+        out := String.sub s !i (!j - !i) :: !out;
       i := !j)
     else incr i
   done;
@@ -320,8 +368,12 @@ let pin_ids s =
   let out = ref [] in
   let i = ref 0 in
   while !i + 1 < n do
-    if s.[!i] = 'P' && s.[!i + 1] >= '1' && s.[!i + 1] <= '9' then
-      out := ("P" ^ String.make 1 s.[!i + 1]) :: !out;
+    if s.[!i] = 'P' && s.[!i + 1] >= '1' && s.[!i + 1] <= '9' then (
+      let terminated =
+        !i + 2 >= n
+        || not (s.[!i + 2] >= '0' && s.[!i + 2] <= '9')
+      in
+      if terminated then out := ("P" ^ String.make 1 s.[!i + 1]) :: !out);
     incr i
   done;
   List.rev !out
@@ -513,6 +565,7 @@ let check_coverage ~charter ~residue_name ~residue ~manifest =
 
 let check_citations ~registry ~charter_name ~charter ~residue_name ~residue
     ~manifest =
+  let failed name = List.mem_assoc name manifest.m_problems in
   let caps = capability_rows charter in
   let res = residue_rows residue in
   let findings = table manifest "findings" in
@@ -542,16 +595,21 @@ let check_citations ~registry ~charter_name ~charter ~residue_name ~residue
       findings
   in
   let resolution_checks =
-    let known = List.map (fun r -> field r "id") findings in
-    List.filter_map
-      (fun id ->
-        if List.mem id known then None
-        else
-          Some
-            (mk "citation-resolution" id charter_name 1
-               (Printf.sprintf "%s does not resolve in the survey finding table"
-                  id)))
-      cited
+    if failed "findings" then []
+    else
+      let known = List.map (fun r -> field r "id") findings in
+      let seen = Hashtbl.create 8 in
+      List.filter_map
+        (fun id ->
+          if List.mem id known then None
+          else if Hashtbl.mem seen id then None
+          else (
+            Hashtbl.add seen id ();
+            Some
+              (mk "citation-resolution" id charter_name 1
+                 (Printf.sprintf
+                    "%s does not resolve in the survey finding table" id))))
+        cited
   in
   let attribution =
     List.map (fun r -> field r "construct") (table manifest "attribution")
@@ -588,7 +646,9 @@ let check_citations ~registry ~charter_name ~charter ~residue_name ~residue
       decls
   in
   let file_checks =
-    List.concat_map
+    if failed "census" || failed "census-chonky" then []
+    else
+      List.concat_map
       (fun r ->
         if r.rr_section < 1 || r.rr_section > 4 then []
         else
@@ -689,23 +749,25 @@ let check_citations ~registry ~charter_name ~charter ~residue_name ~residue
     fill_checks @ cap_checks
   in
   let artefact_checks =
-    let artefacts =
-      List.map (fun r -> field r "name") (table manifest "survey-artefacts")
-    in
-    List.filter_map
-      (fun row ->
-        let cited = rcell row 2 in
-        let known = List.exists (fun a -> contains_ci cited a) artefacts in
-        let names_matrix =
-          if contains_ci cited "completeness matrix" then true else false
-        in
-        if names_matrix && not known then
-          Some
-            (mk "citation-resolution" (rcell row 0) charter_name row.ml_line
-               "the capability cites a survey artefact that does not exist: \
-                the completeness matrix")
-        else None)
-      caps
+    if failed "survey-artefacts" then []
+    else
+      let artefacts =
+        List.map (fun r -> field r "name") (table manifest "survey-artefacts")
+      in
+      List.filter_map
+        (fun row ->
+          let cited = rcell row 2 in
+          let known = List.exists (fun a -> contains_ci cited a) artefacts in
+          let names_matrix =
+            if contains_ci cited "completeness matrix" then true else false
+          in
+          if names_matrix && not known then
+            Some
+              (mk "citation-resolution" (rcell row 0) charter_name row.ml_line
+                 "the capability cites a survey artefact that does not exist: \
+                  the completeness matrix")
+          else None)
+        caps
   in
   let results = table manifest "survey-results" in
   let result_checks =
@@ -748,7 +810,13 @@ let owner_of rest =
   else ""
 
 let status_of rest =
-  if contains_ci rest "non-goal" then "excluded"
+  if contains_ci rest "not in scope" then "excluded"
+  else if
+    contains_ci rest "not a non-goal"
+    || contains_ci rest "not non-goal"
+    || contains_ci rest "not out of scope"
+  then ""
+  else if contains_ci rest "non-goal" then "excluded"
   else if contains_ci rest "out of scope" then "excluded"
   else if contains_ci rest "in scope" then "included"
   else if contains_ci rest "deferred" then "deferred"
@@ -1236,8 +1304,15 @@ let check_evidence ~registry ~charter_name ~charter ~manifest:_manifest =
 (* ---------- composition ---------- *)
 
 let run ~charter_name ~charter ~residue_name ~residue ~registry ~manifest =
+  let problem_checks =
+    List.map
+      (fun (slot, message) ->
+        mk "citation-resolution" slot manifest.m_path 1 message)
+      manifest.m_problems
+  in
   let checks =
-    check_duplicate ~charter_name ~charter ~residue
+    problem_checks
+    @ check_duplicate ~charter_name ~charter ~residue
     @ check_coverage ~charter ~residue_name ~residue ~manifest
     @ check_citations ~registry ~charter_name ~charter ~residue_name ~residue
         ~manifest

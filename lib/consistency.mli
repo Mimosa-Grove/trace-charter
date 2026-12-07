@@ -10,13 +10,16 @@
 type table_row = (string * string) list
 
 type manifest = {
+  m_path : string;
   m_root : string;
   m_documents : (string * string) list;
   m_tables : (string * table_row list) list;
+  m_problems : (string * string) list;
 }
 (** A structured-source manifest. [m_documents] maps a role name to a path;
     [m_tables] maps a table name to its parsed rows. Paths are relative to
-    [m_root]. *)
+    [m_root]. [m_problems] names the tables and documents that did not load;
+    [run] renders each one as a CHECK line. *)
 
 val load_manifest : string -> manifest option
 (** [load_manifest path] reads a JDN manifest and its tables. A missing or

@@ -129,6 +129,178 @@ let class_sweep () =
         true (List.mem class_ classes))
     expected
 
+(* ---------- synthetic-edge cells ---------- *)
+
+let temp_dir =
+  Filename.temp_dir "trace-charter-consistency" ""
+
+let write_temp dir name content =
+  let p = Filename.concat dir name in
+  let oc = open_out_bin p in
+  output_string oc content;
+  close_out oc;
+  p
+
+let check_count checks fragment =
+  List.length
+    (List.filter
+       (fun (c : Report.check) ->
+         Option.is_some (Config.find_sub fragment c.Report.ch_message)
+         || Option.is_some (Config.find_sub fragment c.Report.ch_slot))
+       checks)
+
+let synth_manifest dir tables documents =
+  write_temp dir "sources.jdn"
+    (Printf.sprintf "{:root \".\" :documents {%s} :tables [%s]}" documents
+       tables)
+
+let synth_charter () =
+  "## 2. The stack\n\n\
+   | capability | admits | evidence |\n\
+   | --- | --- | --- |\n\
+   | cap a | text | QGS-999 |\n\
+   | cap b | text | QGS-999 |\n\
+   \n\
+   ## 8. The exclusions\n\n\
+   The temporal layer is not a non-goal. The Y layer is a non-goal.\n"
+
+let synth_residue () =
+  "## 1. The residue\n\n\
+   | item | a | b | status |\n\
+   | --- | --- | --- | --- |\n\
+   | always | x | y | deferred |\n"
+
+let synth_setup dir =
+  let _ =
+    write_temp dir "findings.tsv" "QGS-001\tthe surface\tinstrument\tcon\n"
+  in
+  let _ =
+    synth_manifest dir
+      "{:name \"findings\" :path \"findings.tsv\" :columns [\"id\" \"surface\" \"disposition\" \"constructs\"]}"
+      ""
+  in
+  ()
+
+let synth_checks dir charter residue =
+  synth_setup dir;
+  let manifest =
+    match Consistency.load_manifest (Filename.concat dir "sources.jdn") with
+    | Some m -> m
+    | None -> failwith "the synthetic manifest did not load"
+  in
+  Consistency.run ~charter_name:"synthetic-charter.md" ~charter
+    ~residue_name:"synthetic-residue.md" ~residue ~registry ~manifest
+
+(* One capability table carries the decision register the pin guard reads. *)
+let synth_charter_pins () =
+  "## 2. The stack\n\n\
+   | capability | admits | evidence |\n\
+   | --- | --- | --- |\n\
+   | cap a | text | QGS-999 |\n\
+   \n\
+   ## 13. The pins\n\n\
+   | id | decision | axis | criterion | verdict | citation |\n\
+   | --- | --- | --- | --- | --- | --- |\n\
+   | D1 | the layer is a non-goal | x | none | none | P15 |\n"
+
+let edges () =
+  let dir = Filename.concat temp_dir "edges" in
+  Sys.mkdir dir 0o755;
+  let c = synth_checks dir (synth_charter ()) (synth_residue ()) in
+  Alcotest.(check int)
+    "the unknown id resolves once" 1 (check_count c "QGS-999")
+
+let truncation () =
+  let dir = Filename.concat temp_dir "truncation" in
+  Sys.mkdir dir 0o755;
+  let _ =
+    write_temp dir "findings.tsv" "QGS-123\tthe surface\tinstrument\tcon\n"
+  in
+  let _ =
+    synth_manifest dir
+      "{:name \"findings\" :path \"findings.tsv\" :columns [\"id\" \"surface\" \"disposition\" \"constructs\"]}"
+      ""
+  in
+  let charter =
+    "## 2. The stack\n\n\
+     | capability | admits | evidence |\n\
+     | --- | --- | --- |\n\
+     | cap a | text | QGS-1234 |\n"
+  in
+  let manifest =
+    match Consistency.load_manifest (Filename.concat dir "sources.jdn") with
+    | Some m -> m
+    | None -> failwith "the truncation manifest did not load"
+  in
+  let c =
+    Consistency.run ~charter_name:"synthetic-charter.md" ~charter
+      ~residue_name:"synthetic-residue.md" ~residue:"" ~registry ~manifest
+  in
+  Alcotest.(check int)
+    "the long id fails to resolve instead of crediting its prefix" 1
+    (check_count c "QGS-1234")
+
+let pin_guard () =
+  let dir = Filename.concat temp_dir "pin-guard" in
+  Sys.mkdir dir 0o755;
+  let _ =
+    write_temp dir "findings.tsv" "QGS-001\tthe surface\tinstrument\tcon\n"
+  in
+  let _ =
+    synth_manifest dir
+      "{:name \"findings\" :path \"findings.tsv\" :columns [\"id\" \"surface\" \"disposition\" \"constructs\"]}"
+      ""
+  in
+  let manifest =
+    match Consistency.load_manifest (Filename.concat dir "sources.jdn") with
+    | Some m -> m
+    | None -> failwith "the pin-guard manifest did not load"
+  in
+  let c =
+    Consistency.run ~charter_name:"synthetic-charter.md"
+      ~charter:(synth_charter_pins ()) ~residue_name:"synthetic-residue.md"
+      ~residue:"" ~registry ~manifest
+  in
+  Alcotest.(check bool)
+    "a two-digit pin form names no declared pin" true
+    (has c "self-consistent-evidence" "does not declare")
+
+let negation () =
+  let dir = Filename.concat temp_dir "negation" in
+  Sys.mkdir dir 0o755;
+  let c = synth_checks dir (synth_charter ()) (synth_residue ()) in
+  Alcotest.(check bool)
+    "not a non-goal is not read as an exclusion" false
+    (has c "disposition-uniqueness" "a temporal item is deferred")
+
+let load_problems () =
+  let dir = Filename.concat temp_dir "load-problems" in
+  Sys.mkdir dir 0o755;
+  let _ =
+    synth_manifest dir
+      "{:name \"findings\" :path \"findings-GONE.tsv\" :columns [\"id\"]}"
+      ""
+  in
+  let manifest =
+    match Consistency.load_manifest (Filename.concat dir "sources.jdn") with
+    | Some m -> m
+    | None -> failwith "the load-problems manifest did not load"
+  in
+  let c =
+    Consistency.run ~charter_name:"synthetic-charter.md"
+      ~charter:(synth_charter ()) ~residue_name:"synthetic-residue.md"
+      ~residue:"" ~registry ~manifest
+  in
+  Alcotest.(check bool)
+    "a vanished table file is named" true
+    (has c "citation-resolution" "findings-GONE.tsv");
+  Alcotest.(check bool)
+    "a missing residue document is named" true
+    (has c "citation-resolution" "names no residue document");
+  Alcotest.(check bool)
+    "the empty findings table fires no resolution cascade" false
+    (has c "citation-resolution" "does not resolve")
+
 let render () =
   let check =
     {
@@ -167,4 +339,12 @@ let suite =
       Alcotest.test_case "every class reproduces a recorded finding" `Quick
         class_sweep;
       Alcotest.test_case "the CHECK line and the summary" `Quick render;
+      Alcotest.test_case "an unknown id cited twice resolves once" `Quick
+        edges;
+      Alcotest.test_case "a long id is not credited to its prefix" `Quick
+        truncation;
+      Alcotest.test_case "a two-digit pin form names no declared pin" `Quick
+        pin_guard;
+      Alcotest.test_case "not a non-goal is not an exclusion" `Quick negation;
+      Alcotest.test_case "vanished sources are named" `Quick load_problems;
     ] )
