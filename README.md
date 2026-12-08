@@ -1,5 +1,7 @@
 # Trace Charter
 
+Part of the Mimosa Grove family of trace tools. Jenny is just Janet.
+
 Trace Charter is comprised of three separate aspects:
 
 1. The Trace Charter, the core document, records a project's decisions. Each decision is one row. The row names the decision, its evidence and its ruling.
@@ -39,11 +41,12 @@ A charter is conformant when every mandatory slot of its class carries a well-fo
 
 ## Documentation
 
-The repository carries four documentation surfaces.
+The repository carries five documentation surfaces.
 
 - `grammar.md` states the grammar: the mandatory decision slots, the row form, the consistency rules and the style layer.
 - `docs/grammar-commentary.md` explains the grammar. It carries the measured baseline, the authoring history and the class mapping.
 - `docs/specs/` carries the specification set for the checker. The three Quint modules state the completeness, refusal and lock models.
+- `docs/release-notes-0.3.0.md` states the changes in this release.
 - `fixtures/oracle/` carries the captured baselines. The test suite replays them against the checker.
 
 ## Authoring a charter
