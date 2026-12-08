@@ -112,6 +112,10 @@ let per_pair_spans () =
     "the note is \xE2\x80\x9Cdone\xE2\x80\x9D, the fallback is deferred, the \
      policy is \xE2\x80\x9Cpending\xE2\x80\x9D"
   in
+  let curly_single =
+    "the note is \xE2\x80\x98done\xE2\x80\x99, the fallback is deferred, the \
+     policy is \xE2\x80\x98pending\xE2\x80\x99"
+  in
   Alcotest.(check int)
     "the unquoted control fires the live claim" 1 (live control);
   Alcotest.(check int)
@@ -121,7 +125,11 @@ let per_pair_spans () =
     "two separate single spans leave the middle claim live" 1
     (live ascii_single);
   Alcotest.(check int)
-    "two separate curly spans leave the middle claim live" 1 (live curly_double);
+    "two separate curly double spans leave the middle claim live" 1
+    (live curly_double);
+  Alcotest.(check int)
+    "two separate curly single spans leave the middle claim live" 1
+    (live curly_single);
   (* The strong arm's A1 sentence. The second span quotes the status
      word, so the word is attribution under QCK6-002: the sentence fires
      0 after the widening, and the ruling's live-claim sentence is the
