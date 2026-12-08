@@ -8,7 +8,7 @@ open Trace_charter
 
 let version_cell () =
   Alcotest.(check string)
-    "the library reports its version" "0.2.0" Version.value
+    "the library reports its version" "0.3.0" Version.value
 
 let () =
   Alcotest.run "trace_charter"
