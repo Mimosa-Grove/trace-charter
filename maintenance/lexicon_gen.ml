@@ -30,6 +30,7 @@ let binding_name path =
 
 let is_pair name =
   name = "status_phrases" || name = "tension_forms" || name = "owner_forms"
+  || name = "contractions"
 
 let entries path =
   read_file path |> String.split_on_char '\n'

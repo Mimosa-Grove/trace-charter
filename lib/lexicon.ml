@@ -20,3 +20,4 @@ let is_connective word = List.mem word connectives
 let owner_forms = Lexicon_data.owner_forms
 let status_phrases = Lexicon_data.status_phrases
 let tension_forms = Lexicon_data.tension_forms
+let contractions = Lexicon_data.contractions

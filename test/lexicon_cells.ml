@@ -219,7 +219,7 @@ let lock () =
         | _ -> []
       in
       Alcotest.(check int)
-        "the lock names every lexicon file" 9 (List.length files);
+        "the lock names every lexicon file" 10 (List.length files);
       let lines =
         List.map
           (fun f ->
@@ -258,6 +258,188 @@ let non_empty () =
   Alcotest.(check bool)
     "the generator reads a non-empty lexicon" true (total > 80)
 
+(* The contraction expansion (owner ruling 2026-12-08): a negation-bearing
+   contraction normalises to its spelled form, so the closed word classes
+   read the negation. The cells prove the equivalence in the position
+   classes the grammar defines and pin the quoted-span order (QCJ2-007):
+   the expansion runs after the blanking. *)
+
+let contraction_spelled = function
+  | "isn't" -> "is not"
+  | "aren't" -> "are not"
+  | "wasn't" -> "was not"
+  | "weren't" -> "were not"
+  | "don't" -> "do not"
+  | "doesn't" -> "does not"
+  | "didn't" -> "did not"
+  | "can't" -> "can not"
+  | "won't" -> "will not"
+  | "shouldn't" -> "should not"
+  | "wouldn't" -> "would not"
+  | "couldn't" -> "could not"
+  | "mustn't" -> "must not"
+  | "hasn't" -> "has not"
+  | "haven't" -> "have not"
+  | "hadn't" -> "had not"
+  | c -> failwith ("no spelled form for " ^ c)
+
+let copula_fused = [ "isn't"; "aren't"; "wasn't"; "weren't" ]
+
+let aux_do =
+  [
+    "don't";
+    "doesn't";
+    "didn't";
+    "won't";
+    "can't";
+    "shouldn't";
+    "wouldn't";
+    "couldn't";
+    "mustn't";
+  ]
+
+let aux_have = [ "hasn't"; "haven't"; "hadn't" ]
+
+let contractions_expected =
+  List.map
+    (fun c -> (c, contraction_spelled c))
+    (copula_fused @ aux_do @ aux_have)
+
+let negator_carrying () =
+  List.iter
+    (fun (c, expansion) ->
+      Alcotest.(check bool)
+        (Printf.sprintf "the expansion of %s carries the negator" c)
+        true
+        (String.length expansion >= 4
+        && String.sub expansion (String.length expansion - 4) 4 = " not"))
+    contractions_expected
+
+(* The expansion table's shape: one row per contraction and the checker
+   reads the same table the lock pins. *)
+let contraction_table () =
+  Alcotest.(check int)
+    "the expansion table carries one row per contraction" 16
+    (List.length Lexicon.contractions);
+  List.iter
+    (fun (c, spelled) ->
+      let got =
+        match List.assoc_opt c Lexicon.contractions with
+        | Some e -> e
+        | None -> failwith ("the expansion table misses " ^ c)
+      in
+      Alcotest.(check string)
+        (Printf.sprintf "the expansion of %s" c)
+        spelled got)
+    contractions_expected
+
+(* The red-first cell at 82ccef7: the unexpanded contraction leaves the
+   clause split blind, so the negated exclusion conflates into the later
+   claim's subject and fires a false conflict. *)
+let contraction_clause_split () =
+  expect_conflict
+    "a negated exclusion with a contraction fires no false conflict"
+    "the fallback isn't out of scope, the showcase order is deferred"
+    "The fallback is out of scope.";
+  expect_conflict "the spelled exclusion control fires no conflict"
+    "the fallback is not out of scope, the showcase order is deferred"
+    "The fallback is out of scope."
+
+(* The copula-then-negator interaction cell (ruling condition 3): the
+   expanded form reads the negation as governing its own clause, so the
+   conflict names the later clause's subject and not the fused one. *)
+let contraction_interaction () =
+  let checks =
+    run
+      (scope_charter
+         "the showcase order isn't deferred and the fallback is out of scope"
+         "The fallback is deferred.")
+  in
+  Alcotest.(check int)
+    "the contraction clause carries one conflict" 1 (conflicts checks);
+  Alcotest.(check int)
+    "the conflict names the later clause's subject" 1
+    (count checks "two dispositions: the fallback")
+
+let contraction_window () =
+  List.iter
+    (fun c ->
+      let spelled = contraction_spelled c in
+      let got =
+        conflicts
+          (run
+             (scope_charter
+                (Printf.sprintf "the showcase order %s deferred" c)
+                "The showcase order is out of scope."))
+      in
+      let want =
+        conflicts
+          (run
+             (scope_charter
+                (Printf.sprintf "the showcase order %s deferred" spelled)
+                "The showcase order is out of scope."))
+      in
+      Alcotest.(check int)
+        (Printf.sprintf "the contraction %s reads as %s" c spelled)
+        want got)
+    copula_fused;
+  List.iter
+    (fun c ->
+      expect_conflict
+        (Printf.sprintf "the copula-fused %s makes no claim" c)
+        (Printf.sprintf "the showcase order %s deferred" c)
+        "The showcase order is out of scope.")
+    copula_fused
+
+let contraction_auxiliary () =
+  List.iter
+    (fun c ->
+      let spelled = contraction_spelled c in
+      let scope c = Printf.sprintf "the showcase order %s stay deferred" c in
+      let got =
+        conflicts
+          (run (scope_charter (scope c) "The showcase order is out of scope."))
+      in
+      let want =
+        conflicts
+          (run
+             (scope_charter (scope spelled)
+                "The showcase order is out of scope."))
+      in
+      Alcotest.(check int)
+        (Printf.sprintf "the auxiliary %s reads as %s" c spelled)
+        want got;
+      Alcotest.(check int)
+        (Printf.sprintf "the auxiliary %s makes no claim" c)
+        0 got)
+    aux_do;
+  List.iter
+    (fun c ->
+      let spelled = contraction_spelled c in
+      let scope c = Printf.sprintf "the showcase order %s been deferred" c in
+      let got =
+        conflicts
+          (run (scope_charter (scope c) "The showcase order is out of scope."))
+      in
+      let want =
+        conflicts
+          (run
+             (scope_charter (scope spelled)
+                "The showcase order is out of scope."))
+      in
+      Alcotest.(check int)
+        (Printf.sprintf "the auxiliary %s reads as %s" c spelled)
+        want got;
+      Alcotest.(check int)
+        (Printf.sprintf "the perfect auxiliary %s makes no claim" c)
+        0 got)
+    aux_have
+
+let contraction_quoted () =
+  expect_conflict
+    "a quoted contraction is blanked before the expansion reads it"
+    "the note is \"isn't deferred\"" "The note is out of scope."
+
 let suite =
   ( "lexicon-corpus",
     [
@@ -277,4 +459,19 @@ let suite =
       Alcotest.test_case "pin range" `Quick pin_range;
       Alcotest.test_case "the lexicon lock" `Quick lock;
       Alcotest.test_case "the generated corpus is non-empty" `Quick non_empty;
+      Alcotest.test_case "every expansion carries the negator" `Quick
+        negator_carrying;
+      Alcotest.test_case "the expansion table's shape" `Quick contraction_table;
+      Alcotest.test_case
+        "a negated exclusion with a contraction fires no false conflict" `Quick
+        contraction_clause_split;
+      Alcotest.test_case
+        "the copula-then-negator interaction reads its own clause" `Quick
+        contraction_interaction;
+      Alcotest.test_case "the copula-fused contractions read as spelled" `Quick
+        contraction_window;
+      Alcotest.test_case "the auxiliary contractions read as spelled" `Quick
+        contraction_auxiliary;
+      Alcotest.test_case "a quoted contraction is blanked before the expansion"
+        `Quick contraction_quoted;
     ] )

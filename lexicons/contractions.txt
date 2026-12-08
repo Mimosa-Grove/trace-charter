@@ -1,0 +1,22 @@
+# contractions: negation-bearing contractions and their spelled forms.
+# The expansion normalises a contraction before the clause split, so the
+# closed word classes read the negation (owner ruling 2026-12-08, the
+# contraction expansion ruling; founding provenance the fix round's OUT
+# gap: probe n4, "isn't").
+# format: contraction<TAB>spelled-form<TAB>provenance
+isn't	is not	owner-ruling-2026-12-08; n4
+aren't	are not	owner-ruling-2026-12-08; n4
+wasn't	was not	owner-ruling-2026-12-08; n4
+weren't	were not	owner-ruling-2026-12-08; n4
+don't	do not	owner-ruling-2026-12-08; n4
+doesn't	does not	owner-ruling-2026-12-08; n4
+didn't	did not	owner-ruling-2026-12-08; n4
+can't	can not	owner-ruling-2026-12-08; n4
+won't	will not	owner-ruling-2026-12-08; n4
+shouldn't	should not	owner-ruling-2026-12-08; n4
+wouldn't	would not	owner-ruling-2026-12-08; n4
+couldn't	could not	owner-ruling-2026-12-08; n4
+mustn't	must not	owner-ruling-2026-12-08; n4
+hasn't	has not	owner-ruling-2026-12-08; n4
+haven't	have not	owner-ruling-2026-12-08; n4
+hadn't	had not	owner-ruling-2026-12-08; n4

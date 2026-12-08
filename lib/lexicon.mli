@@ -47,3 +47,8 @@ val status_phrases : (string * string) list
 
 val tension_forms : (string * string) list
 (** The settled and deferred sentence forms and their status class. *)
+
+val contractions : (string * string) list
+(** The negation-bearing contractions and their spelled forms. The expansion
+    normalises a contraction before the clause split, so the closed word classes
+    read the negation. *)

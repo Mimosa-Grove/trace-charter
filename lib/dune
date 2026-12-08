@@ -11,6 +11,7 @@
   ../lexicons/negation-preps.txt
   ../lexicons/copulas.txt
   ../lexicons/clause-connectives.txt
+  ../lexicons/contractions.txt
   ../lexicons/status-phrases.txt
   ../lexicons/tension-forms.txt
   ../lexicons/owner-forms.txt)
@@ -25,6 +26,7 @@
     %{dep:../lexicons/negation-preps.txt}
     %{dep:../lexicons/copulas.txt}
     %{dep:../lexicons/clause-connectives.txt}
+    %{dep:../lexicons/contractions.txt}
     %{dep:../lexicons/status-phrases.txt}
     %{dep:../lexicons/tension-forms.txt}
     %{dep:../lexicons/owner-forms.txt}))))

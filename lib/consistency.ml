@@ -974,6 +974,58 @@ let strip_quoted s =
     s;
   Bytes.to_string b
 
+(* The contraction expansion (owner ruling 2026-12-08): a negation-bearing
+   contraction normalises to its spelled form, so the closed word classes
+   read the negation. The pass runs after the quoted-span blanking and
+   before the clause split. A contraction matches on word boundaries, so
+   a longer token never carries the expansion. *)
+let expand_contractions s =
+  let lower = ascii_lower s in
+  let n = String.length s in
+  let is_word i =
+    if i < 0 || i >= n then false
+    else
+      let c = lower.[i] in
+      (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c = '\''
+  in
+  let b = Buffer.create n in
+  let rec loop from =
+    let best =
+      List.fold_left
+        (fun acc (c, expansion) ->
+          let cl = String.length c in
+          let rec find i =
+            if i + cl > n then acc
+            else if
+              String.sub lower i cl = c
+              && (not (is_word (i - 1)))
+              && not (is_word (i + cl))
+            then
+              match acc with
+              | Some (at, _, _) when at <= i -> acc
+              | _ -> Some (i, cl, expansion)
+            else find (i + 1)
+          in
+          find from)
+        None Lexicon.contractions
+    in
+    match best with
+    | None when from >= n -> ()
+    | None -> Buffer.add_substring b s from (n - from)
+    | Some (at, cl, expansion) ->
+        Buffer.add_substring b s from (at - from);
+        Buffer.add_string b expansion;
+        loop (at + cl)
+  in
+  loop 0;
+  Buffer.contents b
+
+(* One sentence enters the claim readers blanked and expanded: the quoted
+   span leaves first (QCJ2-007), the contraction expansion follows the
+   ruling's order, and the clause split sees the spelled forms. *)
+let prep_sentence sentence =
+  expand_contractions (strip_quoted (Config.trim sentence))
+
 let claims_of_sentence ~line sentence =
   let sentence = strip_quoted (Config.trim sentence) in
   let rec copula = function
@@ -1057,6 +1109,7 @@ let clauses_of_sentence sentence =
 let claims_in text =
   List.concat_map
     (fun (line, s) ->
+      let s = prep_sentence s in
       List.concat_map
         (fun part -> claims_of_sentence ~line part)
         (clauses_of_sentence s))
@@ -1090,7 +1143,8 @@ let s21_clauses ~registry charter =
       let sentences =
         List.filter_map
           (fun s ->
-            if Config.trim s = "" then None else Some (fr.Parse.fr_line, s))
+            if Config.trim s = "" then None
+            else Some (fr.Parse.fr_line, prep_sentence s))
           (Config.split_on ". " fr.Parse.fr_value)
       in
       let clauses =
