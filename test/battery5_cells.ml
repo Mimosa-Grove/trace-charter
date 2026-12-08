@@ -186,7 +186,8 @@ let spelled_table =
   ]
 
 let spelled_oracle () =
-  Alcotest.(check int) "the independent spelling table carries 22 rows" 22
+  Alcotest.(check int)
+    "the independent spelling table carries 22 rows" 22
     (List.length spelled_table);
   Alcotest.(check bool)
     "the independent spelling table matches the locked lexicon" true
@@ -216,11 +217,13 @@ let differential rows =
     [
       ( "window",
         fun fam x ->
-          scope_charter ("the showcase order " ^ surface fam x)
+          scope_charter
+            ("the showcase order " ^ surface fam x)
             "The showcase order is out of scope." );
       ( "clause lead",
         fun fam x ->
-          scope_charter ("the fallback " ^ nsurface fam x)
+          scope_charter
+            ("the fallback " ^ nsurface fam x)
             "The fallback is deferred." );
       ( "clause tail",
         fun fam x ->
@@ -234,11 +237,13 @@ let differential rows =
             "The fallback is deferred." );
       ( "quoted span",
         fun fam x ->
-          scope_charter ("the note is \"" ^ surface fam x ^ "\"")
+          scope_charter
+            ("the note is \"" ^ surface fam x ^ "\"")
             "The note is out of scope." );
       ( "hedge window",
         fun _fam x ->
-          scope_charter ("the showcase order " ^ x ^ " currently deferred")
+          scope_charter
+            ("the showcase order " ^ x ^ " currently deferred")
             "The showcase order is out of scope." );
       ( "owner clause",
         fun fam x ->
@@ -263,13 +268,15 @@ let differential rows =
       let pin v =
         check_lines
           (synth_checks pin_dir
-             (pin_charter (Printf.sprintf "the tool %s pinned by this charter" v))
+             (pin_charter
+                (Printf.sprintf "the tool %s pinned by this charter" v))
              (synth_residue ()))
       in
       let raw = pin c and ctl = pin spelled in
       if raw <> ctl then (
         incr divergences;
-        Printf.printf "DIVERGENCE the pin claim class reads %s as %s\n" c spelled))
+        Printf.printf "DIVERGENCE the pin claim class reads %s as %s\n" c
+          spelled))
     rows;
   !divergences
 
@@ -288,7 +295,7 @@ let differential_mutants () =
     "the aren't -> are mutation turns the differential red" true
     (differential [ ("aren't", "are") ] > 0);
   let emptied =
-    match (try Ok (differential []) with Failure _ -> Error ()) with
+    match try Ok (differential []) with Failure _ -> Error () with
     | Error _ -> true
     | Ok _ -> false
   in
@@ -525,8 +532,7 @@ let am_subject_positions () =
 let suite =
   ( "battery5",
     [
-      Alcotest.test_case "the independent spelling oracle" `Quick
-        spelled_oracle;
+      Alcotest.test_case "the independent spelling oracle" `Quick spelled_oracle;
       Alcotest.test_case "the contraction differential" `Quick
         contraction_differential;
       Alcotest.test_case "the differential's mutant cells" `Quick

@@ -464,8 +464,7 @@ let nested_quoted_span () =
      in
      (not (Option.is_some (Config.find_sub "fallback" prepared)))
      && not (Option.is_some (Config.find_sub "deferred" prepared)));
-  expect_conflict
-    "a nested quote fires no conflict against the outer sentence"
+  expect_conflict "a nested quote fires no conflict against the outer sentence"
     "the note is \"the policy is \"the fallback is deferred\"\""
     "The note is out of scope."
 
