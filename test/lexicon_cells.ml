@@ -451,6 +451,29 @@ let contraction_quoted () =
     "a quoted contraction is blanked before the expansion reads it"
     "the note is \"isn't deferred\"" "The note is out of scope."
 
+(* The subject-position differential (QCK4-108): the expansion is not
+   position-dependent, so a contraction in a relative-clause subject
+   classifies as its spelled form. *)
+let subject_class () =
+  let claims scope =
+    conflicts (run (scope_charter scope "The fallback is deferred."))
+  in
+  List.iter
+    (fun (c, spelled) ->
+      let form x =
+        if List.mem c copula_fused then Printf.sprintf "%s deferred" x
+        else if List.mem c aux_have then Printf.sprintf "%s been deferred" x
+        else Printf.sprintf "%s stay deferred" x
+      in
+      let scope x =
+        Printf.sprintf "the fallback that %s is out of scope" (form x)
+      in
+      Alcotest.(check int)
+        (Printf.sprintf "the subject class reads %s as %s" c spelled)
+        (claims (scope spelled))
+        (claims (scope c)))
+    contractions_expected
+
 let suite =
   ( "lexicon-corpus",
     [
@@ -485,4 +508,6 @@ let suite =
         contraction_auxiliary;
       Alcotest.test_case "a quoted contraction is blanked before the expansion"
         `Quick contraction_quoted;
+      Alcotest.test_case "the subject class reads contractions as spelled"
+        `Quick subject_class;
     ] )
