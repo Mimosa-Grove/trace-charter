@@ -1222,9 +1222,25 @@ let check_dispositions ~registry ~charter_name ~charter ~residue_name ~residue =
     with
     | None -> []
     | Some fr ->
+        let value = fr.Parse.fr_value in
+        (* The owner is named by the prose form ("deferred to the") or
+           inline after the axis term ("deferred with owner the project
+           owner"); the axis list itself ("deferred with owner;") names
+           none (QCK-002). *)
+        let inline_owner =
+          let lowered = ascii_lower value in
+          match Config.find_sub "deferred with owner " lowered with
+          | Some at ->
+              let i = at + String.length "deferred with owner " in
+              i < String.length lowered
+              && lowered.[i] >= 'a'
+              && lowered.[i] <= 'z'
+          | None -> false
+        in
         if
-          contains_ci fr.Parse.fr_value "deferred with owner"
-          && not (contains_ci fr.Parse.fr_value "deferred to the")
+          contains_ci value "deferred with owner"
+          && (not (contains_ci value "deferred to the"))
+          && not inline_owner
         then
           [
             mk "disposition-uniqueness" scope charter_name fr.Parse.fr_line

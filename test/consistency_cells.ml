@@ -890,6 +890,36 @@ let clause_split_s8 () =
         (check_count c "two dispositions"))
     sentences
 
+(* The inline-owner cell: a deferral whose value names its owner inline
+   ("deferred with owner the project owner") is not "no sentence names its
+   owner" (QCK-002). The axis-list form with no owner prose stays flagged. *)
+let owner_inline () =
+  let dir = Filename.concat temp_dir "owner-inline" in
+  Sys.mkdir dir 0o755;
+  let c =
+    synth_checks dir
+      (scope_charter
+         "the showcase order is deferred with owner the project owner"
+         "The showcase order is out of scope.")
+      (synth_residue ())
+  in
+  Alcotest.(check int)
+    "the inline owner form names no owner check" 0
+    (check_count c "no sentence names its owner");
+  let dir2 = Filename.concat temp_dir "owner-inline-axis" in
+  Sys.mkdir dir2 0o755;
+  let c2 =
+    synth_checks dir2
+      (scope_charter
+         "in scope, non-goal, deferred with owner; routing: named owner. \
+          The           capability stack is in scope."
+         "The showcase order is out of scope.")
+      (synth_residue ())
+  in
+  Alcotest.(check int)
+    "the axis list with no owner prose stays flagged" 1
+    (check_count c2 "no sentence names its owner")
+
 (* The non-path-root cell: a root value that is not a path records one
    problem (QCI-007; probe D11). *)
 let non_path_root () =
@@ -994,6 +1024,9 @@ let suite =
         "an under-filled row names one problem and no consumer reads the table"
         `Quick underfilled_row;
       Alcotest.test_case "a non-path root is named" `Quick non_path_root;
+      Alcotest.test_case
+        "a deferral that names its owner inline fires no owner check" `Quick
+        owner_inline;
       Alcotest.test_case "a section 8 later clause attaches to its own subject"
         `Quick clause_split_s8;
     ] )
