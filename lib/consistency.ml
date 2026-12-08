@@ -57,7 +57,9 @@ let load_manifest path =
             match Config.jstring v with
             | Some r ->
                 if Filename.is_relative r then Filename.concat dir r else r
-            | None -> dir)
+            | None ->
+                add_problem "root" "the manifest root value is not a path";
+                dir)
         | None -> dir
       in
       let documents =
@@ -114,14 +116,14 @@ let load_manifest path =
                   | Some v -> Config.jstring v
                   | None -> None
                 in
-                let columns =
+                let columns, columns_ok =
                   match Config.jfield entry "columns" with
                   | Some (Config.JList cs) ->
                       if
                         List.for_all
                           (fun c -> Option.is_some (Config.jstring c))
                           cs
-                      then List.filter_map Config.jstring cs
+                      then (List.filter_map Config.jstring cs, true)
                       else (
                         (match name with
                         | Some n ->
@@ -134,12 +136,14 @@ let load_manifest path =
                             add_problem "tables"
                               "the manifest declares a table column that is \
                                not a name");
-                        List.filter_map Config.jstring cs)
-                  | _ -> []
+                        (* The declared names do not map onto the row
+                           cells; the table carries no usable columns. *)
+                        ([], false))
+                  | _ -> ([], true)
                 in
                 match (name, p) with
                 | Some name, Some p ->
-                    if columns = [] then
+                    if columns = [] && columns_ok then
                       add_problem name
                         (Printf.sprintf
                            "the manifest names table %s and declares no columns"
@@ -161,20 +165,33 @@ let load_manifest path =
                       | Some t ->
                           List.filter_map
                             (fun line ->
+                              let raw_cells = String.split_on_char '\t' line in
                               let line = Config.trim line in
                               if line = "" then None
                               else
                                 let cells = String.split_on_char '\t' line in
-                                Some
-                                  (List.mapi
-                                     (fun i c ->
-                                       let key =
-                                         match List.nth_opt columns i with
-                                         | Some n -> n
-                                         | None -> string_of_int i
-                                       in
-                                       (key, Config.trim c))
-                                     cells))
+                                if
+                                  columns_ok && columns <> []
+                                  && List.length raw_cells < List.length columns
+                                then (
+                                  add_problem name
+                                    (Printf.sprintf
+                                       "the manifest table %s carries a row \
+                                        with %d cells for %d declared columns"
+                                       name (List.length raw_cells)
+                                       (List.length columns));
+                                  None)
+                                else
+                                  Some
+                                    (List.mapi
+                                       (fun i c ->
+                                         let key =
+                                           match List.nth_opt columns i with
+                                           | Some n -> n
+                                           | None -> string_of_int i
+                                         in
+                                         (key, Config.trim c))
+                                       cells))
                             (String.split_on_char '\n' t)
                     in
                     Some (name, rows)
@@ -220,6 +237,10 @@ let document m role =
 
 let table m name =
   match List.assoc_opt name m.m_tables with Some rows -> rows | None -> []
+
+(* A manifest table with a recorded problem is not read: the consumers
+   skip instead of misreading shifted or missing cells (QCI-005). *)
+let table_failed manifest name = List.mem_assoc name manifest.m_problems
 
 let tables_prefix m prefix =
   List.filter_map
@@ -388,21 +409,32 @@ let subset a b = List.for_all (fun t -> List.mem t b) a
 let overlap a b =
   List.fold_left (fun n t -> if List.mem t b then n + 1 else n) 0 a
 
+(* Id matching is token-boundary anchored (QCI-004): an id starts at a
+   non-identifier character or the string's start and ends at one, so the
+   id inside a longer token ("MQGS-999", "SP1") is no id. *)
+let is_ident_char c =
+  (c >= 'a' && c <= 'z')
+  || (c >= 'A' && c <= 'Z')
+  || (c >= '0' && c <= '9')
+  || c = '_' || c = '-'
+
 let qgs_ids s =
   let n = String.length s in
   let out = ref [] in
   let i = ref 0 in
-  while !i + 4 <= n do
-    if String.sub s !i 4 = "QGS-" then (
+  while !i + 5 <= n do
+    let start_ok = !i = 0 || not (is_ident_char s.[!i - 1]) in
+    if start_ok && s.[!i] = 'Q' && String.sub s !i 4 = "QGS-" then (
       let j = ref (!i + 4) in
       while !j < n && s.[!j] >= '0' && s.[!j] <= '9' && !j - (!i + 4) < 4 do
         incr j
       done;
       let len = !j - (!i + 4) in
-      let terminated = !j >= n || not (s.[!j] >= '0' && s.[!j] <= '9') in
-      if len >= 1 && len <= 4 && terminated then
+      let terminated = !j >= n || not (is_ident_char s.[!j]) in
+      if len >= 1 && terminated then (
         out := String.sub s !i (!j - !i) :: !out;
-      i := !j)
+        i := !j)
+      else incr i)
     else incr i
   done;
   List.rev !out
@@ -411,13 +443,19 @@ let pin_ids s =
   let n = String.length s in
   let out = ref [] in
   let i = ref 0 in
-  while !i + 1 < n do
-    (if s.[!i] = 'P' && s.[!i + 1] >= '1' && s.[!i + 1] <= '9' then
-       let terminated =
-         !i + 2 >= n || not (s.[!i + 2] >= '0' && s.[!i + 2] <= '9')
-       in
-       if terminated then out := ("P" ^ String.make 1 s.[!i + 1]) :: !out);
-    incr i
+  while !i + 2 <= n do
+    let start_ok = !i = 0 || not (is_ident_char s.[!i - 1]) in
+    if start_ok && s.[!i] = 'P' && s.[!i + 1] >= '1' && s.[!i + 1] <= '9' then (
+      let j = ref (!i + 1) in
+      while !j < n && s.[!j] >= '0' && s.[!j] <= '9' do
+        incr j
+      done;
+      let terminated = !j >= n || not (is_ident_char s.[!j]) in
+      if terminated then (
+        out := String.sub s !i (!j - !i) :: !out;
+        i := !j)
+      else incr i)
+    else incr i
   done;
   List.rev !out
 
@@ -538,29 +576,31 @@ let check_coverage ~charter ~residue_name ~residue ~manifest =
          @ [ residue; Config.section_text charter 8 ]))
   in
   let dependency_checks =
-    List.filter_map
-      (fun row ->
-        let set_ = field row "set" in
-        let dep = field row "dependency" in
-        let cover = field row "covering_surface" in
-        if cover = "" || contains_ci covered cover then None
-        else
-          let section =
-            let rec loop = function
-              | [] -> 1
-              | (_, h) :: rest ->
-                  if contains_ci h set_ then find_line residue set_
-                  else loop rest
+    if table_failed manifest "dependencies" then []
+    else
+      List.filter_map
+        (fun row ->
+          let set_ = field row "set" in
+          let dep = field row "dependency" in
+          let cover = field row "covering_surface" in
+          if cover = "" || contains_ci covered cover then None
+          else
+            let section =
+              let rec loop = function
+                | [] -> 1
+                | (_, h) :: rest ->
+                    if contains_ci h set_ then find_line residue set_
+                    else loop rest
+              in
+              loop (List.map (fun r -> (r.rr_section, r.rr_heading)) res)
             in
-            loop (List.map (fun r -> (r.rr_section, r.rr_heading)) res)
-          in
-          Some
-            (mk "coverage-completeness" dep residue_name section
-               (Printf.sprintf
-                  "the %s census names %s and no capability row, residue row \
-                   or exclusion carries %s"
-                  set_ dep cover)))
-      (table manifest "dependencies")
+            Some
+              (mk "coverage-completeness" dep residue_name section
+                 (Printf.sprintf
+                    "the %s census names %s and no capability row, residue row \
+                     or exclusion carries %s"
+                    set_ dep cover)))
+        (table manifest "dependencies")
   in
   let boundary_checks =
     let cap6 =
@@ -693,13 +733,19 @@ let check_citations ~registry ~charter_name ~charter ~residue_name ~residue
       decls
   in
   let failed_decls =
+    (* The decls set is read only when every table entry loaded; an
+       unnamed entry records under "tables" (QCI-006). *)
     List.exists
       (fun (slot, _) ->
-        String.length slot >= 6 && String.sub slot 0 6 = "decls-")
+        slot = "tables"
+        || (String.length slot >= 6 && String.sub slot 0 6 = "decls-"))
       manifest.m_problems
   in
   let file_checks =
-    if failed "census" || failed "census-chonky" || failed_decls then []
+    if
+      failed "census" || failed "census-chonky" || failed "attribution"
+      || failed_decls
+    then []
     else
       List.concat_map
         (fun r ->
@@ -753,55 +799,60 @@ let check_citations ~registry ~charter_name ~charter ~residue_name ~residue
   in
   let required = table manifest "required-citations" in
   let required_checks =
-    let fill_slots =
-      List.filter_map
-        (fun row ->
-          let kind = field row "kind" in
-          if kind = "fill" then Some (field row "name", field row "keyword")
-          else None)
-        required
-    in
-    let cap_slots =
-      List.filter_map
-        (fun row ->
-          let kind = field row "kind" in
-          if kind = "capability" then
-            Some (field row "name", field row "keyword")
-          else None)
-        required
-    in
-    let fill_checks =
-      List.filter_map
-        (fun (slot, keyword) ->
-          match fill_row registry charter slot with
-          | None -> None
-          | Some fr ->
-              if contains_ci fr.Parse.fr_evidence keyword then None
-              else
-                Some
-                  (mk "citation-resolution" slot charter_name fr.Parse.fr_line
-                     (Printf.sprintf
-                        "the evidence cell cites no declared source that \
-                         carries %s"
-                        keyword)))
-        fill_slots
-    in
-    let cap_checks =
-      List.filter_map
-        (fun (name, keyword) ->
-          match List.find_opt (fun r -> contains_ci (rcell r 0) name) caps with
-          | None -> None
-          | Some row ->
-              if contains_ci (rcell row 2) keyword then None
-              else
-                Some
-                  (mk "citation-resolution" name charter_name row.ml_line
-                     (Printf.sprintf
-                        "the capability cites no survey source that carries %s"
-                        keyword)))
-        cap_slots
-    in
-    fill_checks @ cap_checks
+    if failed "required-citations" then []
+    else
+      let fill_slots =
+        List.filter_map
+          (fun row ->
+            let kind = field row "kind" in
+            if kind = "fill" then Some (field row "name", field row "keyword")
+            else None)
+          required
+      in
+      let cap_slots =
+        List.filter_map
+          (fun row ->
+            let kind = field row "kind" in
+            if kind = "capability" then
+              Some (field row "name", field row "keyword")
+            else None)
+          required
+      in
+      let fill_checks =
+        List.filter_map
+          (fun (slot, keyword) ->
+            match fill_row registry charter slot with
+            | None -> None
+            | Some fr ->
+                if contains_ci fr.Parse.fr_evidence keyword then None
+                else
+                  Some
+                    (mk "citation-resolution" slot charter_name fr.Parse.fr_line
+                       (Printf.sprintf
+                          "the evidence cell cites no declared source that \
+                           carries %s"
+                          keyword)))
+          fill_slots
+      in
+      let cap_checks =
+        List.filter_map
+          (fun (name, keyword) ->
+            match
+              List.find_opt (fun r -> contains_ci (rcell r 0) name) caps
+            with
+            | None -> None
+            | Some row ->
+                if contains_ci (rcell row 2) keyword then None
+                else
+                  Some
+                    (mk "citation-resolution" name charter_name row.ml_line
+                       (Printf.sprintf
+                          "the capability cites no survey source that carries \
+                           %s"
+                          keyword)))
+          cap_slots
+      in
+      fill_checks @ cap_checks
   in
   let artefact_checks =
     if failed "survey-artefacts" then []
@@ -826,30 +877,32 @@ let check_citations ~registry ~charter_name ~charter ~residue_name ~residue
   in
   let results = table manifest "survey-results" in
   let result_checks =
-    match results with
-    | row :: _ -> (
-        let uncoded = field row "uncoded" in
-        let flat =
-          String.concat " "
-            (List.map (fun l -> l.Config.ltext) (Config.lines_of residue))
-        in
-        let line = find_line residue "one ranked code" in
-        let sentence =
-          List.find_opt
-            (fun s -> contains_ci s "one ranked code per file")
-            (Config.split_on ". " flat)
-        in
-        match sentence with
-        | Some s when (not (contains_ci s "except")) && uncoded <> "0" ->
-            [
-              mk "citation-resolution" "residue-source" residue_name line
-                (Printf.sprintf
-                   "the source-limit sentence claims one ranked code per file \
-                    and the survey records %s file(s) with no code"
-                   uncoded);
-            ]
-        | _ -> [])
-    | [] -> []
+    if failed "survey-results" then []
+    else
+      match results with
+      | row :: _ -> (
+          let uncoded = field row "uncoded" in
+          let flat =
+            String.concat " "
+              (List.map (fun l -> l.Config.ltext) (Config.lines_of residue))
+          in
+          let line = find_line residue "one ranked code" in
+          let sentence =
+            List.find_opt
+              (fun s -> contains_ci s "one ranked code per file")
+              (Config.split_on ". " flat)
+          in
+          match sentence with
+          | Some s when (not (contains_ci s "except")) && uncoded <> "0" ->
+              [
+                mk "citation-resolution" "residue-source" residue_name line
+                  (Printf.sprintf
+                     "the source-limit sentence claims one ranked code per \
+                      file and the survey records %s file(s) with no code"
+                     uncoded);
+              ]
+          | _ -> [])
+      | [] -> []
   in
   coverage_checks @ resolution_checks @ file_checks @ required_checks
   @ artefact_checks @ result_checks
@@ -864,10 +917,12 @@ let owner_of rest =
   else if contains_ci rest "spec set's own authors own" then "authors"
   else ""
 
-(* The negation family: a status phrase under a not/never negation is no
-   claim. The scan reads a small window before each phrase, so compounds
-   ("not currently deferred", "no longer a non-goal") fall in the same
-   family. QCF-001; QCH-001. *)
+(* The negation family. A phrase occurrence is a claim only when its own
+   context carries no negation: the text from the fragment's start to the
+   occurrence, and the token that carries the phrase. The scan drops
+   trailing hedge words and matches the negation forms as a suffix, so a
+   negation governs its own clause and not the whole value (QCI-001,
+   QCI-002; the window scan is QCH-001). *)
 let hedge_words =
   [
     "the";
@@ -885,9 +940,15 @@ let hedge_words =
     "anymore";
   ]
 
-let negation_words = [ "not"; "never"; "no" ]
+let negation_words =
+  [ "not"; "never"; "no"; "nowhere"; "neither"; "nor"; "none"; "nothing" ]
 
-let ends_in_negation window =
+(* A multi-word negation is a preposition, "no" and any noun ("by no
+   means", "under no circumstances"), so the window needs no idiom list. *)
+let negation_preps =
+  [ "by"; "under"; "in"; "at"; "on"; "for"; "with"; "of"; "about" ]
+
+let window_words window =
   let b = Buffer.create 16 in
   let out = ref [] in
   String.iter
@@ -899,37 +960,55 @@ let ends_in_negation window =
         Buffer.clear b))
     window;
   if Buffer.length b > 0 then out := Buffer.contents b :: !out;
-  let rec first = function
-    | w :: rest -> if List.mem w hedge_words then first rest else Some w
-    | [] -> None
-  in
-  match first !out with Some w -> List.mem w negation_words | None -> false
+  !out
 
-let negated_before hay phrase =
+let ends_in_negation window =
+  let rec drop = function
+    | w :: rest when List.mem w hedge_words -> drop rest
+    | ws -> ws
+  in
+  match drop (window_words window) with
+  | [] -> false
+  | last :: rest -> (
+      if List.mem last negation_words then true
+      else
+        match rest with
+        | "no" :: prep :: _ -> List.mem prep negation_preps
+        | _ -> false)
+
+(* An occurrence of [phrase] is a claim when its own prefix, from the
+   fragment's start to the occurrence, carries no negation. One negated
+   occurrence drops no other claim in the same value (QCI-002). *)
+let unnegated_occurrence hay phrase =
   let s = ascii_lower hay in
   let plen = String.length phrase in
   let n = String.length s in
   let rec loop i =
     if i + plen > n then false
     else if String.sub s i plen = phrase then
-      if ends_in_negation (String.sub s (max 0 (i - 40)) (min 40 i)) then true
-      else loop (i + 1)
+      if ends_in_negation (String.sub s 0 i) then loop (i + plen) else true
     else loop (i + 1)
   in
   loop 0
 
+let status_phrases =
+  [
+    ("non-goal", "excluded");
+    ("out of scope", "excluded");
+    ("in scope", "included");
+    ("deferred", "deferred");
+  ]
+
 let status_of rest =
-  let negated = negated_before rest in
+  (* "not in scope" is itself an exclusion (QCE-007). *)
   if contains_ci rest "not in scope" then "excluded"
-  else if
-    negated "deferred" || negated "non-goal" || negated "out of scope"
-    || negated "in scope"
-  then ""
-  else if contains_ci rest "non-goal" then "excluded"
-  else if contains_ci rest "out of scope" then "excluded"
-  else if contains_ci rest "in scope" then "included"
-  else if contains_ci rest "deferred" then "deferred"
-  else ""
+  else
+    let rec pick = function
+      | [] -> ""
+      | (phrase, status) :: tl ->
+          if unnegated_occurrence rest phrase then status else pick tl
+    in
+    pick status_phrases
 
 let claims_of_sentence ~line sentence =
   let sentence = Config.trim sentence in
@@ -1014,13 +1093,17 @@ let s21_clauses ~registry charter =
           (Config.split_on ". " fr.Parse.fr_value)
       in
       let clauses =
+        (* A clause is the negation's scope (QCI-002): the semicolon
+           splits the value like the comma and the "and". *)
         List.concat_map
           (fun (line, sentence) ->
             List.concat_map
               (fun part -> [ (line, part) ])
               (List.concat_map
                  (fun piece -> Config.split_on " and " piece)
-                 (Config.split_on ", " sentence)))
+                 (List.concat_map
+                    (fun piece -> Config.split_on ", " piece)
+                    (Config.split_on "; " sentence))))
           sentences
       in
       ( List.concat_map (fun (line, s) -> claims_of_sentence ~line s) clauses,
@@ -1155,26 +1238,28 @@ let check_bindings ~registry ~charter_name ~charter ~manifest =
     if Config.has_prefix "the " s then Config.slice s 4 (String.length s) else s
   in
   let slot_checks =
-    List.filter_map
-      (fun row ->
-        let clause = normalize (rcell row 0) in
-        let slot = rcell row 1 in
-        match
-          List.find_opt
-            (fun b -> normalize (field b "clause") = clause)
-            bindings
-        with
-        | Some b ->
-            let bound = field b "slot" in
-            if bound <> "" && bound <> slot then
-              Some
-                (mk "binding-resolution" slot charter_name row.ml_line
-                   (Printf.sprintf
-                      "the clause binds to %s and the declared binding is %s"
-                      slot bound))
-            else None
-        | None -> None)
-      routing
+    if table_failed manifest "bindings" then []
+    else
+      List.filter_map
+        (fun row ->
+          let clause = normalize (rcell row 0) in
+          let slot = rcell row 1 in
+          match
+            List.find_opt
+              (fun b -> normalize (field b "clause") = clause)
+              bindings
+          with
+          | Some b ->
+              let bound = field b "slot" in
+              if bound <> "" && bound <> slot then
+                Some
+                  (mk "binding-resolution" slot charter_name row.ml_line
+                     (Printf.sprintf
+                        "the clause binds to %s and the declared binding is %s"
+                        slot bound))
+              else None
+          | None -> None)
+        routing
   in
   let fill_slots =
     List.map
@@ -1193,16 +1278,18 @@ let check_bindings ~registry ~charter_name ~charter ~manifest =
       routing
   in
   let clause_checks =
-    List.filter_map
-      (fun row ->
-        let slot = field row "slot" in
-        if List.exists (fun r -> rcell r 1 = slot) routing then None
-        else
-          Some
-            (mk "binding-resolution" slot charter_name 1
-               (Printf.sprintf "the settled clause %s carries no routing row"
-                  (field row "clause"))))
-      (table manifest "clause-rows")
+    if table_failed manifest "clause-rows" then []
+    else
+      List.filter_map
+        (fun row ->
+          let slot = field row "slot" in
+          if List.exists (fun r -> rcell r 1 = slot) routing then None
+          else
+            Some
+              (mk "binding-resolution" slot charter_name 1
+                 (Printf.sprintf "the settled clause %s carries no routing row"
+                    (field row "clause"))))
+        (table manifest "clause-rows")
   in
   let reason_checks =
     List.filter_map
@@ -1291,52 +1378,54 @@ let check_tension ~charter_name ~charter =
 (* ---------- 7. deviation markers ---------- *)
 
 let check_deviation ~charter_name ~charter ~manifest =
-  let caps = capability_rows charter in
-  let ranks = table manifest "stack-rank" in
-  let rank_of name =
-    match
-      List.find_opt (fun r -> contains_ci name (field r "capability")) ranks
-    with
-    | Some r -> int_of_string_opt (field r "rank")
-    | None -> None
-  in
-  let ranked =
-    List.filter_map
-      (fun row ->
-        match rank_of (rcell row 0) with
-        | Some n -> Some (n, rcell row 0, row.ml_line)
-        | None -> None)
-      caps
-  in
-  let rec inversion = function
-    | [] -> None
-    | (n, name, _) :: rest -> (
-        let later = List.find_opt (fun (m, _, _) -> m < n) rest in
-        match later with
-        | Some (m, name2, _) -> Some (n, name, m, name2)
-        | None -> inversion rest)
-  in
-  match inversion ranked with
-  | None -> []
-  | Some (n, name, m, name2) ->
-      let marked =
-        List.exists
-          (fun l ->
-            contains_ci l.Config.ltext "deviation"
-            && (contains_ci l.Config.ltext "ranking"
-               || contains_ci l.Config.ltext "order"
-               || contains_ci l.Config.ltext "stack"))
-          (Config.lines_of charter)
-      in
-      if marked then []
-      else
-        [
-          mk "deviation-markers" "SC1" charter_name 1
-            (Printf.sprintf
-               "the stack places %s (rank %d) before %s (rank %d) and records \
-                no deviation reason"
-               name n name2 m);
-        ]
+  if table_failed manifest "stack-rank" then []
+  else
+    let caps = capability_rows charter in
+    let ranks = table manifest "stack-rank" in
+    let rank_of name =
+      match
+        List.find_opt (fun r -> contains_ci name (field r "capability")) ranks
+      with
+      | Some r -> int_of_string_opt (field r "rank")
+      | None -> None
+    in
+    let ranked =
+      List.filter_map
+        (fun row ->
+          match rank_of (rcell row 0) with
+          | Some n -> Some (n, rcell row 0, row.ml_line)
+          | None -> None)
+        caps
+    in
+    let rec inversion = function
+      | [] -> None
+      | (n, name, _) :: rest -> (
+          let later = List.find_opt (fun (m, _, _) -> m < n) rest in
+          match later with
+          | Some (m, name2, _) -> Some (n, name, m, name2)
+          | None -> inversion rest)
+    in
+    match inversion ranked with
+    | None -> []
+    | Some (n, name, m, name2) ->
+        let marked =
+          List.exists
+            (fun l ->
+              contains_ci l.Config.ltext "deviation"
+              && (contains_ci l.Config.ltext "ranking"
+                 || contains_ci l.Config.ltext "order"
+                 || contains_ci l.Config.ltext "stack"))
+            (Config.lines_of charter)
+        in
+        if marked then []
+        else
+          [
+            mk "deviation-markers" "SC1" charter_name 1
+              (Printf.sprintf
+                 "the stack places %s (rank %d) before %s (rank %d) and \
+                  records no deviation reason"
+                 name n name2 m);
+          ]
 
 (* ---------- 8. self-consistent evidence ---------- *)
 
@@ -1387,29 +1476,33 @@ let check_evidence ~registry ~charter_name ~charter ~manifest:_manifest =
         | None -> None
         | Some fr ->
             let v = ascii_lower fr.Parse.fr_value in
-            (* A "pinned" occurrence under a not/never negation is no
-               claim (QCH-002). *)
-            let has_unnegated_pin s =
+            (* A "pinned" occurrence is a claim only when its own context
+               carries no negation: the text before it and a negating
+               prefix on its own token. One negated occurrence drops no
+               neighbour claim (QCI-003; the window scan is QCH-002). *)
+            let claims_pin s =
               let n = String.length s in
               let rec loop i =
                 if i + 6 > n then false
                 else if String.sub s i 6 = "pinned" then
-                  if ends_in_negation (String.sub s (max 0 (i - 40)) (min 40 i))
-                  then loop (i + 6)
+                  let prefixed =
+                    let check pre =
+                      let l = String.length pre in
+                      i >= l && String.sub s (i - l) l = pre
+                    in
+                    check "un-" || check "un" || check "non-" || check "non"
+                  in
+                  if prefixed || ends_in_negation (String.sub s 0 i) then
+                    loop (i + 6)
                   else true
                 else loop (i + 1)
               in
               loop 0
             in
-            let claims_pin =
-              has_unnegated_pin v
-              && (not (has_sub "unpinned" v))
-              && not (has_sub "no tool pin" v)
-            in
             let has_pin_row =
               has_sub "tool" pin_text || has_sub "producer" pin_text
             in
-            if claims_pin && not has_pin_row then
+            if claims_pin v && not has_pin_row then
               Some
                 (mk "self-consistent-evidence" slot charter_name
                    fr.Parse.fr_line

@@ -239,6 +239,8 @@ let truncation () =
     "the long id fails to resolve instead of crediting its prefix" 1
     (check_count c "QGS-1234")
 
+(* The two-digit-pin cell: a two-digit pin id reads as a pin reference
+   (QCI-004; the one-digit scanner is the strong arm's finding). *)
 let pin_guard () =
   let dir = Filename.concat temp_dir "pin-guard" in
   Sys.mkdir dir 0o755;
@@ -262,7 +264,7 @@ let pin_guard () =
       ~residue:"" ~registry ~manifest
   in
   Alcotest.(check bool)
-    "a two-digit pin form names no declared pin" true
+    "a two-digit pin form reads as a pin reference" false
     (has c "self-consistent-evidence" "does not declare")
 
 let negation () =
@@ -577,6 +579,306 @@ let decls_vanished () =
     "the vanished decls table fires no attribution check" 0
     (check_count bad "names no file that the census attributes")
 
+(* The multi-word-negation cell: a status phrase under a multi-word or
+   unlisted negation is no claim, so the section 8 exclusion makes no
+   false conflict (QCI-001; probes D1f, D1g, D2d, D2g). The bare forms
+   of probes D1a to D1d and D2f stay the controls. *)
+let negation_multiword () =
+  let forms =
+    [
+      "the showcase order is at present not deferred";
+      "the showcase order is by design not deferred";
+      "the showcase order is by no means deferred";
+      "the showcase order is under no circumstances deferred";
+      "the showcase order is nowhere deferred";
+      "the showcase order is no longer deferred";
+      "the showcase order is neither deferred nor excluded";
+    ]
+  in
+  List.iteri
+    (fun i scope ->
+      let dir = Filename.concat temp_dir (Printf.sprintf "neg-mw-%d" i) in
+      Sys.mkdir dir 0o755;
+      let charter =
+        Printf.sprintf
+          "## 2. The stack\n\n\
+           | capability | admits | evidence |\n\
+           | --- | --- | --- |\n\
+           | cap a | text | none |\n\n\
+           | GOT-S21 | scope: %s | agent; section 1 | FILLED |\n\n\
+           ## 8. The exclusions\n\n\
+           The showcase order is out of scope.\n"
+          scope
+      in
+      let c = synth_checks dir charter (synth_residue ()) in
+      Alcotest.(check bool)
+        (Printf.sprintf "the negated scope form %s makes no conflict" scope)
+        false
+        (has c "disposition-uniqueness" "two dispositions"))
+    forms
+
+(* The negation-after cell: a trailing negated phrase does not erase the
+   unnegated claim in the same value (QCI-001; probe D2c). The deferred
+   claim stands and the conflict with section 8 fires. *)
+let negation_after () =
+  let dir = Filename.concat temp_dir "negation-after" in
+  Sys.mkdir dir 0o755;
+  let charter =
+    "## 2. The stack\n\n\
+     | capability | admits | evidence |\n\
+     | --- | --- | --- |\n\
+     | cap a | text | none |\n\n\
+     | GOT-S21 | scope: the showcase order is deferred, not out of scope | \
+     agent; section 1 | FILLED |\n\n\
+     ## 8. The exclusions\n\n\
+     The showcase order is out of scope.\n"
+  in
+  let c = synth_checks dir charter (synth_residue ()) in
+  Alcotest.(check bool)
+    "the unnegated claim survives the trailing negated phrase" true
+    (has c "disposition-uniqueness" "two dispositions")
+
+(* The per-clause cell: one negated clause drops no later affirmative
+   clause's claim (QCI-002; probe D2e). The semicolon splits the scope
+   value like the comma and the "and". *)
+let negation_per_clause () =
+  let dir = Filename.concat temp_dir "negation-per-clause" in
+  Sys.mkdir dir 0o755;
+  let charter =
+    "## 2. The stack\n\n\
+     | capability | admits | evidence |\n\
+     | --- | --- | --- |\n\
+     | cap a | text | none |\n\n\
+     | GOT-S21 | scope: the fast path is not deferred; the showcase order is \
+     deferred | agent; section 1 | FILLED |\n\n\
+     ## 8. The exclusions\n\n\
+     The showcase order is out of scope.\n"
+  in
+  let c = synth_checks dir charter (synth_residue ()) in
+  Alcotest.(check bool)
+    "the affirmative clause's claim survives the negated clause" true
+    (has c "disposition-uniqueness" "two dispositions")
+
+(* The pin-neighbour cell: an unpinned neighbour drops no unnegated pin
+   claim in the same value (QCI-003; probe D3a). *)
+let pin_neighbor_claim () =
+  let dir = Filename.concat temp_dir "pin-neighbor" in
+  Sys.mkdir dir 0o755;
+  let charter =
+    "## 2. The stack\n\n\
+     | capability | admits | evidence |\n\
+     | --- | --- | --- |\n\
+     | cap a | text | none |\n\n\
+     | GOT-S13 | pins: the qocq tool is unpinned and the Quint producer is \
+     pinned by version | agent; section 13 | FILLED |\n"
+  in
+  let c = synth_checks dir charter (synth_residue ()) in
+  Alcotest.(check bool)
+    "the unnegated pin claim survives the unpinned neighbour" true
+    (has c "self-consistent-evidence" "claims a tool pin")
+
+(* The token-boundary cell: an id inside a longer token is no id (QCI-004;
+   probes D6a, D7a). "MQGS-999" hides no survey id, "see SP1" hides no
+   pin id. *)
+let token_boundaries () =
+  let dir = Filename.concat temp_dir "token-boundaries" in
+  Sys.mkdir dir 0o755;
+  let _ =
+    write_temp dir "findings.tsv" "QGS-001\tthe surface\tinstrument\tcon\n"
+  in
+  let _ =
+    synth_manifest dir
+      "{:name \"findings\" :path \"findings.tsv\" :columns [\"id\" \"surface\" \
+       \"disposition\" \"constructs\"]}"
+      ""
+  in
+  let run_with charter =
+    let manifest =
+      match Consistency.load_manifest (Filename.concat dir "sources.jdn") with
+      | Some m -> m
+      | None -> failwith "the token-boundary manifest did not load"
+    in
+    Consistency.run ~charter_name:"synthetic-charter.md" ~charter
+      ~residue_name:"synthetic-residue.md" ~residue:"" ~registry ~manifest
+  in
+  let c1 =
+    run_with
+      "## 2. The stack\n\n\
+       | capability | admits | evidence |\n\
+       | --- | --- | --- |\n\
+       | cap a | text | MQGS-999 |\n"
+  in
+  Alcotest.(check int)
+    "an id inside a longer token names no false resolution" 0
+    (check_count c1 "does not resolve");
+  let decision citation =
+    Printf.sprintf
+      "## 2. The stack\n\n\
+       | capability | admits | evidence |\n\
+       | --- | --- | --- |\n\
+       | cap a | text | none |\n\n\
+       ## 13. The pins\n\n\
+       | id | decision | axis | criterion | verdict | citation |\n\
+       | --- | --- | --- | --- | --- | --- |\n\
+       | D1 | the layer is a non-goal | x | none | none | %s |\n"
+      citation
+  in
+  let c2 = run_with (decision "see SP1") in
+  Alcotest.(check bool)
+    "a pin-shaped fragment inside a longer token declares nothing" true
+    (has c2 "self-consistent-evidence" "does not declare")
+
+(* The column-shift cell: a table with a broken column records one
+   problem and no consumer reads the table (QCI-005; probe D4). *)
+let column_shift () =
+  let dir = Filename.concat temp_dir "column-shift" in
+  Sys.mkdir dir 0o755;
+  let _ = write_temp dir "deps.tsv" "the set\tsomething\tzzz\tcap a\n" in
+  let _ = write_temp dir "residue.md" "## 1. The residue\n" in
+  let charter =
+    "## 2. The stack\n\n\
+     | capability | admits | evidence |\n\
+     | --- | --- | --- |\n\
+     | cap a | text | none |\n"
+  in
+  let _ =
+    write_temp dir "sources.jdn"
+      "{:root \".\" :documents {:residue \"residue.md\"} :tables [{:name \
+       \"dependencies\" :path \"deps.tsv\" :columns [\"set\" 9 \"dependency\" \
+       \"covering_surface\"]}]}"
+  in
+  let manifest =
+    match Consistency.load_manifest (Filename.concat dir "sources.jdn") with
+    | Some m -> m
+    | None -> failwith "the column-shift manifest did not load"
+  in
+  let c =
+    Consistency.run ~charter_name:"synthetic-charter.md" ~charter
+      ~residue_name:"residue.md" ~residue:"" ~registry ~manifest
+  in
+  Alcotest.(check int)
+    "the broken column records one problem" 1
+    (check_count c "is not a name");
+  Alcotest.(check int)
+    "the shifted columns fire no coverage check" 0
+    (check_count c "and no capability row")
+
+(* The unnamed-decls cell: a decls table entry with no name records one
+   problem and the decls consumers skip (QCI-006; probe D5b). *)
+let decls_unnamed () =
+  let dir = Filename.concat temp_dir "decls-unnamed" in
+  Sys.mkdir dir 0o755;
+  let _ =
+    write_temp dir "findings.tsv" "QGS-001\tthe surface\tinstrument\tmodule\n"
+  in
+  let _ = write_temp dir "attribution.tsv" "module\n" in
+  let _ =
+    write_temp dir "census-constructs.tsv"
+      "specs/hotshot/other.qnt\tmodule\t5\n"
+  in
+  let _ =
+    write_temp dir "census-decls-hotshot.tsv"
+      "specs/hotshot/communication.qnt\tmodule\t1\n"
+  in
+  let residue =
+    "## 1. The hotshot residue\n\n\
+     | item | a | b | status |\n\
+     | --- | --- | --- | --- |\n\
+     | row one | QGS-001 | specs/hotshot/communication.qnt | deferred |\n"
+  in
+  let _ = write_temp dir "residue.md" residue in
+  let charter =
+    "## 2. The stack\n\n\
+     | capability | admits | evidence |\n\
+     | --- | --- | --- |\n\
+     | cap a | text | none |\n"
+  in
+  let _ =
+    synth_manifest dir
+      "{:name \"findings\" :path \"findings.tsv\" :columns [\"id\" \"surface\" \
+       \"disposition\" \"constructs\"]} {:name \"attribution\" :path \
+       \"attribution.tsv\" :columns [\"construct\"]} {:name \"census\" :path \
+       \"census-constructs.tsv\" :columns [\"file\" \"construct\" \"count\"]} \
+       {:path \"census-decls-hotshot.tsv\" :columns [\"file\" \"kind\" \
+       \"count\"]}"
+      ":residue \"residue.md\""
+  in
+  let manifest =
+    match Consistency.load_manifest (Filename.concat dir "sources.jdn") with
+    | Some m -> m
+    | None -> failwith "the unnamed-decls manifest did not load"
+  in
+  let c =
+    Consistency.run ~charter_name:"synthetic-charter.md" ~charter
+      ~residue_name:"residue.md" ~residue ~registry ~manifest
+  in
+  Alcotest.(check int)
+    "the unnamed table entry records one problem" 1
+    (check_count c "carries no name");
+  Alcotest.(check int)
+    "the unnamed table entry fires no attribution check" 0
+    (check_count c "names no file that the census attributes")
+
+(* The under-filled-row cell: a row with fewer cells than declared
+   columns records one problem and no consumer reads the table (QCI-007;
+   probe D10). *)
+let underfilled_row () =
+  let dir = Filename.concat temp_dir "underfilled-row" in
+  Sys.mkdir dir 0o755;
+  let _ = write_temp dir "findings.tsv" "QGS-001\n" in
+  let _ = write_temp dir "residue.md" "## 1. The residue\n" in
+  let charter =
+    "## 2. The stack\n\n\
+     | capability | admits | evidence |\n\
+     | --- | --- | --- |\n\
+     | cap a | text | none |\n"
+  in
+  let _ =
+    synth_manifest dir
+      "{:name \"findings\" :path \"findings.tsv\" :columns [\"id\" \"surface\" \
+       \"disposition\" \"constructs\"]}"
+      ":residue \"residue.md\""
+  in
+  let manifest =
+    match Consistency.load_manifest (Filename.concat dir "sources.jdn") with
+    | Some m -> m
+    | None -> failwith "the under-filled-row manifest did not load"
+  in
+  let c =
+    Consistency.run ~charter_name:"synthetic-charter.md" ~charter
+      ~residue_name:"residue.md" ~residue:"" ~registry ~manifest
+  in
+  Alcotest.(check int)
+    "the under-filled row records one problem" 1
+    (check_count c "cells for 4 declared columns");
+  Alcotest.(check int)
+    "the under-filled row fires no coverage check" 0
+    (check_count c "is a survey finding and no capability row")
+
+(* The non-path-root cell: a root value that is not a path records one
+   problem (QCI-007; probe D11). *)
+let non_path_root () =
+  let dir = Filename.concat temp_dir "non-path-root" in
+  Sys.mkdir dir 0o755;
+  let _ = write_temp dir "residue.md" "## 1. The residue\n" in
+  let _ =
+    write_temp dir "sources.jdn"
+      "{:root 7 :documents {:residue \"residue.md\"} :tables []}"
+  in
+  let manifest =
+    match Consistency.load_manifest (Filename.concat dir "sources.jdn") with
+    | Some m -> m
+    | None -> failwith "the non-path-root manifest did not load"
+  in
+  let c =
+    Consistency.run ~charter_name:"synthetic-charter.md"
+      ~charter:(synth_charter ()) ~residue_name:"residue.md" ~residue:""
+      ~registry ~manifest
+  in
+  Alcotest.(check bool)
+    "a root value that is not a path is named" true
+    (has c "citation-resolution" "root value is not a path")
+
 let render () =
   let check =
     {
@@ -618,7 +920,7 @@ let suite =
       Alcotest.test_case "an unknown id cited twice resolves once" `Quick edges;
       Alcotest.test_case "a long id is not credited to its prefix" `Quick
         truncation;
-      Alcotest.test_case "a two-digit pin form names no declared pin" `Quick
+      Alcotest.test_case "a two-digit pin form reads as a pin reference" `Quick
         pin_guard;
       Alcotest.test_case "not a non-goal is not an exclusion" `Quick negation;
       Alcotest.test_case "vanished sources are named" `Quick load_problems;
@@ -636,4 +938,25 @@ let suite =
         `Quick manifest_shapes;
       Alcotest.test_case "a vanished decls table fires no attribution check"
         `Quick decls_vanished;
+      Alcotest.test_case "a multi-word negation makes no conflict" `Quick
+        negation_multiword;
+      Alcotest.test_case
+        "the unnegated claim survives a trailing negated phrase" `Quick
+        negation_after;
+      Alcotest.test_case "the affirmative clause survives a negated clause"
+        `Quick negation_per_clause;
+      Alcotest.test_case
+        "the unnegated pin claim survives an unpinned neighbour" `Quick
+        pin_neighbor_claim;
+      Alcotest.test_case "ids inside longer tokens name nothing" `Quick
+        token_boundaries;
+      Alcotest.test_case
+        "a broken column names one problem and no consumer reads the table"
+        `Quick column_shift;
+      Alcotest.test_case "an unnamed table entry skips the decls consumers"
+        `Quick decls_unnamed;
+      Alcotest.test_case
+        "an under-filled row names one problem and no consumer reads the table"
+        `Quick underfilled_row;
+      Alcotest.test_case "a non-path root is named" `Quick non_path_root;
     ] )
