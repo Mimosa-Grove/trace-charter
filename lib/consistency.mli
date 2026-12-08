@@ -41,3 +41,12 @@ val run :
     applies the eight checks and returns their CHECK lines in canonical order.
     The registry is accepted for symmetry with the form classes and is not read.
 *)
+
+val prep_sentence : string -> string
+(** [prep_sentence sentence] returns the sentence blanked of quoted spans and
+    expanded. Every claim reader consumes the prepared form, in the ruling's
+    order: blanking first, expansion second. *)
+
+val expand_contractions : string -> string
+(** [expand_contractions s] rewrites every contraction table row to its spelled
+    form on word boundaries. *)

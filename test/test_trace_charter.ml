@@ -30,5 +30,6 @@ let () =
       Instrument_cells.suite;
       Consistency_cells.suite;
       Lexicon_cells.suite;
+      Bench_cells.suite;
       One_copy.suite;
     ]

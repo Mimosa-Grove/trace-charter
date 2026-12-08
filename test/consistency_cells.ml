@@ -677,6 +677,66 @@ let pin_neighbor_claim () =
     "the unnegated pin claim survives the unpinned neighbour" true
     (has c "self-consistent-evidence" "claims a tool pin")
 
+(* The pin-claim differential (QCK4-101): the pin reader is the second
+   negation surface, so every contraction lexeme and its spelled form
+   classify identically in the pin class. The spelled form is the control;
+   a divergence is the mis-scan the raw form makes. *)
+let pin_charter value =
+  "## 2. The stack\n\n\
+   | capability | admits | evidence |\n\
+   | --- | --- | --- |\n\
+   | cap a | text | none |\n\n\
+   | GOT-S14 | oracle: external; unit: values. "
+  ^ value
+  ^ " | agent; section 13 | FILLED |\n\n\
+     ## 13. Pins and sources\n\n\
+     | pin | revision | blob or commit |\n\
+     | --- | --- | --- |\n\
+     | P1 the grammar | 0.1.0 | abc |\n"
+
+let pin_differential name pairs =
+  let dir = Filename.concat temp_dir name in
+  Sys.mkdir dir 0o755;
+  List.iter
+    (fun (c, spelled) ->
+      let raw =
+        has
+          (synth_checks dir
+             (pin_charter (Printf.sprintf "the tool %s pinned by this charter" c))
+             (synth_residue ()))
+          "self-consistent-evidence" "claims a tool pin"
+      in
+      let control =
+        has
+          (synth_checks dir
+             (pin_charter
+                (Printf.sprintf "the tool %s pinned by this charter" spelled))
+             (synth_residue ()))
+          "self-consistent-evidence" "claims a tool pin"
+      in
+      Alcotest.(check bool)
+        (Printf.sprintf "the pin class reads %s as %s" c spelled)
+        control raw)
+    pairs
+
+let pin_contraction_differential () =
+  pin_differential "pin-differential" Lexicon.contractions
+
+(* The missing-contraction differential (QCK4-104): the six negation
+   contractions the table misses. At the pre-landing tip the raw form
+   mis-scans in the pin class where the spelled form does not; after the
+   rows land the two classify identically. *)
+let pin_missing_contraction_differential () =
+  pin_differential "pin-missing-differential"
+    [
+      ("needn't", "need not");
+      ("mightn't", "might not");
+      ("oughtn't", "ought not");
+      ("daren't", "dare not");
+      ("shan't", "shall not");
+      ("ain't", "am not");
+    ]
+
 (* The token-boundary cell: an id inside a longer token is no id (QCI-004;
    probes D6a, D7a). "MQGS-999" hides no survey id, "see SP1" hides no
    pin id. *)
@@ -1079,4 +1139,10 @@ let suite =
         owner_inline;
       Alcotest.test_case "a section 8 later clause attaches to its own subject"
         `Quick clause_split_s8;
+      Alcotest.test_case
+        "the pin class reads every contraction as its spelled form" `Quick
+        pin_contraction_differential;
+      Alcotest.test_case
+        "the pin class reads the six missing contractions as spelled" `Quick
+        pin_missing_contraction_differential;
     ] )
