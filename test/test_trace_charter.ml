@@ -31,5 +31,6 @@ let () =
       Consistency_cells.suite;
       Lexicon_cells.suite;
       Bench_cells.suite;
+      Battery5_cells.suite;
       One_copy.suite;
     ]

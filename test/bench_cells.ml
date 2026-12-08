@@ -49,26 +49,33 @@ let fixtures =
     ]
 
 let bench_cell () =
-  let rounds = 5 in
+  (* Sys.time's tick is ~10ms and one fixture pass costs ~35-44ms, so a
+     single-pass round quantises; each timed round runs the fixture list
+     ten times to put the round cost far above the tick. *)
+  let rounds = 3 and passes = 10 in
   let best_expand = ref max_float in
   let best_prep = ref max_float in
   for _r = 1 to rounds do
     let t0 = Sys.time () in
-    List.iter (fun s -> ignore (Consistency.expand_contractions s)) fixtures;
+    for _p = 1 to passes do
+      List.iter (fun s -> ignore (Consistency.expand_contractions s)) fixtures
+    done;
     let dt = Sys.time () -. t0 in
     if dt < !best_expand then best_expand := dt;
     let t0 = Sys.time () in
-    List.iter (fun s -> ignore (Consistency.prep_sentence s)) fixtures;
+    for _p = 1 to passes do
+      List.iter (fun s -> ignore (Consistency.prep_sentence s)) fixtures
+    done;
     let dt = Sys.time () -. t0 in
     if dt < !best_prep then best_prep := dt
   done;
   let n = List.length fixtures in
-  Printf.printf "BENCH expand %.0f ns/line (%d lines, min of %d)\n"
-    (!best_expand *. 1e9 /. float n)
-    n rounds;
-  Printf.printf "BENCH prep %.0f ns/line (%d lines, min of %d)\n"
-    (!best_prep *. 1e9 /. float n)
-    n rounds;
+  Printf.printf "BENCH expand %.0f ns/line (%d lines, min of %d x %d passes)\n"
+    (!best_expand *. 1e9 /. float (n * passes))
+    n rounds passes;
+  Printf.printf "BENCH prep %.0f ns/line (%d lines, min of %d x %d passes)\n"
+    (!best_prep *. 1e9 /. float (n * passes))
+    n rounds passes;
   Alcotest.(check bool) "the bench ran its fixtures" true (n > 0)
 
 let suite =
