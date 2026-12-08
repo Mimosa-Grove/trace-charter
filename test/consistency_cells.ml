@@ -855,6 +855,41 @@ let underfilled_row () =
     "the under-filled row fires no coverage check" 0
     (check_count c "is a survey finding and no capability row")
 
+(* One scope fill row against one section 8 sentence. *)
+let scope_charter scope s8 =
+  Printf.sprintf
+    "## 2. The stack\n\n\
+     | capability | admits | evidence |\n\
+     | --- | --- | --- |\n\
+     | cap a | text | none |\n\n\
+     | GOT-S21 | scope: %s | agent; section 1 | FILLED |\n\n\
+     ## 8. The exclusions\n\n\
+     %s\n"
+    scope s8
+
+(* The section-8 clause cell: the clause split of the scope value (QCI-002)
+   governs every claim reader (QCK-001). A later clause's status phrase
+   attaches to its own subject, not to the sentence's first subject. *)
+let clause_split_s8 () =
+  let scope = "the showcase order is deferred with owner the project owner" in
+  let sentences =
+    [
+      "The showcase order is not deferred; the fallback is out of scope.";
+      "The showcase order is deferred and the fallback is out of scope.";
+      "The showcase order is deferred; the fallback is out of scope.";
+    ]
+  in
+  List.iteri
+    (fun i s8 ->
+      let dir = Filename.concat temp_dir (Printf.sprintf "clause-s8-%d" i) in
+      Sys.mkdir dir 0o755;
+      let c = synth_checks dir (scope_charter scope s8) (synth_residue ()) in
+      Alcotest.(check int)
+        (Printf.sprintf "the later clause names no conflict in %d" (i + 1))
+        0
+        (check_count c "two dispositions"))
+    sentences
+
 (* The non-path-root cell: a root value that is not a path records one
    problem (QCI-007; probe D11). *)
 let non_path_root () =
@@ -959,4 +994,6 @@ let suite =
         "an under-filled row names one problem and no consumer reads the table"
         `Quick underfilled_row;
       Alcotest.test_case "a non-path root is named" `Quick non_path_root;
+      Alcotest.test_case "a section 8 later clause attaches to its own subject"
+        `Quick clause_split_s8;
     ] )

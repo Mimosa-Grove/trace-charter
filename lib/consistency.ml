@@ -1056,9 +1056,23 @@ let split_sentences text =
           (Config.split_on ". " t))
     (Config.lines_of text)
 
+(* A clause is the negation's scope (QCI-002): the semicolon splits the
+   sentence like the comma and the "and". Every claim reader splits the
+   same way, so a claim belongs to its clause and carries its own subject
+   (QCK-001). *)
+let clauses_of_sentence sentence =
+  List.concat_map
+    (fun piece -> Config.split_on " and " piece)
+    (List.concat_map
+       (fun piece -> Config.split_on ", " piece)
+       (Config.split_on "; " sentence))
+
 let claims_in text =
   List.concat_map
-    (fun (line, s) -> claims_of_sentence ~line s)
+    (fun (line, s) ->
+      List.concat_map
+        (fun part -> claims_of_sentence ~line part)
+        (clauses_of_sentence s))
     (split_sentences text)
 
 let related a b =
@@ -1093,17 +1107,11 @@ let s21_clauses ~registry charter =
           (Config.split_on ". " fr.Parse.fr_value)
       in
       let clauses =
-        (* A clause is the negation's scope (QCI-002): the semicolon
-           splits the value like the comma and the "and". *)
         List.concat_map
           (fun (line, sentence) ->
             List.concat_map
               (fun part -> [ (line, part) ])
-              (List.concat_map
-                 (fun piece -> Config.split_on " and " piece)
-                 (List.concat_map
-                    (fun piece -> Config.split_on ", " piece)
-                    (Config.split_on "; " sentence))))
+              (clauses_of_sentence sentence))
           sentences
       in
       ( List.concat_map (fun (line, s) -> claims_of_sentence ~line s) clauses,
