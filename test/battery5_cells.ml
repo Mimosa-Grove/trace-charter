@@ -115,7 +115,29 @@ let has checks class_ fragment =
 let copula_fused = [ "isn't"; "aren't"; "wasn't"; "weren't"; "ain't" ]
 let aux_have = [ "hasn't"; "haven't"; "hadn't" ]
 
+(* The curly apostrophe glyph (U+2019). The QCK6-104 ruling makes the
+   expansion match both marks, so the oracle carries a curly variant of
+   every straight pair. The glyph transform is spelled here once. *)
+let curly = "\xE2\x80\x99"
+let is_curly c = Option.is_some (Config.find_sub curly c)
+let curly_of c = String.concat curly (String.split_on_char '\'' c)
+
+let straighten c =
+  let b = Buffer.create (String.length c) in
+  let n = String.length c in
+  let i = ref 0 in
+  while !i < n do
+    if !i + 3 <= n && String.sub c !i 3 = curly then (
+      Buffer.add_char b '\'';
+      i := !i + 3)
+    else (
+      Buffer.add_char b c.[!i];
+      incr i)
+  done;
+  Buffer.contents b
+
 let family c =
+  let c = straighten c in
   if List.mem c copula_fused then `copula_fused
   else if List.mem c aux_have then `aux_have
   else `do_support
@@ -183,18 +205,58 @@ let spelled_table =
     ("daren't", "dare not");
     ("shan't", "shall not");
     ("ain't", "am not");
+    (* The curly-apostrophe variants, added under the QCK6-104 ruling
+       (owner, 2026-12-08): the expansion matches both marks. *)
+    ("isn\xE2\x80\x99t", "is not");
+    ("aren\xE2\x80\x99t", "are not");
+    ("wasn\xE2\x80\x99t", "was not");
+    ("weren\xE2\x80\x99t", "were not");
+    ("don\xE2\x80\x99t", "do not");
+    ("doesn\xE2\x80\x99t", "does not");
+    ("didn\xE2\x80\x99t", "did not");
+    ("can\xE2\x80\x99t", "can not");
+    ("won\xE2\x80\x99t", "will not");
+    ("shouldn\xE2\x80\x99t", "should not");
+    ("wouldn\xE2\x80\x99t", "would not");
+    ("couldn\xE2\x80\x99t", "could not");
+    ("mustn\xE2\x80\x99t", "must not");
+    ("hasn\xE2\x80\x99t", "has not");
+    ("haven\xE2\x80\x99t", "have not");
+    ("hadn\xE2\x80\x99t", "had not");
+    ("needn\xE2\x80\x99t", "need not");
+    ("mightn\xE2\x80\x99t", "might not");
+    ("oughtn\xE2\x80\x99t", "ought not");
+    ("daren\xE2\x80\x99t", "dare not");
+    ("shan\xE2\x80\x99t", "shall not");
+    ("ain\xE2\x80\x99t", "am not");
   ]
 
 let spelled_oracle () =
+  let straight_rows =
+    List.filter (fun (c, _) -> not (is_curly c)) spelled_table
+  in
+  let curly_rows = List.filter (fun (c, _) -> is_curly c) spelled_table in
   Alcotest.(check int)
-    "the independent spelling table carries 22 rows" 22
+    "the independent spelling table carries 22 straight rows" 22
+    (List.length straight_rows);
+  Alcotest.(check int)
+    "the independent spelling table carries 22 curly variants" 22
+    (List.length curly_rows);
+  Alcotest.(check int)
+    "the independent spelling table carries 44 rows" 44
     (List.length spelled_table);
   Alcotest.(check bool)
-    "the independent spelling table matches the locked lexicon" true
-    (List.length spelled_table = List.length Lexicon.contractions
+    "the straight rows match the locked lexicon" true
+    (List.length straight_rows = List.length Lexicon.contractions
     && List.for_all2
          (fun (c1, s1) (c2, s2) -> c1 = c2 && s1 = s2)
-         spelled_table Lexicon.contractions)
+         straight_rows Lexicon.contractions);
+  Alcotest.(check bool)
+    "each curly variant is its straight pair with the curly mark" true
+    (List.length curly_rows = List.length straight_rows
+    && List.for_all2
+         (fun (c1, s1) (c2, s2) -> c2 = curly_of c1 && s1 = s2)
+         straight_rows curly_rows)
 
 let ensure_pin_dir () =
   if not (Sys.file_exists pin_dir) then Sys.mkdir pin_dir 0o755
@@ -282,7 +344,7 @@ let differential rows =
 
 let contraction_differential () =
   Alcotest.(check int)
-    "the contraction differential reports 0 divergences over 176 cells" 0
+    "the contraction differential reports 0 divergences over 352 cells" 0
     (differential spelled_table)
 
 (* The mutant cells (QCK5S-001). The strong arm's evidence: the landed
@@ -474,6 +536,35 @@ let adversarial_owner () =
     "the axis list with no owner prose stays flagged" 1
     (owners "the showcase order is deferred with owner; routing: named owner.")
 
+(* The dual-mark apostrophe expansion (QCK6-104 ruling): a curly
+   contraction reads as its spelled control and as its straight twin. *)
+let pin_count value =
+  ensure_pin_dir ();
+  count
+    (synth_checks pin_dir
+       (pin_charter ("the tool " ^ value ^ " pinned by this charter"))
+       (synth_residue ()))
+    "claims a tool pin"
+
+let dual_mark_expansion () =
+  Alcotest.(check int)
+    "a curly-apostrophe contraction reads as its spelled control"
+    (pin_count "is not")
+    (pin_count "isn\xE2\x80\x99t");
+  Alcotest.(check int)
+    "the straight and curly marks read the same pin claim" (pin_count "isn't")
+    (pin_count "isn\xE2\x80\x99t");
+  Alcotest.(check int)
+    "the curly contraction reads as its spelled control in the window"
+    (conflicts
+       (run
+          (scope_charter "the showcase order is not deferred"
+             "The showcase order is out of scope.")))
+    (conflicts
+       (run
+          (scope_charter "the showcase order isn\xE2\x80\x99t deferred"
+             "The showcase order is out of scope.")))
+
 let pin_range_quoted () =
   let charter citation =
     "## 2. The stack\n\n\
@@ -542,5 +633,7 @@ let suite =
       Alcotest.test_case "the fresh adversarial sentences" `Quick adversarial;
       Alcotest.test_case "the clause-final owner forms" `Quick adversarial_owner;
       Alcotest.test_case "the quoted pin ranges" `Quick pin_range_quoted;
+      Alcotest.test_case "the dual-mark apostrophe expansion" `Quick
+        dual_mark_expansion;
       Alcotest.test_case "the am subject positions" `Quick am_subject_positions;
     ] )

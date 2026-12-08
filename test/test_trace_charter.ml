@@ -33,5 +33,6 @@ let () =
       Bench_cells.suite;
       Battery5_cells.suite;
       Battery6_cells.suite;
+      Battery6batch_cells.suite;
       One_copy.suite;
     ]

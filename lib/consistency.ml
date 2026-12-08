@@ -961,17 +961,68 @@ let status_of rest =
     in
     pick Lexicon.status_phrases
 
-(* Quoted text is attribution, not the outer sentence's claim (QCJ2-007). *)
-(* QCJ2-007: quoted text is attribution, and the whole span between the
-   outer pair is quoted. The blanker pairs the outer marks - the first
-   quote with the last - so a nested span blanks to the matching outer
-   mark instead of toggling live again at an inner quote. *)
+(* Quoted text is attribution, not the outer sentence's claim (QCJ2-007).
+   The blanker covers the quote classes as spans: the ASCII double and
+   single marks and the curly classes U+201C/201D and U+2018/2019
+   (QCK6-002 and QCK6-102 rulings). Spans pair per class, each opening
+   mark with the next mark of its class, so a live claim between two
+   separate spans stays live (QCK6-101 ruling). An apostrophe inside a
+   token is a word character, not a mark, for both the straight and the
+   curly glyph (QCK6-001, QCK6-104). *)
 let strip_quoted s =
+  let n = String.length s in
   let b = Bytes.of_string s in
-  (match (String.index_opt s '"', String.rindex_opt s '"') with
-  | Some first, Some last when first < last ->
-      Bytes.fill b first (last - first + 1) ' '
-  | _ -> ());
+  let wordish i =
+    i >= 0 && i < n
+    &&
+    let c = s.[i] in
+    (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')
+  in
+  let begins i pat =
+    i >= 0
+    && i + String.length pat <= n
+    && String.sub s i (String.length pat) = pat
+  in
+  let curly_right_single = "\xE2\x80\x99" in
+  let blank from upto =
+    if from >= 0 && from <= upto && upto < n then
+      Bytes.fill b from (upto - from + 1) ' '
+  in
+  (* The directionless classes: each mark alternates open and close. *)
+  let blank_alternating is_mark =
+    let open_pos = ref None in
+    for i = 0 to n - 1 do
+      if is_mark i then
+        match !open_pos with
+        | None -> open_pos := Some i
+        | Some first ->
+            blank first i;
+            open_pos := None
+    done
+  in
+  blank_alternating (fun i -> s.[i] = '"');
+  blank_alternating (fun i ->
+      s.[i] = '\'' && not (wordish (i - 1) && wordish (i + 1)));
+  (* The directional curly classes: an opener pairs with the next closer. *)
+  let blank_directional open_mark close_mark close_ok =
+    let open_pos = ref None in
+    let i = ref 0 in
+    while !i < n do
+      if begins !i open_mark then (
+        if !open_pos = None then open_pos := Some !i;
+        i := !i + String.length open_mark)
+      else if begins !i close_mark && close_ok !i then (
+        (match !open_pos with
+        | Some first -> blank first (!i + String.length close_mark - 1)
+        | None -> ());
+        open_pos := None;
+        i := !i + String.length close_mark)
+      else incr i
+    done
+  in
+  blank_directional "\xE2\x80\x9C" "\xE2\x80\x9D" (fun _ -> true);
+  blank_directional "\xE2\x80\x98" curly_right_single (fun i ->
+      not (wordish (i - 1) && wordish (i + 3)));
   Bytes.to_string b
 
 (* The contraction expansion (owner ruling 2026-12-08): a negation-bearing
@@ -984,9 +1035,16 @@ let strip_quoted s =
 let expand_contractions s =
   let lower = ascii_lower s in
   let n = String.length s in
+  let begins i pat =
+    i >= 0
+    && i + String.length pat <= n
+    && String.sub s i (String.length pat) = pat
+  in
+  let curly_apostrophe = "\xE2\x80\x99" in
   (* An apostrophe is a word character only inside a token: a quote mark
      beside the token is a boundary, so a contraction quoted with single
-     marks still expands (QCK6-001). *)
+     marks still expands (QCK6-001). The token-internal apostrophe
+     accepts the straight mark and the curly glyph (QCK6-104). *)
   let wordish i =
     if i < 0 || i >= n then false
     else
@@ -997,25 +1055,38 @@ let expand_contractions s =
     if i < 0 || i >= n then false
     else if wordish i then true
     else if lower.[i] = '\'' then wordish (i - 1) && wordish (i + 1)
+    else if begins i curly_apostrophe then wordish (i - 1) && wordish (i + 3)
     else false
   in
   let b = Buffer.create n in
   let piece_start = ref 0 in
   let pos = ref 0 in
   let append from upto = Buffer.add_substring b s from (upto - from) in
-  let row_at at =
+  (* Dual-mark match: the row's straight apostrophe accepts the curly
+     glyph too, consuming its three bytes (QCK6-104). The returned length
+     is the bytes consumed in [s], not the row length. *)
+  let row_at pos =
+    let matches c =
+      let cl = String.length c in
+      let rec walk j k =
+        if j >= cl then Some (k - pos)
+        else if c.[j] = '\'' then
+          if k < n && lower.[k] = '\'' then walk (j + 1) (k + 1)
+          else if begins k curly_apostrophe then walk (j + 1) (k + 3)
+          else None
+        else if k < n && lower.[k] = c.[j] then walk (j + 1) (k + 1)
+        else None
+      in
+      walk 0 pos
+    in
     let rec try_rows = function
       | [] -> None
-      | (c, expansion) :: tl ->
-          let cl = String.length c in
-          let rec eq j = j >= cl || (lower.[at + j] = c.[j] && eq (j + 1)) in
-          if
-            at + cl <= n
-            && (not (is_word (at - 1)))
-            && (not (is_word (at + cl)))
-            && eq 0
-          then Some (cl, expansion)
-          else try_rows tl
+      | (c, expansion) :: tl -> (
+          match matches c with
+          | Some cl when (not (is_word (pos - 1))) && not (is_word (pos + cl))
+            ->
+              Some (cl, expansion)
+          | _ -> try_rows tl)
     in
     try_rows Lexicon.contractions
   in

@@ -451,20 +451,23 @@ let contraction_quoted () =
     "a quoted contraction is blanked before the expansion reads it"
     "the note is \"isn't deferred\"" "The note is out of scope."
 
-(* QCJ2-007: quoted text is attribution, and the whole span between the
-   outer pair is quoted. A nested quote blanks to the matching outer mark,
-   so the inner clause never reads as the outer sentence's claim. *)
+(* QCJ2-007 and the QCK6-101 ruling: quoted text is attribution. Spans
+   pair per class, each opening mark with the next mark of its class, so
+   two same-class spans leave the text between them live. A nested
+   same-class quote is two spans: the inner clause stays live. *)
 let nested_quoted_span () =
   Alcotest.(check bool)
-    "a nested quoted span blanks to the matching outer mark" true
+    "a nested same-class quote pairs per span and leaves the inner text live"
+    true
     (let prepared =
        Consistency.prep_sentence
          (Config.trim
             "the note is \"the policy is \"the fallback is deferred\"\"")
      in
-     (not (Option.is_some (Config.find_sub "fallback" prepared)))
-     && not (Option.is_some (Config.find_sub "deferred" prepared)));
-  expect_conflict "a nested quote fires no conflict against the outer sentence"
+     Option.is_some (Config.find_sub "fallback" prepared)
+     && Option.is_some (Config.find_sub "deferred" prepared));
+  expect_conflict ~want:1
+    "a nested same-class quote leaves the inner status live"
     "the note is \"the policy is \"the fallback is deferred\"\""
     "The note is out of scope."
 
