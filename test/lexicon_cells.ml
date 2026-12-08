@@ -451,6 +451,24 @@ let contraction_quoted () =
     "a quoted contraction is blanked before the expansion reads it"
     "the note is \"isn't deferred\"" "The note is out of scope."
 
+(* QCJ2-007: quoted text is attribution, and the whole span between the
+   outer pair is quoted. A nested quote blanks to the matching outer mark,
+   so the inner clause never reads as the outer sentence's claim. *)
+let nested_quoted_span () =
+  Alcotest.(check bool)
+    "a nested quoted span blanks to the matching outer mark" true
+    (let prepared =
+       Consistency.prep_sentence
+         (Config.trim
+            "the note is \"the policy is \"the fallback is deferred\"\"")
+     in
+     (not (Option.is_some (Config.find_sub "fallback" prepared)))
+     && not (Option.is_some (Config.find_sub "deferred" prepared)));
+  expect_conflict
+    "a nested quote fires no conflict against the outer sentence"
+    "the note is \"the policy is \"the fallback is deferred\"\""
+    "The note is out of scope."
+
 (* The subject-position differential (QCK4-108): the expansion is not
    position-dependent, so a contraction in a relative-clause subject
    classifies as its spelled form. *)
@@ -508,6 +526,8 @@ let suite =
         contraction_auxiliary;
       Alcotest.test_case "a quoted contraction is blanked before the expansion"
         `Quick contraction_quoted;
+      Alcotest.test_case "a nested quoted span blanks to the outer mark" `Quick
+        nested_quoted_span;
       Alcotest.test_case "the subject class reads contractions as spelled"
         `Quick subject_class;
     ] )

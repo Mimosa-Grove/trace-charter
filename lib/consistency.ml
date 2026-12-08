@@ -962,16 +962,16 @@ let status_of rest =
     pick Lexicon.status_phrases
 
 (* Quoted text is attribution, not the outer sentence's claim (QCJ2-007). *)
+(* QCJ2-007: quoted text is attribution, and the whole span between the
+   outer pair is quoted. The blanker pairs the outer marks - the first
+   quote with the last - so a nested span blanks to the matching outer
+   mark instead of toggling live again at an inner quote. *)
 let strip_quoted s =
   let b = Bytes.of_string s in
-  let inside = ref false in
-  String.iteri
-    (fun i c ->
-      if c = '"' then (
-        inside := not !inside;
-        Bytes.set b i ' ')
-      else if !inside then Bytes.set b i ' ')
-    s;
+  (match (String.index_opt s '"', String.rindex_opt s '"') with
+  | Some first, Some last when first < last ->
+      Bytes.fill b first (last - first + 1) ' '
+  | _ -> ());
   Bytes.to_string b
 
 (* The contraction expansion (owner ruling 2026-12-08): a negation-bearing
