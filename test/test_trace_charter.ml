@@ -32,5 +32,6 @@ let () =
       Lexicon_cells.suite;
       Bench_cells.suite;
       Battery5_cells.suite;
+      Battery6_cells.suite;
       One_copy.suite;
     ]

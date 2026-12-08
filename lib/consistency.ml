@@ -984,11 +984,20 @@ let strip_quoted s =
 let expand_contractions s =
   let lower = ascii_lower s in
   let n = String.length s in
-  let is_word i =
+  (* An apostrophe is a word character only inside a token: a quote mark
+     beside the token is a boundary, so a contraction quoted with single
+     marks still expands (QCK6-001). *)
+  let wordish i =
     if i < 0 || i >= n then false
     else
       let c = lower.[i] in
-      (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c = '\''
+      (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')
+  in
+  let is_word i =
+    if i < 0 || i >= n then false
+    else if wordish i then true
+    else if lower.[i] = '\'' then wordish (i - 1) && wordish (i + 1)
+    else false
   in
   let b = Buffer.create n in
   let piece_start = ref 0 in
