@@ -15,7 +15,7 @@
   {:cmd "sh -c 'TRACE_CHARTER_SWITCH=itf-clean sh run_tests.sh'"
    :marker "RESULT: pass"}
   "corpus"
-  {:cmd "sh -c 'opam exec --switch=itf-clean -- dune exec -- maintenance/spec_digest.exe && opam exec --switch=itf-clean -- dune exec -- maintenance/digest_oracle.exe && opam exec --switch=itf-clean -- dune exec -- maintenance/corpus_digest.exe tests/corpus && opam exec --switch=itf-clean -- dune exec -- maintenance/differential.exe fixtures fixtures/oracle/corpus-cases.txt && opam exec --switch=itf-clean -- dune exec -- maintenance/table_check_main.exe grammar.md fixtures/vendor/charter.md self' && echo 'CORPUS END-MARKER'"
+  {:cmd "sh -c 'opam exec --switch=itf-clean -- dune exec -- maintenance/spec_digest.exe && opam exec --switch=itf-clean -- dune exec -- maintenance/digest_oracle.exe && opam exec --switch=itf-clean -- dune exec -- maintenance/corpus_digest.exe tests/corpus && opam exec --switch=itf-clean -- dune exec -- maintenance/differential.exe fixtures fixtures/oracle/corpus-cases.txt && opam exec --switch=itf-clean -- dune exec -- maintenance/table_check_main.exe grammar.md fixtures/vendor/charter.md self && opam exec --switch=itf-clean -- dune exec -- maintenance/lexicon_digest.exe lexicons' && echo 'CORPUS END-MARKER'"
    :marker "CORPUS END-MARKER"}
   "triad"
   {:cmd "opam exec --switch=itf-clean -- dune exec -- maintenance/triad_check_main.exe doc README.md"

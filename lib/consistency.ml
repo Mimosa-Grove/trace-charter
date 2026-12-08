@@ -351,46 +351,6 @@ let find_line text needle =
 
 (* ---------- token helpers ---------- *)
 
-let stop_words =
-  [
-    "the";
-    "a";
-    "an";
-    "of";
-    "and";
-    "or";
-    "to";
-    "in";
-    "is";
-    "are";
-    "be";
-    "for";
-    "on";
-    "with";
-    "that";
-    "this";
-    "it";
-    "its";
-    "as";
-    "by";
-    "from";
-    "at";
-    "one";
-    "every";
-    "each";
-    "then";
-    "than";
-    "into";
-    "their";
-    "they";
-    "which";
-    "who";
-    "not";
-    "no";
-    "all";
-    "per";
-  ]
-
 let tokens s =
   let b = Buffer.create 24 in
   String.iter
@@ -402,7 +362,7 @@ let tokens s =
       else Buffer.add_char b ' ')
     s;
   String.split_on_char ' ' (Buffer.contents b)
-  |> List.filter (fun t -> t <> "" && not (List.mem t stop_words))
+  |> List.filter (fun t -> t <> "" && not (List.mem t Lexicon.stop_words))
 
 let subset a b = List.for_all (fun t -> List.mem t b) a
 
@@ -439,18 +399,24 @@ let qgs_ids s =
   done;
   List.rev !out
 
+let is_pin_ident_char c =
+  (c >= 'a' && c <= 'z')
+  || (c >= 'A' && c <= 'Z')
+  || (c >= '0' && c <= '9')
+  || c = '_'
+
 let pin_ids s =
   let n = String.length s in
   let out = ref [] in
   let i = ref 0 in
   while !i + 2 <= n do
-    let start_ok = !i = 0 || not (is_ident_char s.[!i - 1]) in
+    let start_ok = !i = 0 || not (is_pin_ident_char s.[!i - 1]) in
     if start_ok && s.[!i] = 'P' && s.[!i + 1] >= '1' && s.[!i + 1] <= '9' then (
       let j = ref (!i + 1) in
       while !j < n && s.[!j] >= '0' && s.[!j] <= '9' do
         incr j
       done;
-      let terminated = !j >= n || not (is_ident_char s.[!j]) in
+      let terminated = !j >= n || not (is_pin_ident_char s.[!j]) in
       if terminated then (
         out := String.sub s !i (!j - !i) :: !out;
         i := !j)
@@ -910,92 +876,21 @@ let check_citations ~registry ~charter_name ~charter ~residue_name ~residue
 (* ---------- 4. disposition uniqueness ---------- *)
 
 let owner_of rest =
-  if contains_ci rest "deferred to the project owner" then "owner"
-  else if contains_ci rest "deferred to the owner" then "owner"
-  else if contains_ci rest "owned by the spec sets' own authors" then "authors"
-  else if contains_ci rest "stays with the spec's own authors" then "authors"
-  else if contains_ci rest "spec set's own authors own" then "authors"
-  else ""
+  let rec pick = function
+    | [] -> ""
+    | (form, owner) :: tl ->
+        if owner <> "inline" && contains_ci rest form then owner else pick tl
+  in
+  pick Lexicon.owner_forms
 
 (* The negation family. A phrase occurrence is a claim only when its own
    context carries no negation: the text from the fragment's start to the
    occurrence, and the token that carries the phrase. The scan drops
    trailing hedge words and matches the negation forms as a suffix, so a
    negation governs its own clause and not the whole value (QCI-001,
-   QCI-002; the window scan is QCH-001). *)
-let hedge_words =
-  [
-    "the";
-    "a";
-    "an";
-    "in";
-    "of";
-    "to";
-    "still";
-    "currently";
-    "yet";
-    "ever";
-    "been";
-    "longer";
-    "anymore";
-    "whatsoever";
-  ]
-
-let negation_words =
-  [ "not"; "never"; "no"; "nowhere"; "neither"; "nor"; "none"; "nothing" ]
-
-(* A multi-word negation is a preposition, "no" and any noun ("by no
-   means", "under no circumstances"), so the window needs no idiom list. *)
-let negation_preps =
-  [
-    "by";
-    "under";
-    "in";
-    "at";
-    "on";
-    "for";
-    "with";
-    "of";
-    "about";
-    "amid";
-    "among";
-    "amongst";
-    "despite";
-    "absent";
-    "against";
-    "beyond";
-    "towards";
-    "following";
-    "pending";
-    "during";
-    "after";
-    "before";
-    "between";
-    "through";
-    "until";
-    "till";
-    "since";
-    "except";
-    "besides";
-    "toward";
-    "across";
-    "along";
-    "behind";
-    "below";
-    "beneath";
-    "beside";
-    "inside";
-    "outside";
-    "atop";
-    "via";
-    "per";
-    "given";
-    "concerning";
-    "regarding";
-    "within";
-    "without";
-  ]
-
+   QCI-002; the window scan is QCH-001). A negator at the fragment start
+   negates the whole fragment (QCJ2-001). The word classes are locked in
+   lexicons/. *)
 let window_words window =
   let b = Buffer.create 16 in
   let out = ref [] in
@@ -1012,17 +907,33 @@ let window_words window =
 
 let ends_in_negation window =
   let rec drop = function
-    | w :: rest when List.mem w hedge_words -> drop rest
+    | w :: rest when Lexicon.is_hedge w -> drop rest
     | ws -> ws
   in
   match drop (window_words window) with
   | [] -> false
-  | last :: rest -> (
-      if List.mem last negation_words then true
+  | last :: rest ->
+      if Lexicon.is_negator last then true
       else
-        match rest with
-        | "no" :: prep :: _ -> List.mem prep negation_preps
-        | _ -> false)
+        let rec no_prep = function
+          | "no" :: prep :: _ -> Lexicon.is_negation_prep prep
+          | _ :: tail -> no_prep tail
+          | [] -> false
+        in
+        no_prep rest
+
+let after_axis_label s =
+  match Config.find_sub ":" s with
+  | Some at -> Config.slice s (at + 1) (String.length s)
+  | None -> s
+
+let starts_in_negation window =
+  match List.rev (window_words (after_axis_label window)) with
+  | w :: _ -> Lexicon.is_negator w
+  | [] -> false
+
+let negated_context window =
+  starts_in_negation window || ends_in_negation window
 
 (* An occurrence of [phrase] is a claim when its own prefix, from the
    fragment's start to the occurrence, carries no negation. One negated
@@ -1034,18 +945,10 @@ let unnegated_occurrence hay phrase =
   let rec loop i =
     if i + plen > n then false
     else if String.sub s i plen = phrase then
-      if ends_in_negation (String.sub s 0 i) then loop (i + plen) else true
+      if negated_context (String.sub s 0 i) then loop (i + plen) else true
     else loop (i + 1)
   in
   loop 0
-
-let status_phrases =
-  [
-    ("non-goal", "excluded");
-    ("out of scope", "excluded");
-    ("in scope", "included");
-    ("deferred", "deferred");
-  ]
 
 let status_of rest =
   (* "not in scope" is itself an exclusion (QCE-007). *)
@@ -1056,42 +959,53 @@ let status_of rest =
       | (phrase, status) :: tl ->
           if unnegated_occurrence rest phrase then status else pick tl
     in
-    pick status_phrases
+    pick Lexicon.status_phrases
+
+(* Quoted text is attribution, not the outer sentence's claim (QCJ2-007). *)
+let strip_quoted s =
+  let b = Bytes.of_string s in
+  let inside = ref false in
+  String.iteri
+    (fun i c ->
+      if c = '"' then (
+        inside := not !inside;
+        Bytes.set b i ' ')
+      else if !inside then Bytes.set b i ' ')
+    s;
+  Bytes.to_string b
 
 let claims_of_sentence ~line sentence =
-  let sentence = Config.trim sentence in
-  match Config.find_sub " is " sentence with
-  | Some at ->
+  let sentence = strip_quoted (Config.trim sentence) in
+  let rec copula = function
+    | [] -> None
+    | c :: tl -> (
+        let needle = " " ^ c ^ " " in
+        match Config.find_sub needle sentence with
+        | Some at -> Some (needle, at)
+        | None -> copula tl)
+  in
+  match copula Lexicon.copulas with
+  | None -> []
+  | Some (needle, at) ->
       let subject = Config.slice sentence 0 at in
-      let rest = Config.slice sentence (at + 4) (String.length sentence) in
-      let status = status_of rest in
-      if status = "" then []
+      let rest =
+        Config.slice sentence
+          (at + String.length needle)
+          (String.length sentence)
+      in
+      if starts_in_negation subject then []
       else
-        [
-          {
-            cl_subject = subject;
-            cl_status = status;
-            cl_owner = owner_of rest;
-            cl_line = line;
-          };
-        ]
-  | None -> (
-      match Config.find_sub " stays " sentence with
-      | Some at ->
-          let subject = Config.slice sentence 0 at in
-          let rest = Config.slice sentence (at + 7) (String.length sentence) in
-          let status = status_of rest in
-          if status = "" then []
-          else
-            [
-              {
-                cl_subject = subject;
-                cl_status = status;
-                cl_owner = owner_of rest;
-                cl_line = line;
-              };
-            ]
-      | None -> [])
+        let status = status_of rest in
+        if status = "" then []
+        else
+          [
+            {
+              cl_subject = subject;
+              cl_status = status;
+              cl_owner = owner_of rest;
+              cl_line = line;
+            };
+          ]
 
 let split_sentences text =
   List.concat_map
@@ -1105,15 +1019,40 @@ let split_sentences text =
     (Config.lines_of text)
 
 (* A clause is the negation's scope (QCI-002): the semicolon splits the
-   sentence like the comma and the "and". Every claim reader splits the
-   same way, so a claim belongs to its clause and carries its own subject
-   (QCK-001). *)
+   sentence like the comma and the clause connectives. A word connective
+   splits only when the left side already carries a copula, so a compound
+   subject stays with its predicate (QCJ2-005). Every claim reader splits
+   the same way, so a claim belongs to its clause and carries its own
+   subject (QCK-001). *)
+let carries_copula piece =
+  List.exists
+    (fun c -> Config.find_sub (" " ^ c ^ " ") piece <> None)
+    Lexicon.copulas
+
+let split_sep ~guard sep s =
+  let rec loop piece_start search_from acc =
+    match Config.find_sub ~from:search_from sep s with
+    | None ->
+        let last = Config.slice s piece_start (String.length s) in
+        List.rev (last :: acc)
+    | Some at ->
+        let left = Config.slice s piece_start at in
+        if guard left then
+          loop (at + String.length sep) (at + String.length sep) (left :: acc)
+        else loop piece_start (at + 1) acc
+  in
+  loop 0 0 []
+
 let clauses_of_sentence sentence =
-  List.concat_map
-    (fun piece -> Config.split_on " and " piece)
-    (List.concat_map
-       (fun piece -> Config.split_on ", " piece)
-       (Config.split_on "; " sentence))
+  List.fold_left
+    (fun pieces c ->
+      List.concat_map
+        (fun piece ->
+          if c = ";" then split_sep ~guard:(fun _ -> true) (c ^ " ") piece
+          else if c = "," then split_sep ~guard:carries_copula (c ^ " ") piece
+          else split_sep ~guard:carries_copula (" " ^ c ^ " ") piece)
+        pieces)
+    [ sentence ] Lexicon.connectives
 
 let claims_in text =
   List.concat_map
@@ -1277,12 +1216,22 @@ let check_dispositions ~registry ~charter_name ~charter ~residue_name ~residue =
            none (QCK-002). *)
         let inline_owner =
           let lowered = ascii_lower value in
-          match Config.find_sub "deferred with owner " lowered with
+          match Config.find_sub "deferred with owner" lowered with
           | Some at ->
-              let i = at + String.length "deferred with owner " in
-              i < String.length lowered
-              && lowered.[i] >= 'a'
-              && lowered.[i] <= 'z'
+              let i = ref (at + String.length "deferred with owner") in
+              let n = String.length lowered in
+              while
+                !i < n && not (lowered.[!i] >= 'a' && lowered.[!i] <= 'z')
+              do
+                incr i
+              done;
+              if !i >= n then false
+              else
+                let tail = Config.slice lowered !i n in
+                List.exists
+                  (fun (form, owner) ->
+                    owner = "inline" && Config.has_prefix form tail)
+                  Lexicon.owner_forms
           | None -> false
         in
         if
@@ -1398,27 +1347,24 @@ let check_tension ~charter_name ~charter =
           }
           :: !claims
       in
-      (match Config.find_sub " is fixed" s with
-      | Some at -> add (Config.slice sentence 0 at) "fixed"
-      | None -> ());
-      (match Config.find_sub " is settled" s with
-      | Some at -> add (Config.slice sentence 0 at) "fixed"
-      | None -> ());
-      (match Config.find_sub " is decided" s with
-      | Some at -> add (Config.slice sentence 0 at) "fixed"
-      | None -> ());
-      (match Config.find_sub " is deferred" s with
-      | Some at -> add (Config.slice sentence 0 at) "deferred"
-      | None -> ());
-      match Config.find_sub "no rule decides" s with
-      | Some at ->
-          let tail = Config.slice sentence (at + 15) (String.length sentence) in
-          let words = tokens tail in
-          let subject =
-            String.concat " " (List.filteri (fun i _ -> i < 5) words)
-          in
-          add subject "deferred"
-      | None -> ())
+      List.iter
+        (fun (phrase, status) ->
+          match Config.find_sub (" " ^ phrase) s with
+          | Some at ->
+              let tail =
+                Config.slice sentence
+                  (at + 1 + String.length phrase)
+                  (String.length sentence)
+              in
+              let subject =
+                if phrase = "no rule decides" then
+                  let words = tokens tail in
+                  String.concat " " (List.filteri (fun i _ -> i < 5) words)
+                else Config.slice sentence 0 at
+              in
+              add subject status
+          | None -> ())
+        Lexicon.tension_forms)
     (split_sentences (Config.section_text charter 3)
     @ split_sentences (Config.section_text charter 4));
   List.iter

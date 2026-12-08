@@ -1,0 +1,10 @@
+# negators: the closed negation word class.
+# format: lexeme<TAB>provenance
+not	consistency.ml@c2aa2e7
+never	consistency.ml@c2aa2e7
+no	consistency.ml@c2aa2e7
+nowhere	consistency.ml@c2aa2e7
+neither	consistency.ml@c2aa2e7
+nor	consistency.ml@c2aa2e7
+none	consistency.ml@c2aa2e7
+nothing	consistency.ml@c2aa2e7

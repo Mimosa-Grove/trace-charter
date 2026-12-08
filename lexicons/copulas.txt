@@ -1,0 +1,7 @@
+# copulas: the linking forms that carry a status claim.
+# format: lexeme<TAB>provenance
+is	consistency.ml@c2aa2e7
+stays	consistency.ml@c2aa2e7
+are	QCJ2-006
+was	QCJ2-006
+has been	QCJ2-006

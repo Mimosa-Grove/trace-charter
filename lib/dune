@@ -1,3 +1,30 @@
 (library
  (name trace_charter)
  (public_name trace-charter))
+
+(rule
+ (target lexicon_data.ml)
+ (deps
+  ../lexicons/stop-words.txt
+  ../lexicons/negators.txt
+  ../lexicons/hedges.txt
+  ../lexicons/negation-preps.txt
+  ../lexicons/copulas.txt
+  ../lexicons/clause-connectives.txt
+  ../lexicons/status-phrases.txt
+  ../lexicons/tension-forms.txt
+  ../lexicons/owner-forms.txt)
+ (action
+  (with-stdout-to
+   lexicon_data.ml
+   (run
+    %{exe:../maintenance/lexicon_gen.exe}
+    %{dep:../lexicons/stop-words.txt}
+    %{dep:../lexicons/negators.txt}
+    %{dep:../lexicons/hedges.txt}
+    %{dep:../lexicons/negation-preps.txt}
+    %{dep:../lexicons/copulas.txt}
+    %{dep:../lexicons/clause-connectives.txt}
+    %{dep:../lexicons/status-phrases.txt}
+    %{dep:../lexicons/tension-forms.txt}
+    %{dep:../lexicons/owner-forms.txt}))))

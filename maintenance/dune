@@ -4,6 +4,10 @@
  (modules fixtures_gen citation_check table_check triad_check)
  (libraries trace_charter))
 
+(executable
+ (name lexicon_gen)
+ (modules lexicon_gen))
+
 (executables
  (names
   digest_oracle
@@ -15,7 +19,8 @@
   citation_check_main
   table_check_main
   triad_check_main
-  consistency_check_main)
+  consistency_check_main
+  lexicon_digest)
  (modules
   digest_oracle
   spec_digest
@@ -26,5 +31,6 @@
   citation_check_main
   table_check_main
   triad_check_main
-  consistency_check_main)
+  consistency_check_main
+  lexicon_digest)
  (libraries trace_charter tc_fixtures))

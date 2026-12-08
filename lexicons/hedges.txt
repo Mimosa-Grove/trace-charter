@@ -1,0 +1,19 @@
+# hedges: the window's trailing filler words.
+# format: lexeme<TAB>provenance
+the	consistency.ml@c2aa2e7
+a	consistency.ml@c2aa2e7
+an	consistency.ml@c2aa2e7
+in	consistency.ml@c2aa2e7
+of	consistency.ml@c2aa2e7
+to	consistency.ml@c2aa2e7
+still	consistency.ml@c2aa2e7
+currently	consistency.ml@c2aa2e7
+yet	consistency.ml@c2aa2e7
+ever	consistency.ml@c2aa2e7
+been	consistency.ml@c2aa2e7
+longer	consistency.ml@c2aa2e7
+anymore	consistency.ml@c2aa2e7
+whatsoever	consistency.ml@c2aa2e7
+all	QCJ2-002
+at	QCJ2-002
+whatever	QCJ2-002

@@ -1,0 +1,8 @@
+# tension forms: the settled or deferred sentence forms the tension reader
+# recognises. The status is the claim's class.
+# format: phrase<TAB>status<TAB>provenance
+is fixed	fixed	consistency.ml@c2aa2e7
+is settled	fixed	consistency.ml@c2aa2e7
+is decided	fixed	consistency.ml@c2aa2e7
+is deferred	deferred	consistency.ml@c2aa2e7
+no rule decides	deferred	consistency.ml@c2aa2e7

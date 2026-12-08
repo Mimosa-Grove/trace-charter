@@ -4,4 +4,5 @@
  (deps
   ../grammar.md
   (source_tree ../fixtures)
+  (source_tree ../lexicons)
   (source_tree ../tests/calibration)))

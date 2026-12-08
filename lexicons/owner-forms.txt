@@ -1,0 +1,11 @@
+# owner forms: the prose forms that name a disposition's owner, and the
+# inline name starts that follow the axis term.
+# format: phrase<TAB>owner<TAB>provenance
+deferred to the project owner	owner	consistency.ml@c2aa2e7
+deferred to the owner	owner	consistency.ml@c2aa2e7
+owned by the spec sets' own authors	authors	consistency.ml@c2aa2e7
+stays with the spec's own authors	authors	consistency.ml@c2aa2e7
+spec set's own authors own	authors	consistency.ml@c2aa2e7
+the project owner	inline	QCJ2-008
+the owner	inline	QCJ2-008
+the authors	inline	QCJ2-008

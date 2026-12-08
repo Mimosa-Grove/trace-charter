@@ -1,0 +1,8 @@
+# clause connectives: the forms that split one sentence into clauses.
+# Punctuation joins directly; a word carries one space on each side.
+# format: lexeme<TAB>provenance
+;	consistency.ml@c2aa2e7
+,	consistency.ml@c2aa2e7
+and	consistency.ml@c2aa2e7
+but	QCJ2-005
+while	QCJ2-005

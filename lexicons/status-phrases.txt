@@ -1,0 +1,6 @@
+# status phrases: the phrase that carries a claim's status.
+# format: phrase<TAB>status<TAB>provenance
+non-goal	excluded	consistency.ml@c2aa2e7
+out of scope	excluded	consistency.ml@c2aa2e7
+in scope	included	consistency.ml@c2aa2e7
+deferred	deferred	consistency.ml@c2aa2e7
