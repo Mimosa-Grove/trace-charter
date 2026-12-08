@@ -30,7 +30,9 @@ let fixtures =
   List.concat_map
     (fun name ->
       let text = read (Filename.concat cal_dir name) in
-      List.filter (fun l -> String.trim l <> "") (String.split_on_char '\n' text))
+      List.filter
+        (fun l -> String.trim l <> "")
+        (String.split_on_char '\n' text))
     [
       "charter-ab31590.md";
       "charter-a988d98.md";
@@ -39,11 +41,12 @@ let fixtures =
       "charter-059701d.md";
       "grammar-0.1.0.md";
     ]
-  @
-  [ "the showcase order is deferred to the project owner and the fallback is \
-     out of scope for this revision";
-    "the showcase order isn't deferred to the project owner and the fallback \
-     isn't out of scope for this revision" ]
+  @ [
+      "the showcase order is deferred to the project owner and the fallback is \
+       out of scope for this revision";
+      "the showcase order isn't deferred to the project owner and the fallback \
+       isn't out of scope for this revision";
+    ]
 
 let bench_cell () =
   let rounds = 5 in

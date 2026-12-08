@@ -289,8 +289,7 @@ let contraction_spelled = function
   | "ain't" -> "am not"
   | c -> failwith ("no spelled form for " ^ c)
 
-let copula_fused =
-  [ "isn't"; "aren't"; "wasn't"; "weren't"; "ain't" ]
+let copula_fused = [ "isn't"; "aren't"; "wasn't"; "weren't"; "ain't" ]
 
 let aux_do =
   [

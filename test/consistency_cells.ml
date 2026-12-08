@@ -686,8 +686,7 @@ let pin_charter value =
    | capability | admits | evidence |\n\
    | --- | --- | --- |\n\
    | cap a | text | none |\n\n\
-   | GOT-S14 | oracle: external; unit: values. "
-  ^ value
+   | GOT-S14 | oracle: external; unit: values. " ^ value
   ^ " | agent; section 13 | FILLED |\n\n\
      ## 13. Pins and sources\n\n\
      | pin | revision | blob or commit |\n\
@@ -702,7 +701,8 @@ let pin_differential name pairs =
       let raw =
         has
           (synth_checks dir
-             (pin_charter (Printf.sprintf "the tool %s pinned by this charter" c))
+             (pin_charter
+                (Printf.sprintf "the tool %s pinned by this charter" c))
              (synth_residue ()))
           "self-consistent-evidence" "claims a tool pin"
       in
