@@ -906,8 +906,12 @@ let window_words window =
   !out
 
 let ends_in_negation window =
+  (* A hedge fills the window; a word that carries negation never does, so
+     a negator that also carries a hedge row keeps its reading (QCK6-103,
+     hardly). *)
   let rec drop = function
-    | w :: rest when Lexicon.is_hedge w -> drop rest
+    | w :: rest when Lexicon.is_hedge w && not (Lexicon.is_negator w) ->
+        drop rest
     | ws -> ws
   in
   match drop (window_words window) with
@@ -950,9 +954,25 @@ let unnegated_occurrence hay phrase =
   in
   loop 0
 
+(* An exclusion is negated when any occurrence of its phrase sits under a
+   negation. The trigger is the locked negator class, so every negator
+   spelling writes the exclusion (QCKV-002), not the single word not. *)
+let negated_phrase phrase hay =
+  let s = ascii_lower hay in
+  let plen = String.length phrase in
+  let n = String.length s in
+  let rec loop i =
+    if i + plen > n then false
+    else if String.sub s i plen = phrase then
+      if negated_context (String.sub s 0 i) then true else loop (i + plen)
+    else loop (i + 1)
+  in
+  loop 0
+
 let status_of rest =
-  (* "not in scope" is itself an exclusion (QCE-007). *)
-  if contains_ci rest "not in scope" then "excluded"
+  (* "not in scope" is itself an exclusion (QCE-007); the negator class
+     carries every spelling of the negation (QCKV-002). *)
+  if negated_phrase "in scope" rest then "excluded"
   else
     let rec pick = function
       | [] -> ""
@@ -984,6 +1004,15 @@ let strip_quoted s =
     && String.sub s i (String.length pat) = pat
   in
   let curly_right_single = "\xE2\x80\x99" in
+  (* A token-final apostrophe after the plural -s or -z belongs to the
+     token: it is a possessive, not a quote mark, so it opens no span and
+     closes none (QCKV-001; the peer exceptions are `.*s'` and `.*z'`). *)
+  let possessive i =
+    wordish (i - 1)
+    &&
+    let c = Char.lowercase_ascii s.[i - 1] in
+    c = 's' || c = 'z'
+  in
   let blank from upto =
     if from >= 0 && from <= upto && upto < n then
       Bytes.fill b from (upto - from + 1) ' '
@@ -1002,7 +1031,9 @@ let strip_quoted s =
   in
   blank_alternating (fun i -> s.[i] = '"');
   blank_alternating (fun i ->
-      s.[i] = '\'' && not (wordish (i - 1) && wordish (i + 1)));
+      s.[i] = '\''
+      && (not (wordish (i - 1) && wordish (i + 1)))
+      && not (possessive i));
   (* The directional curly classes: an opener pairs with the next closer. *)
   let blank_directional open_mark close_mark close_ok =
     let open_pos = ref None in
@@ -1022,7 +1053,7 @@ let strip_quoted s =
   in
   blank_directional "\xE2\x80\x9C" "\xE2\x80\x9D" (fun _ -> true);
   blank_directional "\xE2\x80\x98" curly_right_single (fun i ->
-      not (wordish (i - 1) && wordish (i + 3)));
+      (not (wordish (i - 1) && wordish (i + 3))) && not (possessive i));
   Bytes.to_string b
 
 (* The contraction expansion (owner ruling 2026-12-08): a negation-bearing
@@ -1114,25 +1145,67 @@ let expand_contractions s =
 let prep_sentence sentence =
   expand_contractions (strip_quoted (Config.trim sentence))
 
-let claims_of_sentence ~line sentence =
-  let sentence = strip_quoted (Config.trim sentence) in
-  let rec copula = function
+(* The copula needle (QCKV-003): the locked copula matches on tokens, so
+   case, punctuation beside the copula and runs of whitespace normalise
+   before the match. The lock order keeps the pinned priority: the first
+   copula row that occurs decides. *)
+let copula_tokens s =
+  let n = String.length s in
+  let toks = ref [] in
+  let start = ref (-1) in
+  for i = 0 to n - 1 do
+    let c = s.[i] in
+    let wordish =
+      (c >= 'a' && c <= 'z')
+      || (c >= 'A' && c <= 'Z')
+      || (c >= '0' && c <= '9')
+      || c = '-'
+    in
+    if wordish then (if !start < 0 then start := i)
+    else if !start >= 0 then (
+      let w = String.lowercase_ascii (String.sub s !start (i - !start)) in
+      toks := (w, !start, i) :: !toks;
+      start := -1)
+  done;
+  (if !start >= 0 then
+     let w = String.lowercase_ascii (String.sub s !start (n - !start)) in
+     toks := (w, !start, n) :: !toks);
+  Array.of_list (List.rev !toks)
+
+let find_copula s =
+  let toks = copula_tokens s in
+  let ntok = Array.length toks in
+  let rec row = function
     | [] -> None
     | c :: tl -> (
-        let needle = " " ^ c ^ " " in
-        match Config.find_sub needle sentence with
-        | Some at -> Some (needle, at)
-        | None -> copula tl)
+        let parts = Array.of_list (String.split_on_char ' ' c) in
+        let k = Array.length parts in
+        let rec at i =
+          if i + k > ntok then None
+          else
+            let rec ok j =
+              j >= k
+              ||
+              let w, _, _ = toks.(i + j) in
+              String.equal w parts.(j) && ok (j + 1)
+            in
+            if ok 0 then
+              let _, start, _ = toks.(i) in
+              let _, _, stop = toks.(i + k - 1) in
+              Some (start, stop)
+            else at (i + 1)
+        in
+        match at 0 with Some r -> Some r | None -> row tl)
   in
-  match copula Lexicon.copulas with
+  row Lexicon.copulas
+
+let claims_of_sentence ~line sentence =
+  let sentence = strip_quoted (Config.trim sentence) in
+  match find_copula sentence with
   | None -> []
-  | Some (needle, at) ->
-      let subject = Config.slice sentence 0 at in
-      let rest =
-        Config.slice sentence
-          (at + String.length needle)
-          (String.length sentence)
-      in
+  | Some (cstart, cend) ->
+      let subject = Config.slice sentence 0 cstart in
+      let rest = Config.slice sentence cend (String.length sentence) in
       if starts_in_negation subject then []
       else
         let status = status_of rest in
@@ -1165,9 +1238,13 @@ let split_sentences text =
    the same way, so a claim belongs to its clause and carries its own
    subject (QCK-001). *)
 let carries_copula piece =
-  List.exists
-    (fun c -> Config.find_sub (" " ^ c ^ " ") piece <> None)
-    Lexicon.copulas
+  match find_copula piece with
+  | None -> false
+  | Some (_, stop) ->
+      (* A copula that ends the piece opens the coming clause. A comma
+         directly after the copula carries an appositive, not a clause
+         boundary (the copula's own predicate follows). *)
+      stop < String.length piece && piece.[stop] <> ','
 
 let split_sep ~guard sep s =
   let rec loop piece_start search_from acc =

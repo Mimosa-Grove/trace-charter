@@ -1,5 +1,10 @@
 # hedges: the window's trailing filler words.
 # format: lexeme<TAB>provenance
+# The degree adverbs are transparent under negation (owner ruling
+# 2026-12-08, QCK6-103): "not [adverb] X" reads as "not X". Their rows
+# promote them; nearly, almost and scarcely also carry OUT-widening rows,
+# and hardly also carries a negator row. A word that carries negation is
+# never dropped as filler, so hardly keeps its negator reading.
 the	consistency.ml@c2aa2e7
 a	consistency.ml@c2aa2e7
 an	consistency.ml@c2aa2e7
@@ -17,3 +22,10 @@ whatsoever	consistency.ml@c2aa2e7
 all	QCJ2-002
 at	QCJ2-002
 whatever	QCJ2-002
+quite	qck6-103-ruling-2026-12-08; QCK6-103
+nearly	qck6-103-ruling-2026-12-08; QCK6-103
+almost	qck6-103-ruling-2026-12-08; QCK6-103
+virtually	qck6-103-ruling-2026-12-08; QCK6-103
+practically	qck6-103-ruling-2026-12-08; QCK6-103
+hardly	qck6-103-ruling-2026-12-08; QCK6-103; strong-outcome:n5
+scarcely	qck6-103-ruling-2026-12-08; QCK6-103

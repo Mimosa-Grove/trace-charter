@@ -281,7 +281,11 @@ let aint_expansion_controls () =
    lexemes x the five recorded surfaces. The recorded mode: the claim
    direction fires a false conflict, the negated claim stays silent, the
    exclusion direction fires like the base form, and the pin class reads
-   the affirmative base form (undeclared fires, declared passes). *)
+   the affirmative base form (undeclared fires, declared passes). The
+   QCK6-103 amendment promotes nearly, almost and scarcely to the hedge
+   lexicon; their OUT rows stay and read the same on every surface, and
+   hardly carries a negator row rather than an OUT row, so the grid has no
+   hardly row to move. *)
 let out_lexemes =
   [
     "scarcely";

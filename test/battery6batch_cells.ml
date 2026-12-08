@@ -139,7 +139,7 @@ let per_pair_spans () =
     (live "the note is \"done\", the fallback is \"deferred\"")
 
 (* The interaction cells the rulings name: a contraction quoted with
-   single marks, a live contraction beside a quoted span, and the
+   single marks, a live contraction beside a quoted span and the
    three-level mixed nesting. *)
 let interaction_cells () =
   let s8 = "The policy is out of scope." in
