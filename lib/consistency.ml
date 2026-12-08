@@ -978,7 +978,9 @@ let strip_quoted s =
    contraction normalises to its spelled form, so the closed word classes
    read the negation. The pass runs after the quoted-span blanking and
    before the clause split. A contraction matches on word boundaries, so
-   a longer token never carries the expansion. *)
+   a longer token never carries the expansion. The scan is single-pass
+   (QCK4-106): one position scan, the row match compares characters in
+   place, and no position allocates a substring. *)
 let expand_contractions s =
   let lower = ascii_lower s in
   let n = String.length s in
@@ -989,35 +991,41 @@ let expand_contractions s =
       (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c = '\''
   in
   let b = Buffer.create n in
-  let rec loop from =
-    let best =
-      List.fold_left
-        (fun acc (c, expansion) ->
+  let piece_start = ref 0 in
+  let pos = ref 0 in
+  let append from upto = Buffer.add_substring b s from (upto - from) in
+  let row_at at =
+    let rec try_rows = function
+      | [] -> None
+      | (c, expansion) :: tl ->
           let cl = String.length c in
-          let rec find i =
-            if i + cl > n then acc
-            else if
-              String.sub lower i cl = c
-              && (not (is_word (i - 1)))
-              && not (is_word (i + cl))
-            then
-              match acc with
-              | Some (at, _, _) when at <= i -> acc
-              | _ -> Some (i, cl, expansion)
-            else find (i + 1)
-          in
-          find from)
-        None Lexicon.contractions
+          let rec eq j = j >= cl || (lower.[at + j] = c.[j] && eq (j + 1)) in
+          if
+            at + cl <= n
+            && (not (is_word (at - 1)))
+            && (not (is_word (at + cl)))
+            && eq 0
+          then Some (cl, expansion)
+          else try_rows tl
     in
-    match best with
-    | None when from >= n -> ()
-    | None -> Buffer.add_substring b s from (n - from)
-    | Some (at, cl, expansion) ->
-        Buffer.add_substring b s from (at - from);
-        Buffer.add_string b expansion;
-        loop (at + cl)
+    try_rows Lexicon.contractions
   in
-  loop 0;
+  let rec scan () =
+    if !pos >= n then ()
+    else
+      match row_at !pos with
+      | Some (cl, expansion) ->
+          append !piece_start !pos;
+          Buffer.add_string b expansion;
+          pos := !pos + cl;
+          piece_start := !pos;
+          scan ()
+      | None ->
+          incr pos;
+          scan ()
+  in
+  scan ();
+  append !piece_start n;
   Buffer.contents b
 
 (* One sentence enters the claim readers blanked and expanded: the quoted
@@ -1547,7 +1555,10 @@ let check_evidence ~registry ~charter_name ~charter ~manifest:_manifest =
         match fill_row registry charter slot with
         | None -> None
         | Some fr ->
-            let v = ascii_lower fr.Parse.fr_value in
+            (* The pin reader consumes the shared prepared form (QCK4-101):
+               the quoted span blanks first, the contraction expansion
+               follows, then the scan (the ruling's order). *)
+            let v = ascii_lower (prep_sentence fr.Parse.fr_value) in
             (* A "pinned" occurrence is a claim only when its own context
                carries no negation: the text before it and a negating
                prefix on its own token. One negated occurrence drops no

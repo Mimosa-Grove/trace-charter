@@ -281,9 +281,16 @@ let contraction_spelled = function
   | "hasn't" -> "has not"
   | "haven't" -> "have not"
   | "hadn't" -> "had not"
+  | "needn't" -> "need not"
+  | "mightn't" -> "might not"
+  | "oughtn't" -> "ought not"
+  | "daren't" -> "dare not"
+  | "shan't" -> "shall not"
+  | "ain't" -> "am not"
   | c -> failwith ("no spelled form for " ^ c)
 
-let copula_fused = [ "isn't"; "aren't"; "wasn't"; "weren't" ]
+let copula_fused =
+  [ "isn't"; "aren't"; "wasn't"; "weren't"; "ain't" ]
 
 let aux_do =
   [
@@ -296,6 +303,11 @@ let aux_do =
     "wouldn't";
     "couldn't";
     "mustn't";
+    "needn't";
+    "mightn't";
+    "oughtn't";
+    "daren't";
+    "shan't";
   ]
 
 let aux_have = [ "hasn't"; "haven't"; "hadn't" ]
@@ -319,7 +331,7 @@ let negator_carrying () =
    reads the same table the lock pins. *)
 let contraction_table () =
   Alcotest.(check int)
-    "the expansion table carries one row per contraction" 16
+    "the expansion table carries one row per contraction" 22
     (List.length Lexicon.contractions);
   List.iter
     (fun (c, spelled) ->

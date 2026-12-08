@@ -2,7 +2,8 @@
 # The expansion normalises a contraction before the clause split, so the
 # closed word classes read the negation (owner ruling 2026-12-08, the
 # contraction expansion ruling; founding provenance the fix round's OUT
-# gap: probe n4, "isn't").
+# gap: probe n4, "isn't"). The six QCK4-104 rows landed under the same
+# ruling (owner-ruling-2026-12-08), provenance per line.
 # format: contraction<TAB>spelled-form<TAB>provenance
 isn't	is not	owner-ruling-2026-12-08; n4
 aren't	are not	owner-ruling-2026-12-08; n4
@@ -20,3 +21,9 @@ mustn't	must not	owner-ruling-2026-12-08; n4
 hasn't	has not	owner-ruling-2026-12-08; n4
 haven't	have not	owner-ruling-2026-12-08; n4
 hadn't	had not	owner-ruling-2026-12-08; n4
+needn't	need not	qck4-104-contractions-ruling; QCK4-104
+mightn't	might not	qck4-104-contractions-ruling; QCK4-104
+oughtn't	ought not	qck4-104-contractions-ruling; QCK4-104
+daren't	dare not	qck4-104-contractions-ruling; QCK4-104
+shan't	shall not	qck4-104-contractions-ruling; QCK4-104
+ain't	am not	qck4-104-contractions-ruling; QCK4-104; owner correction 2026-12-08
