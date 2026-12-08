@@ -920,6 +920,52 @@ let owner_inline () =
     "the axis list with no owner prose stays flagged" 1
     (check_count c2 "no sentence names its owner")
 
+(* The preposition cell: the derived multi-word form covers the closed
+   class of English prepositions (QCK-003). "amid no consensus deferred"
+   is a negation, not a claim. *)
+let prep_forms () =
+  let forms =
+    [ "amid no consensus"; "despite no mandate"; "absent no ruling" ]
+  in
+  List.iteri
+    (fun i form ->
+      let dir = Filename.concat temp_dir (Printf.sprintf "prep-%d" i) in
+      Sys.mkdir dir 0o755;
+      let scope = Printf.sprintf "the showcase order is %s deferred" form in
+      let c =
+        synth_checks dir
+          (scope_charter scope "The showcase order is out of scope.")
+          (synth_residue ())
+      in
+      Alcotest.(check int)
+        (Printf.sprintf "the %s form makes no conflict" form)
+        0
+        (check_count c "two dispositions"))
+    forms
+
+(* The second-hedge cell: the window drops every hedge word, so the
+   recorded one-hedge boundary form reads negated (QCK-004;
+   "under no circumstances whatsoever deferred" is a negation). *)
+let hedge_whatsoever () =
+  let forms =
+    [ "under no circumstances whatsoever"; "by no means whatsoever" ]
+  in
+  List.iteri
+    (fun i form ->
+      let dir = Filename.concat temp_dir (Printf.sprintf "hedge-%d" i) in
+      Sys.mkdir dir 0o755;
+      let scope = Printf.sprintf "the showcase order is %s deferred" form in
+      let c =
+        synth_checks dir
+          (scope_charter scope "The showcase order is out of scope.")
+          (synth_residue ())
+      in
+      Alcotest.(check int)
+        (Printf.sprintf "the %s form makes no conflict" form)
+        0
+        (check_count c "two dispositions"))
+    forms
+
 (* The non-path-root cell: a root value that is not a path records one
    problem (QCI-007; probe D11). *)
 let non_path_root () =
@@ -1024,6 +1070,10 @@ let suite =
         "an under-filled row names one problem and no consumer reads the table"
         `Quick underfilled_row;
       Alcotest.test_case "a non-path root is named" `Quick non_path_root;
+      Alcotest.test_case "the derived negation covers the preposition class"
+        `Quick prep_forms;
+      Alcotest.test_case "the window drops a second hedge word" `Quick
+        hedge_whatsoever;
       Alcotest.test_case
         "a deferral that names its owner inline fires no owner check" `Quick
         owner_inline;

@@ -938,6 +938,7 @@ let hedge_words =
     "been";
     "longer";
     "anymore";
+    "whatsoever";
   ]
 
 let negation_words =
@@ -946,7 +947,54 @@ let negation_words =
 (* A multi-word negation is a preposition, "no" and any noun ("by no
    means", "under no circumstances"), so the window needs no idiom list. *)
 let negation_preps =
-  [ "by"; "under"; "in"; "at"; "on"; "for"; "with"; "of"; "about" ]
+  [
+    "by";
+    "under";
+    "in";
+    "at";
+    "on";
+    "for";
+    "with";
+    "of";
+    "about";
+    "amid";
+    "among";
+    "amongst";
+    "despite";
+    "absent";
+    "against";
+    "beyond";
+    "towards";
+    "following";
+    "pending";
+    "during";
+    "after";
+    "before";
+    "between";
+    "through";
+    "until";
+    "till";
+    "since";
+    "except";
+    "besides";
+    "toward";
+    "across";
+    "along";
+    "behind";
+    "below";
+    "beneath";
+    "beside";
+    "inside";
+    "outside";
+    "atop";
+    "via";
+    "per";
+    "given";
+    "concerning";
+    "regarding";
+    "within";
+    "without";
+  ]
 
 let window_words window =
   let b = Buffer.create 16 in
