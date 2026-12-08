@@ -980,7 +980,7 @@ let strip_quoted s =
    before the clause split. A contraction matches on word boundaries, so
    a longer token never carries the expansion. The scan is single-pass
    (QCK4-106): one position scan, the row match compares characters in
-   place, and no position allocates a substring. *)
+   place and no position allocates a substring. *)
 let expand_contractions s =
   let lower = ascii_lower s in
   let n = String.length s in
