@@ -31,9 +31,9 @@ let () =
       Consistency_cells.suite;
       Lexicon_cells.suite;
       Bench_cells.suite;
-      Battery5_cells.suite;
-      Battery6_cells.suite;
-      Battery6batch_cells.suite;
-      Battery6fix3_cells.suite;
+      Consistency_grid_cells.suite;
+      Consistency_surface_cells.suite;
+      Consistency_typography_cells.suite;
+      Consistency_degree_cells.suite;
       One_copy.suite;
     ]

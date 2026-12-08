@@ -3,7 +3,7 @@
 (** SPDX-License-Identifier: AGPL-3.0-or-later *)
 (* consistency_cells - the five-state calibration of the eight checks.
    Licence: AGPL-3.0-or-later. README pointer: the consistency checks section.
-   Why: the battery chain recorded findings at five qocq charter states. Each
+   Why: the measurements record findings at five qocq charter states. Each
    cell replays one state and asserts the class-matched CHECK lines. The
    settled state asserts zero CHECK lines, the precision leg. *)
 
@@ -240,7 +240,7 @@ let truncation () =
     (check_count c "QGS-1234")
 
 (* The two-digit-pin cell: a two-digit pin id reads as a pin reference
-   (QCI-004; the one-digit scanner is the strong arm's finding). *)
+   (a one-digit scanner misreads it). *)
 let pin_guard () =
   let dir = Filename.concat temp_dir "pin-guard" in
   Sys.mkdir dir 0o755;
@@ -581,7 +581,7 @@ let decls_vanished () =
 
 (* The multi-word-negation cell: a status phrase under a multi-word or
    unlisted negation is no claim, so the section 8 exclusion makes no
-   false conflict (QCI-001; probes D1f, D1g, D2d, D2g). The bare forms
+   false conflict. The bare forms
    of probes D1a to D1d and D2f stay the controls. *)
 let negation_multiword () =
   let forms =
@@ -618,7 +618,7 @@ let negation_multiword () =
     forms
 
 (* The negation-after cell: a trailing negated phrase does not erase the
-   unnegated claim in the same value (QCI-001; probe D2c). The deferred
+   unnegated claim in the same value. The deferred
    claim stands and the conflict with section 8 fires. *)
 let negation_after () =
   let dir = Filename.concat temp_dir "negation-after" in
@@ -639,7 +639,7 @@ let negation_after () =
     (has c "disposition-uniqueness" "two dispositions")
 
 (* The per-clause cell: one negated clause drops no later affirmative
-   clause's claim (QCI-002; probe D2e). The semicolon splits the scope
+   clause's claim. The semicolon splits the scope
    value like the comma and the "and". *)
 let negation_per_clause () =
   let dir = Filename.concat temp_dir "negation-per-clause" in
@@ -660,7 +660,7 @@ let negation_per_clause () =
     (has c "disposition-uniqueness" "two dispositions")
 
 (* The pin-neighbour cell: an unpinned neighbour drops no unnegated pin
-   claim in the same value (QCI-003; probe D3a). *)
+   claim in the same value. *)
 let pin_neighbor_claim () =
   let dir = Filename.concat temp_dir "pin-neighbor" in
   Sys.mkdir dir 0o755;
@@ -677,7 +677,7 @@ let pin_neighbor_claim () =
     "the unnegated pin claim survives the unpinned neighbour" true
     (has c "self-consistent-evidence" "claims a tool pin")
 
-(* The pin-claim differential (QCK4-101): the pin reader is the second
+(* The pin-claim differential: the pin reader is the second
    negation surface, so every contraction lexeme and its spelled form
    classify identically in the pin class. The spelled form is the control;
    a divergence is the mis-scan the raw form makes. *)
@@ -722,7 +722,7 @@ let pin_differential name pairs =
 let pin_contraction_differential () =
   pin_differential "pin-differential" Lexicon.contractions
 
-(* The missing-contraction differential (QCK4-104): the six negation
+(* The missing-contraction differential: the six negation
    contractions the table misses. At the pre-landing tip the raw form
    mis-scans in the pin class where the spelled form does not; after the
    rows land the two classify identically. *)
@@ -737,7 +737,7 @@ let pin_missing_contraction_differential () =
       ("ain't", "am not");
     ]
 
-(* The token-boundary cell: an id inside a longer token is no id (QCI-004;
+(* The token-boundary cell: an id inside a longer token is no id.
    probes D6a, D7a). "MQGS-999" hides no survey id, "see SP1" hides no
    pin id. *)
 let token_boundaries () =
@@ -789,7 +789,7 @@ let token_boundaries () =
     (has c2 "self-consistent-evidence" "does not declare")
 
 (* The column-shift cell: a table with a broken column records one
-   problem and no consumer reads the table (QCI-005; probe D4). *)
+   problem and no consumer reads the table. *)
 let column_shift () =
   let dir = Filename.concat temp_dir "column-shift" in
   Sys.mkdir dir 0o755;
@@ -824,7 +824,7 @@ let column_shift () =
     (check_count c "and no capability row")
 
 (* The unnamed-decls cell: a decls table entry with no name records one
-   problem and the decls consumers skip (QCI-006; probe D5b). *)
+   problem and the decls consumers skip. *)
 let decls_unnamed () =
   let dir = Filename.concat temp_dir "decls-unnamed" in
   Sys.mkdir dir 0o755;
@@ -880,8 +880,7 @@ let decls_unnamed () =
     (check_count c "names no file that the census attributes")
 
 (* The under-filled-row cell: a row with fewer cells than declared
-   columns records one problem and no consumer reads the table (QCI-007;
-   probe D10). *)
+   columns records one problem and no consumer reads the table. *)
 let underfilled_row () =
   let dir = Filename.concat temp_dir "underfilled-row" in
   Sys.mkdir dir 0o755;
@@ -927,8 +926,8 @@ let scope_charter scope s8 =
      %s\n"
     scope s8
 
-(* The section-8 clause cell: the clause split of the scope value (QCI-002)
-   governs every claim reader (QCK-001). A later clause's status phrase
+(* The section-8 clause cell: the clause split of the scope value
+   governs every claim reader. A later clause's status phrase
    attaches to its own subject, not to the sentence's first subject. *)
 let clause_split_s8 () =
   let scope = "the showcase order is deferred with owner the project owner" in
@@ -952,7 +951,7 @@ let clause_split_s8 () =
 
 (* The inline-owner cell: a deferral whose value names its owner inline
    ("deferred with owner the project owner") is not "no sentence names its
-   owner" (QCK-002). The axis-list form with no owner prose stays flagged. *)
+   owner". The axis-list form with no owner prose stays flagged. *)
 let owner_inline () =
   let dir = Filename.concat temp_dir "owner-inline" in
   Sys.mkdir dir 0o755;
@@ -981,7 +980,7 @@ let owner_inline () =
     (check_count c2 "no sentence names its owner")
 
 (* The preposition cell: the derived multi-word form covers the closed
-   class of English prepositions (QCK-003). "amid no consensus deferred"
+   class of English prepositions. "amid no consensus deferred"
    is a negation, not a claim. *)
 let prep_forms () =
   let forms =
@@ -1004,8 +1003,8 @@ let prep_forms () =
     forms
 
 (* The second-hedge cell: the window drops every hedge word, so the
-   recorded one-hedge boundary form reads negated (QCK-004;
-   "under no circumstances whatsoever deferred" is a negation). *)
+   recorded one-hedge boundary form reads negated: "under no
+   circumstances whatsoever deferred" is a negation. *)
 let hedge_whatsoever () =
   let forms =
     [ "under no circumstances whatsoever"; "by no means whatsoever" ]
@@ -1027,7 +1026,7 @@ let hedge_whatsoever () =
     forms
 
 (* The non-path-root cell: a root value that is not a path records one
-   problem (QCI-007; probe D11). *)
+   problem. *)
 let non_path_root () =
   let dir = Filename.concat temp_dir "non-path-root" in
   Sys.mkdir dir 0o755;

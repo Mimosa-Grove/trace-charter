@@ -1,7 +1,7 @@
 (** Copyright 2026, Phill Clarke and contributors. *)
 
 (** SPDX-License-Identifier: AGPL-3.0-or-later *)
-(* bench_cells - the expansion-pass bench cell (QCK4-106).
+(* bench_cells - the expansion-pass bench cell.
    Licence: AGPL-3.0-or-later. README pointer: the tests section.
    Why: the expansion pass proves its cost with a number; the cell reports
    min-of-5 time over a realistic fixture mix and asserts nothing about the

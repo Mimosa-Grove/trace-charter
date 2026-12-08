@@ -1,11 +1,11 @@
 (** Copyright 2026, Phill Clarke and contributors. *)
 
 (** SPDX-License-Identifier: AGPL-3.0-or-later *)
-(* lexicon_cells - the generated adversarial corpus over the locked lexicons.
+(* lexicon_cells - the generated corpus over the locked lexicons.
    Licence: AGPL-3.0-or-later. README pointer: the consistency checks section.
    Why: every lexeme is exercised in every position class the grammar defines,
    so the checker's closed word classes decide the verdicts. The nine finding
-   cells of the fix round are the named members of this corpus. *)
+   cells name the members of this corpus. *)
 
 open Trace_charter
 
@@ -258,10 +258,10 @@ let non_empty () =
   Alcotest.(check bool)
     "the generator reads a non-empty lexicon" true (total > 80)
 
-(* The contraction expansion (owner ruling 2026-12-08): a negation-bearing
+(* The contraction expansion: a negation-bearing
    contraction normalises to its spelled form, so the closed word classes
    read the negation. The cells prove the equivalence in the position
-   classes the grammar defines and pin the quoted-span order (QCJ2-007):
+   classes the grammar defines and pin the quoted-span order:
    the expansion runs after the blanking. *)
 
 let contraction_spelled = function
@@ -356,7 +356,7 @@ let contraction_clause_split () =
     "the fallback is not out of scope, the showcase order is deferred"
     "The fallback is out of scope."
 
-(* The copula-then-negator interaction cell (ruling condition 3): the
+(* The copula-then-negator interaction cell: the
    expanded form reads the negation as governing its own clause, so the
    conflict names the later clause's subject and not the fused one. *)
 let contraction_interaction () =
@@ -451,7 +451,7 @@ let contraction_quoted () =
     "a quoted contraction is blanked before the expansion reads it"
     "the note is \"isn't deferred\"" "The note is out of scope."
 
-(* QCJ2-007 and the QCK6-101 ruling: quoted text is attribution. Spans
+(* Quoted text is attribution. Spans
    pair per class, each opening mark with the next mark of its class, so
    two same-class spans leave the text between them live. A nested
    same-class quote is two spans: the inner clause stays live. *)
@@ -471,7 +471,7 @@ let nested_quoted_span () =
     "the note is \"the policy is \"the fallback is deferred\"\""
     "The note is out of scope."
 
-(* The subject-position differential (QCK4-108): the expansion is not
+(* The subject-position differential: the expansion is not
    position-dependent, so a contraction in a relative-clause subject
    classifies as its spelled form. *)
 let subject_class () =

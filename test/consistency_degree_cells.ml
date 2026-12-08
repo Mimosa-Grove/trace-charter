@@ -1,17 +1,17 @@
 (** Copyright 2026, Phill Clarke and contributors. *)
 
 (** SPDX-License-Identifier: AGPL-3.0-or-later *)
-(* battery6fix3_cells - the round-6 fix session's cells.
-   Licence: AGPL-3.0-or-later. README pointer: the tests section.
-   Why: the verify arm's QCKV-001..003 and the ruled QCK6-103 amendment,
-   red-first. The possession boundary, the negator-class exclusion, the
-   copula match surface and the degree-adverb family each get their own
-   case. *)
+(* consistency_degree_cells - the possession, negator, copula and degree
+   cells. Licence: AGPL-3.0-or-later. README pointer: the tests section.
+   Why: the possession boundary, the negator-class exclusion, the copula
+   match surface and the degree-adverb family land red-first, each with
+   its own case. *)
 
 open Trace_charter
 
 let rec find_root dir fuel =
-  if fuel = 0 then failwith "battery6fix3_cells: repository root not found"
+  if fuel = 0 then
+    failwith "consistency_degree_cells: repository root not found"
   else if Sys.file_exists (Filename.concat dir "fixtures") then dir
   else find_root (Filename.dirname dir) (fuel - 1)
 
@@ -31,7 +31,8 @@ let registry = Config.registry grammar
 let manifest =
   match Consistency.load_manifest (Filename.concat cal_dir "sources.jdn") with
   | Some m -> m
-  | None -> failwith "battery6fix3_cells: the sources manifest did not load"
+  | None ->
+      failwith "consistency_degree_cells: the sources manifest did not load"
 
 let scope_charter scope s8 =
   Printf.sprintf
@@ -59,8 +60,8 @@ let count checks fragment =
 let conflicts checks = count checks "two dispositions"
 let status_count scope s8 = conflicts (run (scope_charter scope s8))
 
-(* The pin helper, the battery6 shape (QCK4-101's reader). *)
-let temp_dir = Filename.temp_dir "trace-charter-battery6fix3" ""
+(* The pin helper, the surface-cell shape. *)
+let temp_dir = Filename.temp_dir "trace-charter-degree" ""
 
 let write_temp dir name content =
   let p = Filename.concat dir name in
@@ -114,7 +115,7 @@ let pin_count ?(declared = false) value =
     (synth_checks pin_dir (pin_charter ~declared value) (pin_residue ()))
     "claims a tool pin"
 
-(* QCKV-001: the possession boundary. A token-final apostrophe after the
+(* The possession boundary. A token-final apostrophe after the
    plural -s or -z is a possessive, not a quote mark, so it neither opens
    a span nor closes one. The live claim between two possessives stays
    live, a quoted span that carries a possessive still blanks whole, and
@@ -153,7 +154,7 @@ let possession_boundary () =
     (status_count "the policy is 'the owners' deferred note'"
        "The policy is out of scope.")
 
-(* QCKV-002: the exclusion shortcut triggers on the locked negator class,
+(* The exclusion shortcut triggers on the locked negator class,
    not the word not. Every negator spelling writes the exclusion. *)
 let negation_class_exclusion () =
   List.iter
@@ -175,7 +176,7 @@ let negation_class_exclusion () =
     "the out of scope spelling still reads excluded" 1
     (status_count "the policy is out of scope" "The policy is deferred.")
 
-(* QCKV-003: the copula needle normalises case, punctuation beside the
+(* The copula needle normalises case, punctuation beside the
    copula and runs of whitespace before the match. *)
 let copula_surface () =
   List.iter
@@ -197,7 +198,7 @@ let copula_surface () =
     "the upper-case copula carries the exclusion direction" 1
     (status_count "the policy IS out of scope" "The policy is deferred.")
 
-(* QCK6-103: the degree-adverb family is transparent under negation. The
+(* The degree-adverb family is transparent under negation. The
    pin reader is the red surface: not [adverb] pinned fires the false
    warning before the amendment and reads silent after. The scope reader
    already reads the family, so the cells pin it stays so. *)
@@ -243,7 +244,7 @@ let degree_adverb_family () =
     (status_count "the policy is not quite in scope" "The policy is deferred.")
 
 let suite =
-  ( "battery6fix3",
+  ( "consistency-degree",
     [
       Alcotest.test_case "the possession boundary" `Quick possession_boundary;
       Alcotest.test_case "the negator-class exclusion" `Quick

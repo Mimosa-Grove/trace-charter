@@ -1,17 +1,17 @@
 (** Copyright 2026, Phill Clarke and contributors. *)
 
 (** SPDX-License-Identifier: AGPL-3.0-or-later *)
-(* battery5_cells - the round-5 flash arm's differential grid. Licence:
-   AGPL-3.0-or-later. README pointer: the tests section.
+(* consistency_grid_cells - the differential grid over the contraction
+   expansion. Licence: AGPL-3.0-or-later. README pointer: the tests section.
    Why: the expansion equivalence is proven over the full contraction pair
    set in every position class the readers scan, the am copula is proven
-   against the is control, and the fresh adversarial sentences pin the
+   against the is control, and the fresh probe sentences pin the
    interactions the generator does not produce. *)
 
 open Trace_charter
 
 let rec find_root dir fuel =
-  if fuel = 0 then failwith "battery5_cells: repository root not found"
+  if fuel = 0 then failwith "consistency_grid_cells: repository root not found"
   else if Sys.file_exists (Filename.concat dir "fixtures") then dir
   else find_root (Filename.dirname dir) (fuel - 1)
 
@@ -31,7 +31,7 @@ let registry = Config.registry grammar
 let manifest =
   match Consistency.load_manifest (Filename.concat cal_dir "sources.jdn") with
   | Some m -> m
-  | None -> failwith "battery5_cells: the sources manifest did not load"
+  | None -> failwith "consistency_grid_cells: the sources manifest did not load"
 
 let scope_charter scope s8 =
   Printf.sprintf
@@ -57,7 +57,7 @@ let count checks fragment =
        checks)
 
 let conflicts checks = count checks "two dispositions"
-let temp_dir = Filename.temp_dir "trace-charter-battery5" ""
+let temp_dir = Filename.temp_dir "trace-charter-grid" ""
 
 let write_temp dir name content =
   let p = Filename.concat dir name in
@@ -109,15 +109,15 @@ let has checks class_ fragment =
 
 (* The contraction families. The surface is a property of the FAMILY, so a
    spelled control is built with the same surface as the raw form it
-   controls (QCK5S-002): the builder takes the family, never the lexeme.
+   controls: the builder takes the family, never the lexeme.
    The copula-fused forms take a bare predicate, the do-support forms a
    bare verb, the perfect-auxiliary forms the participle. *)
 let copula_fused = [ "isn't"; "aren't"; "wasn't"; "weren't"; "ain't" ]
 let aux_have = [ "hasn't"; "haven't"; "hadn't" ]
 
-(* The curly apostrophe glyph (U+2019). The QCK6-104 ruling makes the
-   expansion match both marks, so the oracle carries a curly variant of
-   every straight pair. The glyph transform is spelled here once. *)
+(* The curly apostrophe glyph (U+2019). The expansion matches both marks,
+   so the spelling oracle carries a curly variant of every straight pair.
+   The glyph transform is spelled here once. *)
 let curly = "\xE2\x80\x99"
 let is_curly c = Option.is_some (Config.find_sub curly c)
 let curly_of c = String.concat curly (String.split_on_char '\'' c)
@@ -175,12 +175,11 @@ let pin_charter value =
 
 let pin_dir = Filename.concat temp_dir "pin-matrix"
 
-(* The independent spelling oracle (QCK5S-001). The differential's controls
-   derive from this table, never from lexicons/contractions.txt: the table
-   under test cannot be its own oracle. The pairs are transcribed from the
-   round-5 strong arm's record (the 22-row contraction table) and are
-   cross-checked against the locked lexicon at test time; a mismatch fails
-   the suite loudly. *)
+(* The independent spelling oracle. The differential's controls derive from
+   this table, never from lexicons/contractions.txt: the table under test
+   cannot be its own oracle. The pairs are transcribed from an independent
+   22-row contraction table and are cross-checked against the locked lexicon
+   at test time; a mismatch fails the suite loudly. *)
 let spelled_table =
   [
     ("isn't", "is not");
@@ -205,8 +204,7 @@ let spelled_table =
     ("daren't", "dare not");
     ("shan't", "shall not");
     ("ain't", "am not");
-    (* The curly-apostrophe variants, added under the QCK6-104 ruling
-       (owner, 2026-12-08): the expansion matches both marks. *)
+    (* The curly-apostrophe variants: the expansion matches both marks. *)
     ("isn\xE2\x80\x99t", "is not");
     ("aren\xE2\x80\x99t", "are not");
     ("wasn\xE2\x80\x99t", "was not");
@@ -261,7 +259,7 @@ let spelled_oracle () =
 let ensure_pin_dir () =
   if not (Sys.file_exists pin_dir) then Sys.mkdir pin_dir 0o755
 
-(* The corrected differential (QCK5S-001, QCK5S-002). For every row of the
+(* The corrected differential. For every row of the
    independent table the raw surface and its spelled control - the raw
    surface with the contraction token replaced by the spelled form - must
    classify identically in every position class: the window, the clause
@@ -347,9 +345,8 @@ let contraction_differential () =
     "the contraction differential reports 0 divergences over 352 cells" 0
     (differential spelled_table)
 
-(* The mutant cells (QCK5S-001). The strong arm's evidence: the landed
-   matrix stayed green under the aren't -> are mutation while its control
-   came from the same row. The corrected differential reads the mutation
+(* The mutant cells. The earlier matrix stayed green under the
+   aren't -> are mutation while its control came from the same row. The corrected differential reads the mutation
    red: the corrupted expectation diverges from the raw surface's run, and
    an emptied pair list is refused instead of passing zero cells. *)
 let differential_mutants () =
@@ -399,10 +396,10 @@ let am_copula_positions () =
         want got)
     forms
 
-(* The fresh adversarial sentences. Each row carries its raw scope value,
+(* The fresh probe sentences. Each row carries its raw scope value,
    its spelled control and the mode: `equal compares the raw form against
    the control, `silent asserts no conflict for either form. *)
-let adversarial () =
+let fresh_probes () =
   let rows =
     [
       ( "multi-contraction exclusion",
@@ -507,16 +504,16 @@ let adversarial () =
           let got = conflicts (run (scope_charter raw s8)) in
           let want = conflicts (run (scope_charter control s8)) in
           Alcotest.(check int)
-            (Printf.sprintf "the adversarial row %s reads as its control" label)
+            (Printf.sprintf "the probe row %s reads as its control" label)
             want got
       | `silent ->
           Alcotest.(check int)
-            (Printf.sprintf "the adversarial row %s stays silent" label)
+            (Printf.sprintf "the probe row %s stays silent" label)
             0
             (conflicts (run (scope_charter raw s8))))
     rows
 
-let adversarial_owner () =
+let clause_final_owner () =
   let owners scope =
     count
       (run (scope_charter scope "The showcase order is out of scope."))
@@ -536,7 +533,7 @@ let adversarial_owner () =
     "the axis list with no owner prose stays flagged" 1
     (owners "the showcase order is deferred with owner; routing: named owner.")
 
-(* The dual-mark apostrophe expansion (QCK6-104 ruling): a curly
+(* The dual-mark apostrophe expansion: a curly
    contraction reads as its spelled control and as its straight twin. *)
 let pin_count value =
   ensure_pin_dir ();
@@ -599,8 +596,8 @@ let pin_range_quoted () =
 
 (* The am copula in first-person subject position: the plain, negated and
    quoted classes read like the is control. The relative-clause class
-   diverges (am fires where is stays silent); the divergence routes with
-   the clause-split semantics ruling (QCK4-105) and is not pinned here. *)
+   diverges (am fires where is stays silent); the divergence follows the
+   clause-split semantics and is not pinned here. *)
 let am_subject_positions () =
   Alcotest.(check int)
     "the first-person am subject reads like the is control"
@@ -621,7 +618,7 @@ let am_subject_positions () =
              "The note is out of scope.")))
 
 let suite =
-  ( "battery5",
+  ( "consistency-grid",
     [
       Alcotest.test_case "the independent spelling oracle" `Quick spelled_oracle;
       Alcotest.test_case "the contraction differential" `Quick
@@ -630,8 +627,9 @@ let suite =
         differential_mutants;
       Alcotest.test_case "the am copula reads like is in every class" `Quick
         am_copula_positions;
-      Alcotest.test_case "the fresh adversarial sentences" `Quick adversarial;
-      Alcotest.test_case "the clause-final owner forms" `Quick adversarial_owner;
+      Alcotest.test_case "the fresh probe sentences" `Quick fresh_probes;
+      Alcotest.test_case "the clause-final owner forms" `Quick
+        clause_final_owner;
       Alcotest.test_case "the quoted pin ranges" `Quick pin_range_quoted;
       Alcotest.test_case "the dual-mark apostrophe expansion" `Quick
         dual_mark_expansion;

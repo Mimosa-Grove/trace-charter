@@ -1,18 +1,19 @@
 (** Copyright 2026, Phill Clarke and contributors. *)
 
 (** SPDX-License-Identifier: AGPL-3.0-or-later *)
-(* battery6_cells - the round-6 flash arm's fresh probes. Licence:
-   AGPL-3.0-or-later. README pointer: the tests section.
+(* consistency_surface_cells - the fresh probes over the expansion surfaces.
+   Licence: AGPL-3.0-or-later. README pointer: the tests section.
    Why: the three-level mixed-quote nesting shape, the full copula class
    against the is control, the ain't expansion against both spelled
    controls, the OUT surface grid over the widened record, the
-   known-defect confirmations and the fresh adversarial sentences the
+   known-defect confirmations and the fresh probe sentences the
    generator does not produce. *)
 
 open Trace_charter
 
 let rec find_root dir fuel =
-  if fuel = 0 then failwith "battery6_cells: repository root not found"
+  if fuel = 0 then
+    failwith "consistency_surface_cells: repository root not found"
   else if Sys.file_exists (Filename.concat dir "fixtures") then dir
   else find_root (Filename.dirname dir) (fuel - 1)
 
@@ -32,7 +33,8 @@ let registry = Config.registry grammar
 let manifest =
   match Consistency.load_manifest (Filename.concat cal_dir "sources.jdn") with
   | Some m -> m
-  | None -> failwith "battery6_cells: the sources manifest did not load"
+  | None ->
+      failwith "consistency_surface_cells: the sources manifest did not load"
 
 let scope_charter scope s8 =
   Printf.sprintf
@@ -62,7 +64,7 @@ let count_class checks class_ =
     (List.filter (fun (c : Report.check) -> c.Report.ch_class = class_) checks)
 
 let conflicts checks = count checks "two dispositions"
-let temp_dir = Filename.temp_dir "trace-charter-battery6" ""
+let temp_dir = Filename.temp_dir "trace-charter-surface" ""
 
 let write_temp dir name content =
   let p = Filename.concat dir name in
@@ -130,7 +132,7 @@ let pin_count ?(declared = false) value =
     (synth_checks pin_dir (pin_charter ~declared value) (synth_residue ()))
     "claims a tool pin"
 
-(* The new nesting shape (QCK6 instrument 3): three levels, mixed quote
+(* The new nesting shape: three levels, mixed quote
    characters. The blanker pairs the outer double marks, so the whole
    span - singles and inners included - leaves the sentence. *)
 let mixed_quote_nesting () =
@@ -152,7 +154,7 @@ let mixed_quote_nesting () =
           (run (scope_charter raw "The note is out of scope."))));
   (* The inner span alone: single quotes are live text, so the
      contraction inside them reads as its spelled control through the
-     shared prepared form (QCK6-001). *)
+     shared prepared form. *)
   let raw1 = "the policy is 'isn't deferred'" in
   let ctl1 = "the policy is 'is not deferred'" in
   Alcotest.(check int)
@@ -169,9 +171,9 @@ let mixed_quote_nesting () =
   Alcotest.(check int)
     "the double-quoted spelled twin stays silent" 0
     (conflicts (run (scope_charter ctl2 "The policy is out of scope.")));
-  (* QCK6-002, the quote-character observation: a status phrase inside
+  (* The quote-character observation: a status phrase inside
      single quotes. Recorded behaviour, printed for the record. *)
-  Printf.printf "QCK6-002 single-quoted status=%d double-quoted status=%d\n"
+  Printf.printf "single-quoted status=%d double-quoted status=%d\n"
     (conflicts
        (run
           (scope_charter "the policy is 'deferred'"
@@ -181,7 +183,7 @@ let mixed_quote_nesting () =
           (scope_charter "the policy is \"deferred\""
              "The policy is out of scope.")))
 
-(* The full copula class (QCK6 instrument 2): every locked copula reads
+(* The full copula class: every locked copula reads
    like the is control in every position class the readers scan. *)
 let copula_class_differential () =
   let copulas = [ "is"; "stays"; "are"; "was"; "has been"; "am" ] in
@@ -218,7 +220,7 @@ let copula_class_differential () =
   Alcotest.(check int)
     "the copula class reads like the is control over 30 cells" 0 !divergences
 
-(* The ain't expansion against both spelled controls (QCK6 instrument 2):
+(* The ain't expansion against both spelled controls:
    the table expansion (am not) and the natural reading (is not). *)
 let aint_expansion_controls () =
   let shapes =
@@ -248,9 +250,8 @@ let aint_expansion_controls () =
         Printf.printf "AINT-DIVERGENCE the %s class: ain't=%d am not=%d\n" name
           got want_am);
       (* The is-not comparison: the relative-clause subject class is the
-         recorded QCK4-105 divergence (the is control suppresses the main
-         clause claim, the am forms fire), so it is asserted, not
-         subtracted. *)
+         recorded divergence (the is control suppresses the main clause
+         claim, the am forms fire), so it is asserted, not subtracted. *)
       if name <> "subject" then
         let want_is =
           conflicts (run (scope_charter (subst shape "is not") s8))
@@ -277,12 +278,12 @@ let aint_expansion_controls () =
           (scope_charter "the fallback that am not deferred is out of scope"
              "The fallback is deferred.")))
 
-(* The OUT surface grid (QCK6 instrument 5): the eight recorded OUT
+(* The OUT surface grid: the eight recorded OUT
    lexemes x the five recorded surfaces. The recorded mode: the claim
    direction fires a false conflict, the negated claim stays silent, the
    exclusion direction fires like the base form, and the pin class reads
    the affirmative base form (undeclared fires, declared passes). The
-   QCK6-103 amendment promotes nearly, almost and scarcely to the hedge
+   hedge set promotes nearly, almost and scarcely to the hedge
    lexicon; their OUT rows stay and read the same on every surface, and
    hardly carries a negator row rather than an OUT row, so the grid has no
    hardly row to move. *)
@@ -351,11 +352,11 @@ let out_surface_grid () =
         0 pin_declared)
     out_lexemes
 
-(* The known-defect register, confirmed (QCK6: one probe each). *)
+(* The known-defect register, one probe each. *)
 let known_defect_confirmations () =
-  (* QCK4-102, the pin-window semantics. *)
+  (* The pin-window semantics. *)
   List.iter
-    (fun v -> Printf.printf "QCK4-102 [%s] -> %d\n" v (pin_count v))
+    (fun v -> Printf.printf "pin window [%s] -> %d\n" v (pin_count v))
     [
       "the tool is pinned by this charter";
       "the tool could not be pinned by this charter";
@@ -379,7 +380,7 @@ let known_defect_confirmations () =
   Alcotest.(check int)
     "not yet pinned stays silent" 0
     (pin_count "the tool is not yet pinned by this charter");
-  (* QCK4-105, the clause-split semantics. *)
+  (* The clause-split semantics. *)
   Alcotest.(check int)
     "the relative-clause is control stays silent" 0
     (conflicts
@@ -393,11 +394,11 @@ let known_defect_confirmations () =
           (scope_charter "the fallback that I am not managing is out of scope"
              "The fallback is deferred.")))
 
-(* The fresh adversarial sentences (QCK6 instrument 4). Each row carries
+(* The fresh probe sentences. Each row carries
    its raw surface, its spelled or recorded control and the mode: `equal
    compares raw against the control, `silent asserts no conflict, `n
    asserts an exact conflict count. *)
-let fresh_adversarial () =
+let fresh_probes () =
   let rows =
     [
       ( "multi-contraction triple chain",
@@ -583,7 +584,7 @@ let fresh_adversarial () =
     "the spelled I am form fires" 1
     (conflicts (run (scope_charter "I am deferred" "I am out of scope.")))
 
-(* The quoted pin-range extensions (QCK6 instrument 4): a quoted list
+(* The quoted pin-range extensions: a quoted list
    declares, a quoted lowercase id does not, and the contraction in the
    pin claim reads as its spelled control. *)
 let pin_range_extensions () =
@@ -607,7 +608,7 @@ let pin_range_extensions () =
     (pin_count "the tool is not pinned by this charter")
     (pin_count "the tool isn't pinned by this charter")
 
-(* The within-run bench (QCK6 question 1): the expansion pass and the
+(* The within-run bench: the expansion pass and the
    shared preparation against the same fixture mix, one run, min of 3
    timed rounds of 10 passes; the within-run ratio prep/expand is the
    blanking share the expansion does not carry. *)
@@ -663,7 +664,7 @@ let bench_cell () =
   Alcotest.(check bool) "the bench ran its fixtures" true (n > 0)
 
 let suite =
-  ( "battery6",
+  ( "consistency-surface",
     [
       Alcotest.test_case "the three-level mixed-quote nesting shape" `Quick
         mixed_quote_nesting;
@@ -674,8 +675,7 @@ let suite =
       Alcotest.test_case "the OUT surface grid" `Quick out_surface_grid;
       Alcotest.test_case "the known-defect confirmations" `Quick
         known_defect_confirmations;
-      Alcotest.test_case "the fresh adversarial sentences" `Quick
-        fresh_adversarial;
+      Alcotest.test_case "the fresh probe sentences" `Quick fresh_probes;
       Alcotest.test_case "the quoted pin-range extensions" `Quick
         pin_range_extensions;
       Alcotest.test_case "the within-run bench" `Quick bench_cell;

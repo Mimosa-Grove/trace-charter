@@ -1,16 +1,18 @@
 (** Copyright 2026, Phill Clarke and contributors. *)
 
 (** SPDX-License-Identifier: AGPL-3.0-or-later *)
-(* battery6batch_cells - the round-6 closing batch's typography landings.
+(* consistency_typography_cells - the typography landings for quote spans.
    Licence: AGPL-3.0-or-later. README pointer: the tests section.
    Why: the widened blanker (single and curly quote spans, per-pair
    pairing) and its interaction cells, red-first. The dual-mark
-   apostrophe cell lives with the oracle it extends (battery5_cells). *)
+   apostrophe cell lives with the oracle it extends
+   (consistency_grid_cells). *)
 
 open Trace_charter
 
 let rec find_root dir fuel =
-  if fuel = 0 then failwith "battery6batch_cells: repository root not found"
+  if fuel = 0 then
+    failwith "consistency_typography_cells: repository root not found"
   else if Sys.file_exists (Filename.concat dir "fixtures") then dir
   else find_root (Filename.dirname dir) (fuel - 1)
 
@@ -30,7 +32,8 @@ let registry = Config.registry grammar
 let manifest =
   match Consistency.load_manifest (Filename.concat cal_dir "sources.jdn") with
   | Some m -> m
-  | None -> failwith "battery6batch_cells: the sources manifest did not load"
+  | None ->
+      failwith "consistency_typography_cells: the sources manifest did not load"
 
 let scope_charter scope s8 =
   Printf.sprintf
@@ -61,8 +64,7 @@ let classes charter =
   String.concat "\n"
     (List.map (fun (c : Report.check) -> c.Report.ch_class) (run charter))
 
-(* The widened quote-span character set (QCK6-002 and QCK6-102 rulings):
-   an ASCII single-quoted status and the curly double and single marks
+(* The widened quote-span character set: an ASCII single-quoted status and the curly double and single marks
    leave the outer claim silent, exactly as the ASCII double twin does. *)
 let quote_span_widening () =
   let s8 = "The policy is out of scope." in
@@ -92,10 +94,10 @@ let quote_span_widening () =
     (classes (scope_charter ascii_single s8))
     (classes (scope_charter curly_single s8))
 
-(* The per-pair span pairing (QCK6-101 ruling): two separate quoted
+(* The per-pair span pairing: two separate quoted
    spans leave the live claim between them live. The status word of the
-   middle claim sits outside both spans; a quoted status is attribution
-   under QCK6-002, so it stays silent. *)
+   middle claim sits outside both spans; a quoted status is attribution,
+   so it stays silent. *)
 let per_pair_spans () =
   let s8 = "The fallback is out of scope." in
   let live probe = conflicts (run (scope_charter probe s8)) in
@@ -130,15 +132,15 @@ let per_pair_spans () =
   Alcotest.(check int)
     "two separate curly single spans leave the middle claim live" 1
     (live curly_single);
-  (* The strong arm's A1 sentence. The second span quotes the status
-     word, so the word is attribution under QCK6-002: the sentence fires
-     0 after the widening, and the ruling's live-claim sentence is the
-     cell above, where the status sits outside both spans. *)
+  (* The quoted second-status sentence. The second span quotes the status
+     word, so the word is attribution: the sentence fires 0 after the
+     widening, and the live-claim sentence is the cell above, where the
+     status sits outside both spans. *)
   Alcotest.(check int)
     "the A1 sentence with a quoted second status stays silent" 0
     (live "the note is \"done\", the fallback is \"deferred\"")
 
-(* The interaction cells the rulings name: a contraction quoted with
+(* The interaction cells: a contraction quoted with
    single marks, a live contraction beside a quoted span and the
    three-level mixed nesting. *)
 let interaction_cells () =
@@ -169,7 +171,7 @@ let interaction_cells () =
     (conflicts (run (scope_charter raw "The note is out of scope.")))
 
 let suite =
-  ( "battery6batch",
+  ( "consistency-typography",
     [
       Alcotest.test_case "the widened quote-span character set" `Quick
         quote_span_widening;
