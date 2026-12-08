@@ -107,22 +107,37 @@ let has checks class_ fragment =
          || Option.is_some (Config.find_sub fragment c.Report.ch_slot)))
     checks
 
-(* The position-class surfaces. Each contraction family carries the
-   grammatical surface the fix round's cells pinned: the copula-fused
-   forms take a bare predicate, the do-support forms a bare verb, the
-   perfect-auxiliary forms the participle. *)
+(* The contraction families. The surface is a property of the FAMILY, so a
+   spelled control is built with the same surface as the raw form it
+   controls (QCK5S-002): the builder takes the family, never the lexeme.
+   The copula-fused forms take a bare predicate, the do-support forms a
+   bare verb, the perfect-auxiliary forms the participle. *)
 let copula_fused = [ "isn't"; "aren't"; "wasn't"; "weren't"; "ain't" ]
 let aux_have = [ "hasn't"; "haven't"; "hadn't" ]
 
-let form c =
-  if List.mem c copula_fused then Printf.sprintf "%s deferred" c
-  else if List.mem c aux_have then Printf.sprintf "%s been deferred" c
-  else Printf.sprintf "%s stay deferred" c
+let family c =
+  if List.mem c copula_fused then `copula_fused
+  else if List.mem c aux_have then `aux_have
+  else `do_support
 
-let clause_form c =
-  if List.mem c copula_fused then Printf.sprintf "%s out of scope" c
-  else if List.mem c aux_have then Printf.sprintf "%s been out of scope" c
-  else Printf.sprintf "%s stay out of scope" c
+let surface fam x =
+  match fam with
+  | `copula_fused -> x ^ " deferred"
+  | `aux_have -> x ^ " been deferred"
+  | `do_support -> x ^ " stay deferred"
+
+let nsurface fam x =
+  match fam with
+  | `copula_fused -> x ^ " out of scope"
+  | `aux_have -> x ^ " been out of scope"
+  | `do_support -> x ^ " stay out of scope"
+
+let check_lines checks =
+  List.map
+    (fun (c : Report.check) ->
+      Printf.sprintf "%s|%s|%s" c.Report.ch_class c.Report.ch_slot
+        c.Report.ch_message)
+    checks
 
 let pin_charter value =
   "## 2. The stack\n\n\
@@ -138,68 +153,147 @@ let pin_charter value =
 
 let pin_dir = Filename.concat temp_dir "pin-matrix"
 
-(* The widened differential: every contraction lexeme and its spelled form
-   classify identically in every position class the readers scan. The
-   spelled form is the control; a divergence is a mis-scan the raw form
-   makes. *)
-let contraction_position_matrix () =
-  Sys.mkdir pin_dir 0o755;
+(* The independent spelling oracle (QCK5S-001). The differential's controls
+   derive from this table, never from lexicons/contractions.txt: the table
+   under test cannot be its own oracle. The pairs are transcribed from the
+   round-5 strong arm's record (the 22-row contraction table) and are
+   cross-checked against the locked lexicon at test time; a mismatch fails
+   the suite loudly. *)
+let spelled_table =
+  [
+    ("isn't", "is not");
+    ("aren't", "are not");
+    ("wasn't", "was not");
+    ("weren't", "were not");
+    ("don't", "do not");
+    ("doesn't", "does not");
+    ("didn't", "did not");
+    ("can't", "can not");
+    ("won't", "will not");
+    ("shouldn't", "should not");
+    ("wouldn't", "would not");
+    ("couldn't", "could not");
+    ("mustn't", "must not");
+    ("hasn't", "has not");
+    ("haven't", "have not");
+    ("hadn't", "had not");
+    ("needn't", "need not");
+    ("mightn't", "might not");
+    ("oughtn't", "ought not");
+    ("daren't", "dare not");
+    ("shan't", "shall not");
+    ("ain't", "am not");
+  ]
+
+let spelled_oracle () =
+  Alcotest.(check int) "the independent spelling table carries 22 rows" 22
+    (List.length spelled_table);
+  Alcotest.(check bool)
+    "the independent spelling table matches the locked lexicon" true
+    (List.length spelled_table = List.length Lexicon.contractions
+    && List.for_all2
+         (fun (c1, s1) (c2, s2) -> c1 = c2 && s1 = s2)
+         spelled_table Lexicon.contractions)
+
+let ensure_pin_dir () =
+  if not (Sys.file_exists pin_dir) then Sys.mkdir pin_dir 0o755
+
+(* The corrected differential (QCK5S-001, QCK5S-002). For every row of the
+   independent table the raw surface and its spelled control - the raw
+   surface with the contraction token replaced by the spelled form - must
+   classify identically in every position class: the window, the clause
+   lead, the clause tail, the subject, the quoted span, the hedge window
+   and the owner clause on the check lines, the pin claim through the
+   synthetic manifest harness. Returns the number of diverging cells over
+   22 rows x 8 classes; the empty pair list is refused, so an emptied
+   table can never read as a vacuous pass. *)
+let differential rows =
+  if rows = [] then
+    failwith "the contraction differential ran on an empty pair list";
+  ensure_pin_dir ();
+  let divergences = ref 0 in
+  let scope_classes =
+    [
+      ( "window",
+        fun fam x ->
+          scope_charter ("the showcase order " ^ surface fam x)
+            "The showcase order is out of scope." );
+      ( "clause lead",
+        fun fam x ->
+          scope_charter ("the fallback " ^ nsurface fam x)
+            "The fallback is deferred." );
+      ( "clause tail",
+        fun fam x ->
+          scope_charter
+            ("the showcase order is deferred, the fallback " ^ nsurface fam x)
+            "The fallback is out of scope." );
+      ( "subject",
+        fun fam x ->
+          scope_charter
+            ("the fallback that " ^ surface fam x ^ " is out of scope")
+            "The fallback is deferred." );
+      ( "quoted span",
+        fun fam x ->
+          scope_charter ("the note is \"" ^ surface fam x ^ "\"")
+            "The note is out of scope." );
+      ( "hedge window",
+        fun _fam x ->
+          scope_charter ("the showcase order " ^ x ^ " currently deferred")
+            "The showcase order is out of scope." );
+      ( "owner clause",
+        fun fam x ->
+          scope_charter
+            ("the showcase order " ^ surface fam x ^ " - the project owner")
+            "The showcase order is out of scope." );
+    ]
+  in
+  List.iter
+    (fun (name, make) ->
+      List.iter
+        (fun (c, spelled) ->
+          let raw = check_lines (run (make (family c) c)) in
+          let ctl = check_lines (run (make (family c) spelled)) in
+          if raw <> ctl then (
+            incr divergences;
+            Printf.printf "DIVERGENCE the %s reads %s as %s\n" name c spelled))
+        rows)
+    scope_classes;
   List.iter
     (fun (c, spelled) ->
-      let window s =
-        conflicts
-          (run
-             (scope_charter
-                ("the showcase order " ^ s)
-                "The showcase order is out of scope."))
-      in
-      Alcotest.(check int)
-        (Printf.sprintf "the window class reads %s as %s" c spelled)
-        (window (form spelled))
-        (window (form c));
-      let subject s =
-        conflicts
-          (run
-             (scope_charter
-                ("the fallback that " ^ s ^ " is out of scope")
-                "The fallback is deferred."))
-      in
-      Alcotest.(check int)
-        (Printf.sprintf "the subject class reads %s as %s" c spelled)
-        (subject (form spelled))
-        (subject (form c));
-      let clause s =
-        conflicts
-          (run
-             (scope_charter
-                ("the fallback " ^ s ^ ", the showcase order is deferred")
-                "The fallback is out of scope."))
-      in
-      Alcotest.(check int)
-        (Printf.sprintf "the clause class reads %s as %s" c spelled)
-        (clause (clause_form spelled))
-        (clause (clause_form c));
-      let quoted s =
-        conflicts
-          (run
-             (scope_charter
-                (Printf.sprintf "the note is \"%s\"" s)
-                "The note is out of scope."))
-      in
-      Alcotest.(check int)
-        (Printf.sprintf "the quoted class reads %s as %s" c spelled)
-        (quoted (form spelled))
-        (quoted (form c));
       let pin v =
-        has
-          (synth_checks pin_dir (pin_charter v) (synth_residue ()))
-          "self-consistent-evidence" "claims a tool pin"
+        check_lines
+          (synth_checks pin_dir
+             (pin_charter (Printf.sprintf "the tool %s pinned by this charter" v))
+             (synth_residue ()))
       in
-      Alcotest.(check bool)
-        (Printf.sprintf "the pin class reads %s as %s" c spelled)
-        (pin (Printf.sprintf "the tool %s pinned by this charter" spelled))
-        (pin (Printf.sprintf "the tool %s pinned by this charter" c)))
-    Lexicon.contractions
+      let raw = pin c and ctl = pin spelled in
+      if raw <> ctl then (
+        incr divergences;
+        Printf.printf "DIVERGENCE the pin claim class reads %s as %s\n" c spelled))
+    rows;
+  !divergences
+
+let contraction_differential () =
+  Alcotest.(check int)
+    "the contraction differential reports 0 divergences over 176 cells" 0
+    (differential spelled_table)
+
+(* The mutant cells (QCK5S-001). The strong arm's evidence: the landed
+   matrix stayed green under the aren't -> are mutation while its control
+   came from the same row. The corrected differential reads the mutation
+   red: the corrupted expectation diverges from the raw surface's run, and
+   an emptied pair list is refused instead of passing zero cells. *)
+let differential_mutants () =
+  Alcotest.(check bool)
+    "the aren't -> are mutation turns the differential red" true
+    (differential [ ("aren't", "are") ] > 0);
+  let emptied =
+    match (try Ok (differential []) with Failure _ -> Error ()) with
+    | Error _ -> true
+    | Ok _ -> false
+  in
+  Alcotest.(check bool)
+    "the emptied-table case fails the differential loudly" true emptied
 
 (* The am copula differential: am scans like the is control in every
    position class, and the ain't expansion (am not) is the matrix's
@@ -431,8 +525,12 @@ let am_subject_positions () =
 let suite =
   ( "battery5",
     [
-      Alcotest.test_case "the contraction position matrix" `Quick
-        contraction_position_matrix;
+      Alcotest.test_case "the independent spelling oracle" `Quick
+        spelled_oracle;
+      Alcotest.test_case "the contraction differential" `Quick
+        contraction_differential;
+      Alcotest.test_case "the differential's mutant cells" `Quick
+        differential_mutants;
       Alcotest.test_case "the am copula reads like is in every class" `Quick
         am_copula_positions;
       Alcotest.test_case "the fresh adversarial sentences" `Quick adversarial;
