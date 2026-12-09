@@ -1,6 +1,6 @@
 # Trace Charter
 
-Part of the Mimosa Grove family of trace tools. Jenny is just Janet.
+Part of the Mimosa Grove family of formal verification tools.
 
 Trace Charter is comprised of three separate aspects:
 
@@ -10,8 +10,7 @@ Trace Charter is comprised of three separate aspects:
 
 3. The Trace Charter checker checks the document against the grammar. It reports every missing, malformed or inconsistent row. It does not judge the decision itself. The check is deterministic where two runs over one input produce byte-identical reports. No model and no opinions sit in the checking path.
 
-
-The grammar is located in the document at `grammar.md`.
+The grammar is located in the document at [`grammar.md`](https://gitlab.com/mimosa-grove/trace-charter/-/blob/main/grammar.md).
 
 The diagramme shows how the three parts fit together.
 
