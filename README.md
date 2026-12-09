@@ -213,6 +213,7 @@ The consistency cells replay five states of one measured charter. Each cell asse
 | `Input` | the input boundary and the refusal stages |
 | `Report` | the report lines, the order and the end marker |
 | `Consistency` | the eight warning-class consistency and citation checks |
+| `Lexicon` | the locked word classes the consistency checks read |
 | `Lock` | the lock record and the four verbs |
 | `Digest` | the digest layer and the git blob hash |
 | `Corpus` | the corpus runner and the pinned baselines |
