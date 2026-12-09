@@ -135,6 +135,8 @@ The checker supplies the eight classes of the grammar's enforcement mapping.
 
 The review lock adds the fault kind `review-lock`. The witness kind `attest` never gates. The kind set is closed at nine fault kinds, one witness kind and four refusal kinds.
 
+## The consistency checks
+
 A `run` with `--sources <file>` adds eight warning classes over the charter and its pinned structured sources. A warning renders as a `CHECK` line and never changes the exit code. The summary counts the checks.
 
 | check | what it warns about |
